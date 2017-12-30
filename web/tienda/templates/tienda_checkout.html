@@ -1,0 +1,129 @@
+{% extends 'index.html' %}
+{% block contenido %}
+    <!-- Off-Canvas Wrapper-->
+    <div class="offcanvas-wrapper">
+      <!-- Page Title-->
+      <div class="page-title">
+        <div class="container">
+          <div class="column">
+            <h1>Checkout</h1>
+          </div>
+          <div class="column">
+            <ul class="breadcrumbs">
+              <li><a href="index.html">Home</a>
+              </li>
+              <li class="separator">&nbsp;</li>
+              <li>Checkout</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Page Content-->
+      <div class="container padding-bottom-3x mb-2">
+        <div class="row">
+          <!-- Checkout Adress-->
+          <div class="col-xl-9 col-lg-8">
+            <div class="checkout-steps"><a href="checkout-review.html">4. Revisar</a><a href="checkout-payment.html"><span class="angle"></span>3. Pago</a><a href="checkout-shipping.html"><span class="angle"></span>2. Envio</a><a class="active" href="checkout-address.html"><span class="angle"></span>1. Direccion</a></div>
+            <h4>Direccion de envio</h4>
+            <hr class="padding-bottom-1x">
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-fn">Nombre</label>
+                  <input class="form-control" type="text" id="checkout-fn">
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-ln">Apellido</label>
+                  <input class="form-control" type="text" id="checkout-ln">
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-email">E-mail</label>
+                  <input class="form-control" type="email" id="checkout-email">
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-phone">Celular</label>
+                  <input class="form-control" type="text" id="checkout-phone">
+                </div>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-city">Provincia</label>
+                  <select class="form-control" id="checkout-city">
+                    <option>Elige la provincia</option>
+                    <option>Amsterdam</option>
+                    <option>Berlin</option>
+                    <option>Geneve</option>
+                    <option>New York</option>
+                    <option>Paris</option>
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-zip">Codigo postal</label>
+                  <input class="form-control" type="text" id="checkout-zip">
+                </div>
+              </div>
+            </div>
+            <div class="row padding-bottom-1x">
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-address1">Calle</label>
+                  <input class="form-control" type="text" id="checkout-address1">
+                </div>
+              </div>
+              <div class="col-sm-6">
+                <div class="form-group">
+                  <label for="checkout-address2">Nro</label>
+                  <input class="form-control" type="text" id="checkout-address2">
+                </div>
+              </div>
+            </div>
+            <div class="checkout-footer">
+              <div class="column"><a class="btn btn-outline-secondary" href="{% url 'carrito' %}"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Volver al carrito</span></a></div>
+              <div class="column"><a class="btn btn-primary" href="checkout-shipping.html"><span class="hidden-xs-down">Continuar&nbsp;</span><i class="icon-arrow-right"></i></a></div>
+            </div>
+          </div>
+          <!-- Sidebar          -->
+          <div class="col-xl-3 col-lg-4">
+            <aside class="sidebar">
+              <div class="padding-top-2x hidden-lg-up"></div>
+              <!-- Order Summary Widget-->
+              <section class="widget widget-order-summary">
+                <h3 class="widget-title">Resumen de compra</h3>
+                <table class="table">
+                  <tr>
+                    <td>Subtotal</td>
+                    <td class="text-medium">$289.68</td>
+                  </tr>
+                  <tr>
+                    <td>Envio:</td>
+                    <td class="text-medium">$22.50</td>
+                  </tr>
+                  <tr>
+                    <td></td>
+                    <td class="text-lg text-medium">$315.60</td>
+                  </tr>
+                </table>
+              </section>
+           
+            </aside>
+          </div>
+        </div>
+      </div>
+      {% block footer %}
+      {{block.super}}
+      {% endblock %}
+     {% endblock %}
+  </body>
+</html>

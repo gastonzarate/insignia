@@ -1,0 +1,670 @@
+{% extends "admin_index.html" %}
+{% load staticfiles %}
+
+{% block head %}
+    {{block.super}}
+    <!-- Sweet Alert -->
+    <link href="{% static 'inspinia2/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/plugins/chosen/bootstrap-chosen.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css' %}" rel="stylesheet">
+    <link href="{% static 'inspinia2/css/plugins/steps/jquery.steps.css' %}" rel="stylesheet">
+    <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
+
+{% endblock %}
+
+{% block soporte %}active{% endblock %}
+
+{% block here %}Productos{% endblock %}
+{% block list_here %}
+    <li class="active">
+        Productos
+    </li>
+    <li class="active">
+        <strong>Crear Producto</strong>
+    </li>
+{% endblock %}
+
+
+{% block contenido %}
+<div class="wrapper wrapper-content animated fadeInRight">
+    
+
+
+
+    <div class="row">
+             <div class="col-lg-12">
+                    <div class="ibox float-e-margins">
+                        <div class="ibox-title">
+                            <h5> Crear un producto</h5>
+                        </div>
+
+                        <!-- POPUP NUEVA MARCA-->
+                        <div class="">
+                             <div id="modal-form-marca-producto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12"><h3 class="m-t-none m-b">Nueva marca de producto</h3>
+
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-marca" type="text" placeholder="Ingresa el nombre de la marca" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nueva-marca" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
+                                                        </div>
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                    <!-- POPUP NUEVO TIPO PRODUCTO-->
+                        <div class="">
+                             <div id="modal-form-tipo-producto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva tipo de producto</h3>
+
+                                                    
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-tipo" type="text" placeholder="¿Que tipo de producto es?" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nuevo-tipo" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
+                                                        </div>
+                                                  
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                    <!-- POPUP NUEVA MARCA DE AUTO-->
+                        <div class="">
+                             <div id="modal-form-marca-auto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva marca de auto</h3>
+
+                                                 
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-marca-auto" type="text" placeholder="Ingresa el nombre de la marca" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nueva-marca-auto" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
+                                                        </div>
+                                                  
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                    <!-- POPUP NUEVO AUTO-->
+                        <div class="">
+                             <div id="modal-form-auto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12"><h3 class="m-t-none m-b">Nuevo auto</h3>
+
+                                                    
+                                                        <div  class="form-group"><label>Marca de auto</label>
+                                                        <select id="select-marca-nuevo-auto" class="form-control">
+                                                        {% for marca in marcas %}
+                                                        <option value="{{marca.id}}">{{marca.get_nombre}}</option>
+                                                        {%endfor%}
+                                                        </select>
+                                                        </div>
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-auto" type="text" placeholder="Ingresa el nombre del auto" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nuevo-auto" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
+                                                        </div>
+                                               
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                        <div class="ibox-content">
+                            <form class="form-horizontal" method="post">
+                                {% csrf_token %}
+                                {% include 'home_form_errors.html' %}
+                                <div class="form-group"><label class="col-lg-2 control-label">Nombre</label>
+
+                                    <div class="col-lg-10">{{form.nombre}} <span class="help-block m-b-none">¿Cual es el nombre del producto?</span></div>
+                                        <!-- VER SI UN CODIGO SE PUEDE REPETIR <span class='alerta sr-only' style='color:red;'>El codigo del producto no se puede repetir</span> -->
+
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Descripcion</label>
+                                    <div class="col-lg-10">{{form.descripcion}}
+                                        <span class="help-block m-b-none">Ingresá una descripcion del mismo</span>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Subcategoria</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        {{form.subcategoria}}
+                                        <span class="help-block m-b-none">Selecciona las subcategorias a las que pertenece</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
+                                    <div class="col-lg-10">
+                                        {{form.precio}}
+                                        <span class="help-block m-b-none">¿Cual es su precio?</span>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Descuento</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        {{form.descuento}}
+                                        <span class="help-block m-b-none">Puedes agregar un descuento si lo deseas</span>
+                                    </div>
+                                    <button id="btn-porcentaje" data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button">%</button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Sexo</label>
+                                    <div class="col-lg-9 col-xs-10 ">
+                                        {{form.sexo}}
+                                        <span class="help-block m-b-none">Es para hombre, mujer o unisex?</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-marca-producto"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Marca</label>
+                                    <div class="col-lg-9 col-xs-10 ">
+                                        {{form.marca}}
+                                        <span class="help-block m-b-none">Seleccioná la marca del producto</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-marca-producto"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Tamaño</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        {{form.tamaño}}
+                                        <span class="help-block m-b-none">Seleccioná los tamaños disponibles</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
+
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Color</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        {{form.color}}
+                                        <span class="help-block m-b-none">Seleccioná los colores disponibles</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Cantidad en stock</label>
+                                    <div class="col-lg-10">
+                                        {{form.cantidad_stock}}
+                                        <span class="help-block m-b-none">¿Cuanto hay disponible?</span>
+                                    </div>
+                                </div>
+
+                            </form>
+                        </div>
+                    </div>
+                </div>
+        </div>
+    </div>
+    {% block copyright %}
+    {%endblock%}
+{% endblock %}
+
+{% block javascript_custom %}
+<!-- Sweet alert -->
+<script src="{% static 'inspinia2/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+
+
+<script src="{% static 'inspinia2/js/plugins/chosen/chosen.jquery.js' %}"></script>
+
+ 
+    <!-- Steps -->
+    <script src="{% static 'inspinia2/js/plugins/staps/jquery.steps.min.js' %}"></script>
+
+    <!-- Jquery Validate -->
+    <script src="{% static 'inspinia2/js/plugins/validate/jquery.validate.min.js' %}"></script>
+<!--
+<script>
+    $(document).ready(function(){
+            
+
+            $(".num_id").on('keyup', function(){
+            numero = $(".num_id").val();
+            if(numero){
+
+                 let request = $.ajax({
+                    type: "GET",
+                    url: "",
+                    data:{
+                        "numero": numero
+                    },
+                });
+                request.done(function(response){
+                    if(response.existe==="true"){
+                        $(".alerta").removeClass("sr-only");
+                        $(".btn-crear").attr("disabled");
+                    }
+                    else{
+                        $(".alerta").addClass("sr-only");
+                    }
+                })
+            }
+
+        })
+
+          
+
+    });
+</script>
+-->
+<script>
+        $(document).ready(function(){
+
+            $('#id_codigo').focusout(function(){
+                codigo = $('#id_codigo').val();
+                let request = $.ajax({
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "codigo": codigo
+                    },  
+                });
+                request.done(function(response){
+                    if (response.existe == 'true'){
+                            swal({
+                                title: "Este codigo ya fue usado",
+                                text: "Estas intentando crear un ejemplar con un codigo ya utilizado."
+                            });
+                            $(".btn-crear").attr("disabled", true);
+                    }else{
+                        $(".btn-crear").attr("disabled", false);
+
+                    }
+
+                })
+            });
+
+            $("#wizard").steps();
+            $("#form").steps({
+                bodyTag: "fieldset",
+                onStepChanging: function (event, currentIndex, newIndex)
+                {
+                    // Always allow going backward even if the current step contains invalid fields!
+                    if (currentIndex > newIndex)
+                    {
+                        return true;
+                    }
+
+                    // Forbid suppressing "Warning" step if the user is to young
+                    if (newIndex === 3 && Number($("#age").val()) < 18)
+                    {
+                        return false;
+                    }
+
+                    var form = $(this);
+
+                    // Clean up if user went backward before
+                    if (currentIndex < newIndex)
+                    {
+                        // To remove error styles
+                        $(".body:eq(" + newIndex + ") label.error", form).remove();
+                        $(".body:eq(" + newIndex + ") .error", form).removeClass("error");
+                    }
+
+                    // Disable validation on fields that are disabled or hidden.
+                    form.validate().settings.ignore = ":disabled,:hidden";
+
+                    // Start validation; Prevent going forward if false
+                    return form.valid();
+                },
+                onStepChanged: function (event, currentIndex, priorIndex)
+                {
+                    // Suppress (skip) "Warning" step if the user is old enough.
+                    if (currentIndex === 2 && Number($("#age").val()) >= 18)
+                    {
+                        $(this).steps("next");
+                    }
+
+                    // Suppress (skip) "Warning" step if the user is old enough and wants to the previous step.
+                    if (currentIndex === 2 && priorIndex === 3)
+                    {
+                        $(this).steps("previous");
+                    }
+                },
+                onFinishing: function (event, currentIndex)
+                {
+                    var form = $(this);
+
+                    // Disable validation on fields that are disabled.
+                    // At this point it's recommended to do an overall check (mean ignoring only disabled fields)
+                    form.validate().settings.ignore = ":disabled";
+
+                    // Start validation; Prevent form submission if false
+                    return form.valid();
+                },
+                onFinished: function (event, currentIndex)
+                {
+                    var form = $(this);
+
+                    // Submit form input
+                    form.submit();
+                }
+            }).validate({
+                        errorPlacement: function (error, element)
+                        {
+                            element.before(error);
+                        },
+                        rules: {
+                            confirm: {
+                                equalTo: "#password"
+                            }
+                        }
+                    });
+            $('.chosen-select').chosen({width: "100%"});
+
+
+
+       });
+
+         $('.input-costo').keyup(function(){
+
+                let costo = $('.input-costo').val();
+                let porcentaje = 1.4;
+                let nuevo_precio = Math.round(costo * porcentaje);
+                nuevo_precio_2 = nuevo_precio.toFixed(2);
+                $('.input-precio').empty();
+                $('.input-precio').val(nuevo_precio_2);
+
+            });
+
+
+        $('#btn-porcentaje').click(function(){
+
+            console.log("entre");
+            let costo = $('.input-costo').val();
+            let porcentaje = $('.input-precio').val();
+
+            if(costo && porcentaje){
+                porcentaje = (porcentaje/100)+1;
+                let nuevo_precio = Math.round(costo * porcentaje);
+                nuevo_precio_2 = nuevo_precio.toFixed(2);
+                $('.input-precio').empty();
+                $('.input-precio').val(nuevo_precio_2);
+
+            }
+
+
+        });
+        
+        traerAutos();
+        $('.marca-autos').change(function(){
+            
+            traerAutos();
+            
+        });
+
+        function traerAutos(){
+            let marca = $('.marca-autos').val();
+            let seleccionados = "";
+            let seleccionados_str = "";
+            if($('#select_autos').val()){
+                seleccionados = $('#select_autos').val();
+                seleccionados_str = seleccionados.toString();
+            }
+            else{
+                seleccionados_str = "";
+            }
+            if (marca){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "seleccionados":seleccionados_str,
+                        "marca": marca
+                    },  
+                });
+                request.done(function(response){
+                    if(response.cant_autos > 0){
+                        console.log(seleccionados);
+                        $('#select_autos').html(response.autos);
+                        $('#select_autos').val(seleccionados);
+                        $('#select_autos').trigger("chosen:updated");
+                    }
+
+                })
+            }
+        }
+        
+        $('#btn-nueva-marca').click(function(){
+
+            nuevaMarca();
+        });
+
+        function nuevaMarca(){
+
+            let nombre = $('#nombre-marca').val();
+            if(nombre){
+
+                let request = $.ajax({
+
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "nombre-marca" : nombre
+                    },
+                });
+                request.done(function(response){
+
+                    let creado = response.creado;
+                    if(response.creado){
+
+                        $('.marca-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-marca-producto").modal('hide');//ocultamos el modal
+                        $('body').removeClass('modal-open');
+                        $('#nombre-marca').val(" ");
+                        swal({
+                        title: "Nueva marca",
+                        text: "La nueva marca ya fue creada y seleccionada."
+                    });
+
+
+                    }
+
+                });
+            }
+
+        }
+        
+
+        $('#btn-nuevo-tipo').click(function(){
+
+            nuevoTipo();
+        });
+
+        function nuevoTipo(){
+
+            let nombre = $('#nombre-tipo').val();
+            if(nombre){
+
+                let request = $.ajax({
+
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "nombre-tipo" : nombre
+                    },
+                });
+                request.done(function(response){
+
+                    let creado = response.creado;  
+                    if(response.creado){
+
+                        $('.tipo-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-tipo-producto").modal('hide');//ocultamos el modal
+                        $('body').removeClass('modal-open');
+                        $('#nombre-tipo').val(" ");
+                        swal({
+                        title: "Nueva tipo",
+                        text: "El nuevo tipo ya fue creado y seleccionado."
+                    });
+
+
+                    }
+
+                });
+            }
+
+        }
+        
+
+        $('#btn-nueva-marca-auto').click(function(){
+
+            nuevaMarcaAuto();
+        });
+
+        function nuevaMarcaAuto(){
+
+            let nombre = $('#nombre-marca-auto').val();
+            if(nombre){
+
+                let request = $.ajax({
+
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "nombre-marca-auto" : nombre
+                    },
+                });
+                request.done(function(response){
+
+                    let creado = response.creado;
+
+                    if(response.creado){
+
+                        $('.marca-autos').append(new Option(response.nombre,response.id, true, true));
+                        $('#select-marca-nuevo-auto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-marca-auto").modal('hide');//ocultamos el modal
+                        $('body').removeClass('modal-open');
+                        $('#nombre-marca-auto').val(" ");
+                        swal({
+                        title: "Nueva marca de auto",
+                        text: "La nueva marca de auto fue creada y seleccionada."
+                    });
+
+
+                    }
+
+                });
+            }
+
+        }
+        
+        $('#eliminar-marca-auto').click(function(){
+
+            let id = $('.marca-autos').val();
+            if(id){
+                swal({
+                    title: "Estas seguro?",
+                    text: "Se eliminara la marca que seleccionaste",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Si, eliminar!",
+                    closeOnConfirm: false
+                }, function () {
+                            let request = $.ajax({
+
+                            type: "GET",
+                            url: "",
+                            data:{
+                                "marca_id":id
+                            },
+                        });
+                        request.done(function(response){
+                            $(".marca-autos option[value='"+id+"']").remove();
+                            swal("Eliminada", "Se elimino la marca correctamente.", "success");
+                        });
+                    
+                });
+            }else{
+                swal({
+                    title: "Debe seleccionar una marca",
+                    text: "Seleccione la marca que desea eliminar."
+                });
+            }
+
+        });
+
+
+        $('#btn-nuevo-auto').click(function(){
+
+            nuevoAuto();
+        });
+        
+        function nuevoAuto(){
+
+            let id_marca = $('#select-marca-nuevo-auto').val();
+            let nombre = $('#nombre-auto').val();
+            if(nombre){
+                let request = $.ajax({
+
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "nombre-auto" : nombre,
+                        "id-marca": id_marca
+                    },
+                });
+                request.done(function(response){
+
+                    let creado = response.creado;
+
+                    if(response.creado){
+
+                        $('#select_autos').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-auto").modal('hide');//ocultamos el modal
+                        $('body').removeClass('modal-open');
+                        $('#nombre-marca-auto').val(" ");
+                        $('#select_autos').trigger("chosen:updated");
+
+                        swal({
+                        title: "Nueva marca de auto",
+                        text: "La nueva marca de auto fue creada y seleccionada."
+                    });
+
+
+                    }
+                    else{
+                    swal({
+                        title: "Ya existe",
+                        text: "Ese auto ya fue creado."
+                    });
+
+                    }
+
+                });
+            }
+
+        }
+
+                
+        
+    </script>
+
+{% endblock %}

@@ -1,0 +1,379 @@
+{% extends 'admin_index.html' %}
+{% load staticfiles %}
+
+{% block head %}
+    {{block.super}}
+   <!-- Sweet Alert -->
+    <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/footable/footable.core.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/select2.min.css' %}" rel="stylesheet">
+
+{% endblock%}
+
+{%block listaproductos%}
+active
+{%endblock%}
+
+{%block here%}
+Productos
+<br>
+{%endblock%}
+
+{%block list_here%}
+<li>Productos</li>
+{%endblock%}
+
+{%block contenido%}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+                <div class="ibox float-e-margins">
+                <div class="ibox-content" style="border: 3px solid #d9d9d9;">
+                <!--
+                <div class="table-responsive m-md">
+                    <table class="table table-bordered table-hover" id="datos">
+                    <thead>
+                    <tr>
+                        <th>Añadir</th>
+                        <th>Cantidad</th>
+                        <th>Codigo</th>
+                        <th>Descripcion</th>
+                        <th>Tipo</th>
+                        <th>Marca</th>
+                        <th>Precio</th>
+                        <th>Autos</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+                </div>
+            -->
+            </div>
+        </div>
+    </div>
+</div>
+    <div class="row m-b-md">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="col-lg-12 text-center">
+                    <a href="{% url 'tienda_admin_nuevo_producto' %}">
+                    <button class="btn btn-md btn-success">
+                        NUEVO PRODUCTO
+                    </button>
+                    <br>
+                    </a>
+                    <br>
+                    <br>
+                    <div class="col-sm-12">
+                        <div class="col-sm-4">
+                            <select class="select_tp form-control">
+                                <option></option>
+                                {% for tipo in tipos %}
+                                <option value="{{tipo.get_nombre}}">{{tipo.get_nombre}}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <!--
+                        <div class="col-sm-1">
+                            <button class="btn btn-success btn-sm" id="buscar"><i class="fa fa-search"></i></button>
+                        </div>
+                    -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% for producto in productos%}
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+
+                <div class="ibox-content">
+                    <div class="">
+                                <h3 class="text-center"><b>{{producto.get_descripcion}} ({{producto.id}})</b></h3>
+                                <p class="text-muted text-center">{{producto.get_autos_texto_max_3|safe}}</p>
+                        </div>
+                    <div class="row">
+                        <div class="col-xs-3 col-md-1 pull-right text-center">
+                            <small>Eliminar Producto</small>
+                        </div>
+                        <div class="col-xs-3 col-md-1 pull-right text-center">
+                            <small>Ver Detalles</small>
+                        </div>
+                        <div class="col-xs-3 col-md-1 pull-right text-center">
+                            <small>Eliminar Respuesto</small>
+                        </div>
+                        <div class="col-xs-3 col-md-1 pull-right text-center nvo-ejemplar">
+                            <small>Nuevo Respuesto</small>
+                        </div>
+
+                    </div>
+                    <div class="row">
+                        
+                        <div class="col-xs-3 col-md-1 text-center pull-right">
+                                <button class="btn btn-danger eliminar_producto" id="{{producto.id}}">
+                                    <i class="fa fa-trash fa-2x"></i>
+                                </button>
+                        </div>
+                        <div class="col-xs-3 col-md-1  text-center pull-right">
+                            <button class="btn btn-success" id="ver_mas">
+                                <i class="fa fa-arrows-alt fa-2x"></i>
+                            </button>
+                        </div>
+                        <div class="col-xs-3 col-md-1  text-center pull-right">
+                                <button class="btn btn-danger" id="eliminar_ejemplar">
+                                    <i class="fa fa-trash fa-2x"></i>
+                                </button>
+                        </div>
+                        <div class="col-xs-3 col-md-1  text-center pull-right">
+                            <a href="">
+                                <button class="btn btn-success" id="nuevo_ejemplar">
+                                    <i class="fa fa-plus fa-2x"></i>
+                                </button>
+                            </a>
+                        </div>
+                        <!--
+                        <div class="col-xs-3 col-md-1  text-center pull-right">
+                            <a href="{% url 'nuevo_producto' %}">
+                                <button class="btn btn-success">
+                                    <i class="fa fa-plus fa-2x"></i>
+                                </button>
+                            </a>
+                        </div>
+                        -->
+                    </div>
+
+                            <input type="text" class="form-control input-sm m-b-xs" id="filter"
+                                   placeholder="Buscar en la tabla">
+                            <div class="table-responsive">
+                                <table class="footable table table-stripped" data-page-size="4" data-filter=#filter>
+                                    <thead>
+                                    <tr>
+                                            <th>#</th>
+                                            <th data-toggle="true">Codigo</th>
+                                            <th>Marca</th>
+                                            <th>Costo</th>
+                                            <th>Precio</th>
+                                            <th>Cantidad Minima</th>
+                                            <th data-hide="all">Especificaciones:</th>
+                                            <th data-hide="all">Autos</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+
+                                     {% for ejemplar in producto.get_ejemplares %}
+                                    <tr>
+                                        <td><input type="radio" name="ejemplar_id" id="{{ejemplar.id}}"></i></td>
+                                        <td><a href="">{{ejemplar.get_codigo}}</a></td>
+                                        <td>{{ejemplar.get_marca}}</td>
+                                        <td>{{ejemplar.get_costo}}</td>
+                                        <td>{{ejemplar.get_precio}}</td>
+                                        <td>{{ejemplar.get_minima_cantidad}}</td>
+                                        <td>{{producto.get_especificaciones}}</td>
+                                        <td>{{producto.get_autos_texto|safe}}</td>
+                                    </tr>   
+                                     {%endfor%}
+                        
+                                </tbody>
+                                <tfoot>
+                                <tr>
+                                    <td colspan="5">
+                                        <ul class="pagination pull-right"></ul>
+                                    </td>
+                                </tr>
+                                </tfoot>
+                            </table>
+                            </div>
+                        </div>
+                <!--
+                <div class="ibox-content">
+                            <input type="text" class="form-control input-sm m-b-xs" id="filter"
+                                   placeholder="Buscar en la tabla">
+                            <div class="table-responsive">
+                                <table class="footable table table-stripped" data-page-size="8" data-filter=#filter>
+                                    <thead>
+                                    <tr>
+                                            <th>#</th>
+                                            <th data-toggle="true">Descripcion</th>
+                                            <th>Autos</th>
+                                            <th data-hide="all" >Especificaciones</th>
+                                            <th data-hide="all">Autos</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+
+                                     {% for producto in productos %}
+                                    
+                                    <tr>
+                                        <td><input type="radio" name="producto_id" id="{{producto.id}}"></td>
+                                        <td>{{producto.get_descripcion}}</td>
+                                        <td>{{producto.get_autos_texto_max_3|safe}}</td>
+                                        <td>{{producto.get_especificaciones}}</td>
+                                        <td>{{producto.get_autos_texto|safe}}</td>
+                                    </tr>
+
+                                     {%endfor%}
+                                </tbody>
+                                <tfoot>
+                                <tr>
+                                    <td colspan="5">
+                                        <ul class="pagination pull-right"></ul>
+                                    </td>
+                                </tr>
+                                </tfoot>
+                            </table>
+                            </div>
+                        </div>
+                    -->
+        </div>
+        
+
+
+
+
+
+    </div>
+</div>
+{% endfor %}
+    <div class="text-center m-b-lg">
+        <div class="btn-group">
+
+            <a id={{pagina_selec|add:-1}} href="">
+            <button class="btn btn-white pag active"><<</button>
+            </a>
+            <a id={{pagina_selec}} href="">
+            <button class="btn btn-white pag active">{{pagina_selec}}</button>
+            </a>
+
+            <a id={{pagina_selec|add:1}} href="">
+            <button class="btn btn-white pag active">>></button>
+            </a>
+
+        </div>
+    </div>
+
+</div>
+{%endblock%}
+
+{%block javascript_custom %}
+<script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+<script src="{% static 'admin/js/plugins/footable/footable.all.min.js' %}"></script>
+<script src="{% static 'admin/js/plugins/select2/select2.full.min.js' %}"></script>
+
+<script>
+
+    $(document).ready(function(){
+        $('.footable').footable();
+        $('.footable2').footable();
+
+        function busqueda(){
+            let q = $("#q").val();
+            let codigo = $("#codigo").val();
+            let descripcion = $("#descripcion").val();
+            let marca = $("#marca").val(); 
+            let auto = $("#auto").val();
+            let marcaauto = $("#marca-auto").val();
+            let tipo = $(".select_tp").val();
+            //Pregunto si no es una cadena vacia
+            if(q || codigo || descripcion || marca || auto || marcaauto || tipo){
+                q = noSpace(q);
+                
+            }
+        }
+
+        function noSpace(cadena){
+            //Quito los espacios del principio y del final
+         return cadena.replace(/^\s+|\s+$/g, ""); 
+        };
+
+        $("#q").keypress(function(e) {
+            //Realiza una accion cuando se presiona enter
+            if(e.which == 13) {
+             busqueda();
+            }
+        });
+        //Inicia la busqueda cuando se hace click en el boton BUSCAR
+        $("#buscar").click(function(){
+            busqueda();
+        });
+
+        $("#edit").click(function(){
+            id = getEjemplarId();
+            console.log(id);
+            if(id){
+            }else{
+                swal({
+                    title: "Debe seleccionar un producto",
+                    text: "Seleccione el producto que desea editar."
+                });
+            }
+        });
+
+        $("#ver_mas").click(function(){
+            id = getEjemplarId();
+            if(id){
+            }else{
+                swal({
+                    title: "Debe seleccionar un producto",
+                    text: "Seleccione el producto que desea ver."
+                });
+            }
+        });
+
+        function getEjemplarId(){
+            return $("input[name=ejemplar_id]:checked").attr("id");
+        }
+
+        $(".eliminar_producto").click(function(){
+            id = this.id;
+            if(id){
+                 swal({
+                    title: "Estas seguro?",
+                    text: "Se eliminara el producto",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Si, eliminar!",
+                    closeOnConfirm: false
+                }, function () {
+                            swal("Eliminada", "Se elimino correctamente.", "success");
+                    
+                });
+            }
+        });
+
+        $("#eliminar_ejemplar").click(function(){
+            id = getEjemplarId();
+
+            if(id){
+                swal({
+                    title: "Estas seguro?",
+                    text: "Se eliminara el respuesto que seleccionaste",
+                    type: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#DD6B55",
+                    confirmButtonText: "Si, eliminar!",
+                    closeOnConfirm: false
+                }, function () {
+                            swal("Eliminada", "Se elimino correctamente.", "success");
+                    
+                });
+            }
+
+        });
+
+         $(".select_tp").select2({
+                placeholder: "Filtrar por tipo de producto",
+                allowClear: true
+            });
+         
+
+        function getId(){
+            return $("input[name=producto_id]:checked").attr("id");
+        }
+
+    });
+</script>
+
+{%endblock%}

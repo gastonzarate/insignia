@@ -1,0 +1,154 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html>
+<head>
+    {% block head %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> {{company}} | Dashboard</title>
+
+    <link href="{% static 'admin/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
+    <!--Favicon-->
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}" />
+
+    {% endblock %}
+</head>
+
+<body class="skin-1">
+    <div id="wrapper">
+        <nav class="navbar-default navbar-static-side" role="navigation">
+            <div class="sidebar-collapse">
+                <ul class="nav metismenu" id="side-menu">
+                    <li class="nav-header">
+                        <div class="dropdown profile-element">
+                            <span>
+                                <i class="fa fa-user fa-3x text-white"></i>
+                            </span>
+                            <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                            <span class="clear">
+                                <span class="block m-t-xs">
+                                    <strong class="font-bold">{{full_name}}</strong>
+                                </span>
+                            </span>
+                            </a>
+                            {% block perfil %}
+                            <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                                <li><a href="{% url 'profile' %}">Ajustes Perfil</a></li>
+                                <li class="divider"></li>
+                                <li><a href="{% url 'logout_page' %}">Salir</a></li>
+                            </ul>
+                            {% endblock %}
+                        </div>
+                        <div class="logo-element">
+                            <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                                RM
+                            </a>
+                        </div>
+                    </li>
+                    {% block menu_inicio %}
+                    <li class="{% block home %} {% endblock %}">
+                        <a  href="{% url 'admin_home' %}">
+                            <i class="fa fa-home"></i>
+                            <span class="nav-label">Inicio</span>
+                        </a>
+                    </li>
+                    {% endblock %}
+                    {% block menu_productos %}
+                    <li class="{% block productos %} {% endblock %}">
+                        <a  href="{% url 'tienda_admin_productos' %}">
+                            <i class="fa fa-shopping-cart"></i>
+                            <span class="nav-label">Productos</span>
+                        </a>
+                    </li>
+                    {% endblock %}
+                    
+                    {% block nueva_opcion %}
+                    {% endblock %}
+
+                    {% block nueva_opcion2%}
+                    {% endblock %}
+                </ul>
+            </div>
+        </nav>
+    <div id="page-wrapper" class="gray-bg">
+        <div class="row border-bottom">
+            <nav class="navbar navbar-static-top white-bg" role="navigation" style="margin-bottom: 0">
+                <div class="navbar-header">
+                    <a id="side-nav" class="navbar-minimalize minimalize-styl-2 btn btn-primary" href="#">
+                        <i class="fa fa-bars"></i>
+                    </a>
+                </div>
+                {% block logout %}
+                <ul class="nav navbar-top-links navbar-right">
+                    {% block bienvenido %}
+                    <li>
+                        <span class="m-r-sm text-muted welcome-message">  Bienvenido {{name}}!</span>
+                    </li>
+                    <li>
+                        <a href="{% url 'logout_page' %}">
+                            <i class="fa fa-sign-out"></i> Salir
+                        </a>
+                    </li>
+                    {% endblock %}
+                </ul>
+                {% endblock %}
+            </nav>
+        </div>
+         <div class="row wrapper border-bottom white-bg page-heading">
+            <div class="col-lg-10">
+                <h2>{% block here %}Here{% endblock %}</h2>
+                <ol class="breadcrumb">
+                    <li>
+                        <a href="{% url 'admin_home' %}">Inicio</a>
+                    </li>
+                    {%block list_here %}
+                    <li>
+                        <a>UI Elements</a>
+                    </li>
+                    <li class="active">
+                        <strong>Icons</strong>
+                    </li>
+                    {% endblock %}
+                </ol>
+            </div>
+            <div class="col-lg-2">
+            </div>
+        </div>
+        {% block contenido %}
+        <div class="wrapper wrapper-content  animated fadeInRight">
+            <div class="row">
+                <div class="col-sm-8">
+                </div>
+            </div>
+        </div>
+        {% endblock %}
+        {% block copyright %}
+        <div class="footer" style="z-index: 0;">
+            <div class="text-center">
+                <strong>Copyright</strong> {{company}} Company &copy; 2017
+            </div>
+        </div>
+        {% endblock %}
+    </div>
+</div>
+
+<!-- Mainly scripts  -->
+<script src="{% static 'admin/js/jquery-2.1.1.js' %}"></script>
+<script src="{% static 'admin/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'admin/js/plugins/metisMenu/jquery.metisMenu.js' %} "></script>
+<!--Slimscroll-->
+<script src="{% static 'admin/js/plugins/slimscroll/jquery.slimscroll.min.js' %}"></script>
+<!-- Custom and plugin javascript -->
+<script src="{% static 'admin/js/inspinia.js' %}"></script>
+<script src="{% static 'admin/js/plugins/pace/pace.min.js' %}"></script>
+
+{% block javascript_custom %}
+
+{% endblock %}
+
+</body>
+</html>
