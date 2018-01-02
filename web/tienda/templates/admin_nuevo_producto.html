@@ -38,18 +38,18 @@
                             <h5> Crear un producto</h5>
                         </div>
 
-                        <!-- POPUP NUEVA MARCA-->
+                        <!-- POPUP NUEVA CATEGORIA-->
                         <div class="">
-                             <div id="modal-form-marca-producto" class="modal fade" aria-hidden="true">
+                             <div id="modal-form-categoria-producto" class="modal fade" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-body">
                                             <div class="row">
-                                                <div class="col-sm-12"><h3 class="m-t-none m-b">Nueva marca de producto</h3>
+                                                <div class="col-sm-12"><h3 class="m-t-none m-b">Nueva categoria</h3>
 
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-marca" type="text" placeholder="Ingresa el nombre de la marca" class="form-control"></div>
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-categoria" type="text" placeholder="Ingresa el nombre de la categoria" class="form-control"></div>
                                                         <div>
-                                                            <button id="btn-nueva-marca" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
+                                                            <button id="btn-nueva-categoria" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
                                                         </div>
                                                 </div>
                                                 
@@ -60,76 +60,72 @@
                         </div>
                     </div>
                     <!-- HASTA ACA -->
-                    <!-- POPUP NUEVO TIPO PRODUCTO-->
+                    <!-- POPUP NUEVO SUBCATEGORIA-->
                         <div class="">
-                             <div id="modal-form-tipo-producto" class="modal fade" aria-hidden="true">
+                             <div id="modal-form-subcategoria-producto" class="modal fade" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-body">
                                             <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva tipo de producto</h3>
-
-                                                    
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-tipo" type="text" placeholder="¿Que tipo de producto es?" class="form-control"></div>
-                                                        <div>
-                                                            <button id="btn-nuevo-tipo" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
-                                                        </div>
-                                                  
-                                                </div>
-                                                
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                        </div>
-                    </div>
-                    <!-- HASTA ACA -->
-                    <!-- POPUP NUEVA MARCA DE AUTO-->
-                        <div class="">
-                             <div id="modal-form-marca-auto" class="modal fade" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva marca de auto</h3>
-
-                                                 
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-marca-auto" type="text" placeholder="Ingresa el nombre de la marca" class="form-control"></div>
-                                                        <div>
-                                                            <button id="btn-nueva-marca-auto" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
-                                                        </div>
-                                                  
-                                                </div>
-                                                
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                        </div>
-                    </div>
-                    <!-- HASTA ACA -->
-                    <!-- POPUP NUEVO AUTO-->
-                        <div class="">
-                             <div id="modal-form-auto" class="modal fade" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-sm-12"><h3 class="m-t-none m-b">Nuevo auto</h3>
-
-                                                    
-                                                        <div  class="form-group"><label>Marca de auto</label>
-                                                        <select id="select-marca-nuevo-auto" class="form-control">
-                                                        {% for marca in marcas %}
-                                                        <option value="{{marca.id}}">{{marca.get_nombre}}</option>
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva subcategoria</h3>
+                                                        <div  class="form-group"><label>Categoria</label>
+                                                        <select id="select-marca-nuevo-auto" class="form-control categoria-producto">
+                                                        {% for categoria in categorias %}
+                                                        <option value="{{categoria.id}}">{categoria.get_nombre}}</option>
                                                         {%endfor%}
                                                         </select>
                                                         </div>
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-auto" type="text" placeholder="Ingresa el nombre del auto" class="form-control"></div>
+                                                        <div class="form-group"><label>Nombre</label><input id="nombre-subcategoria" type="text" placeholder="Ingresa el nombre de la subcategoria" class="form-control"></div>
                                                         <div>
-                                                            <button id="btn-nuevo-auto" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
+                                                            <button id="btn-nueva-subcategoria" class="btn btn-sm btn-success pull-right m-t-n-xs"><strong>Crear</strong></button>
                                                         </div>
-                                               
+                                                </div>
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                    <!-- POPUP NUEVO TAMAÑO -->
+                        <div class="">
+                             <div id="modal-form-tamaño-producto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo tamaño</h3>
+
+                                                 
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-tamaño" type="text" placeholder="Ingresa el tamaño" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nuevo-tamaño" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
+                                                        </div>
+                                                  
+                                                </div>
+                                                
+                                        </div>
+                                    </div>
+                                    </div>
+                                </div>
+                        </div>
+                    </div>
+                    <!-- HASTA ACA -->
+                    <!-- POPUP NUEVO TAMAÑO -->
+                        <div class="">
+                             <div id="modal-form-color-producto" class="modal fade" aria-hidden="true">
+                                <div class="modal-dialog">
+                                    <div class="modal-content">
+                                        <div class="modal-body">
+                                            <div class="row">
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo color</h3>
+
+                                                 
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-color" type="text" placeholder="Ingresa el color" class="form-control"></div>
+                                                        <div>
+                                                            <button id="btn-nuevo-color" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
+                                                        </div>
+                                                  
                                                 </div>
                                                 
                                         </div>
@@ -143,24 +139,28 @@
                             <form class="form-horizontal" method="post">
                                 {% csrf_token %}
                                 {% include 'home_form_errors.html' %}
+                                <div class="form-group"><label class="col-lg-2 control-label">Categoria</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <button data-toggle="modal" class="btn btn-success col-xs-12 col-md-3 col-md-offset-3" type="button"  href="#modal-form-categoria-producto">Nueva categoria</button>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Subcategoria</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        {{form.subcategoria}}
+                                        <span class="help-block m-b-none">Selecciona la subcategoria a la que pertenece</span>
+                                    </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button" href="#modal-form-subcategoria-producto"><i class="fa fa-plus"></i></button>
+                                </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Nombre</label>
-
                                     <div class="col-lg-10">{{form.nombre}} <span class="help-block m-b-none">¿Cual es el nombre del producto?</span></div>
                                         <!-- VER SI UN CODIGO SE PUEDE REPETIR <span class='alerta sr-only' style='color:red;'>El codigo del producto no se puede repetir</span> -->
-
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Descripcion</label>
                                     <div class="col-lg-10">{{form.descripcion}}
                                         <span class="help-block m-b-none">Ingresá una descripcion del mismo</span>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Subcategoria</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        {{form.subcategoria}}
-                                        <span class="help-block m-b-none">Selecciona las subcategorias a las que pertenece</span>
-                                    </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
-                                </div>
+                                
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
                                     <div class="col-lg-10">
                                         {{form.precio}}
@@ -179,21 +179,13 @@
                                         {{form.sexo}}
                                         <span class="help-block m-b-none">Es para hombre, mujer o unisex?</span>
                                     </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-marca-producto"><i class="fa fa-plus"></i></button>
-                                </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Marca</label>
-                                    <div class="col-lg-9 col-xs-10 ">
-                                        {{form.marca}}
-                                        <span class="help-block m-b-none">Seleccioná la marca del producto</span>
-                                    </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-marca-producto"><i class="fa fa-plus"></i></button>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Tamaño</label>
                                     <div class="col-lg-9 col-xs-10">
                                         {{form.tamaño}}
                                         <span class="help-block m-b-none">Seleccioná los tamaños disponibles</span>
                                     </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tamaño-producto"><i class="fa fa-plus"></i></button>
 
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Color</label>
@@ -201,11 +193,11 @@
                                         {{form.color}}
                                         <span class="help-block m-b-none">Seleccioná los colores disponibles</span>
                                     </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tipo-producto"><i class="fa fa-plus"></i></button>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-color-producto"><i class="fa fa-plus"></i></button>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Cantidad en stock</label>
                                     <div class="col-lg-10">
-                                        {{form.cantidad_stock}}
+                                        {{form.cantidad}}
                                         <span class="help-block m-b-none">¿Cuanto hay disponible?</span>
                                     </div>
                                 </div>
@@ -447,23 +439,23 @@
             }
         }
         
-        $('#btn-nueva-marca').click(function(){
+        $('#btn-nueva-categoria').click(function(){
 
-            nuevaMarca();
+            nuevaCategoria();
         });
 
-        function nuevaMarca(){
+        function nuevaCategoria(){
 
-            let nombre = $('#nombre-marca').val();
+            let nombre = $('#nombre-categoria').val();
             if(nombre){
 
                 let request = $.ajax({
 
                     type: "GET",
-                    url: "",
+                    url: "{% url 'admin_nueva_categoria' %}",
                     data:{
-
-                        "nombre-marca" : nombre
+                        
+                        "nombre-categoria" : nombre
                     },
                 });
                 request.done(function(response){
@@ -471,15 +463,14 @@
                     let creado = response.creado;
                     if(response.creado){
 
-                        $('.marca-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-marca-producto").modal('hide');//ocultamos el modal
+                        $('.categoria-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
-                        $('#nombre-marca').val(" ");
+                        $('#nombre-categoria').val(" ");
                         swal({
-                        title: "Nueva marca",
-                        text: "La nueva marca ya fue creada y seleccionada."
+                        title: "Nueva categoria",
+                        text: "La nueva categoria ya fue creada y seleccionada."
                     });
-
 
                     }
 
