@@ -116,6 +116,9 @@ class SubcategoriaRopa(models.Model):
     nombre = models.CharField(max_length=256)
     categoria = models.ForeignKey('CategoriaRopa')
 
+    def get_nombre(self):
+        return self.categoria.get_nombre()+"-"+self.nombre
+
 class CategoriaRopa(models.Model):
     nombre = models.CharField(max_length=256)
 
