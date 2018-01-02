@@ -1,6 +1,9 @@
+import os
+
 from django.db import models
 
 # Create your models here.
+from s3direct.fields import S3DirectField
 from accounts.models import MyUser
 
 
@@ -23,14 +26,13 @@ class Prenda(models.Model):
     precio = models.FloatField()
     descuento = models.FloatField()
     sexo = models.ForeignKey('Sexo')
-    marca = models.ForeignKey('Marca')
     tamaño = models.ForeignKey('Tamaño')
     cantidad_vendidas = models.IntegerField()
-    foto1 = models.ImageField()
-    foto2 = models.ImageField()
-    foto3 = models.ImageField()
-    foto4 = models.ImageField()
-    foto5 = models.ImageField()
+    foto1 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    foto2 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    foto3 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    foto4 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    foto5 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     color = models.ForeignKey('Color')
     cantidad = models.IntegerField()
     estado = models.ForeignKey('EstadoPrenda')

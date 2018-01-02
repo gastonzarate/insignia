@@ -38,23 +38,10 @@ def AdminNuevoProducto(request):
     template_name = 'admin_nuevo_producto.html'
 
     if request.method == 'POST':
-        form_nuevo_producto = FormNuevoProducto(request.POST)
-        if form_nuevo_producto.is_valid():
-            nombre = form_nuevo_producto.cleaned_data['nombre']
-            descripcion = form_nuevo_producto.cleaned_data['descripcion']
-            id_subcategoria = form_nuevo_producto.cleaned_data['subcategoria']
-            precio = form_nuevo_producto.cleaned_data['precio']
-            descuento = form_nuevo_producto.cleaned_data['descuento']
-            id_sexo = form_nuevo_producto.cleaned_data['sexo']
-            id_marca = form_nuevo_producto.cleaned_data['marca']
-            id_tamaño = form_nuevo_producto.cleaned_data['tamaño']
-            id_color = form_nuevo_producto.cleaned_data['color']
-            cantidad_stock = form_nuevo_producto.cleaned_data['cantidad_stock']
 
-            prenda = Prenda(nombre=nombre,descripcion=descripcion,subcategoria=id_subcategoria,precio=precio,descuento=descuento,sexo=id_sexo,
-                            marca=id_marca,tamaño=id_tamaño,color=id_color,cantidad=cantidad_stock,estado=EstadoPrenda.objects.filter(nombre='Stock'))
-            prenda.save()
-
+        form = FormNuevoProducto(request.POST)
+        if form.is_valid():
+            form.save()
             return HttpResponseRedirect(reverse('tienda_admin_nuevo_producto'))
     else:
         form = FormNuevoProducto()
