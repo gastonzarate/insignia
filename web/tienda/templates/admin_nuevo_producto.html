@@ -258,6 +258,51 @@
             }
         });
         
+<<<<<<< HEAD
+        traerAutos();
+        $('.marca-autos').change(function(){
+            
+            traerAutos();
+            
+        });
+
+        function traerAutos(){
+            let marca = $('.marca-autos').val();
+            let seleccionados = "";
+            let seleccionados_str = "";
+            if($('#select_autos').val()){
+                seleccionados = $('#select_autos').val();
+                seleccionados_str = seleccionados.toString();
+            }
+            else{
+                seleccionados_str = "";
+            }
+            if (marca){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "",
+                    data:{
+
+                        "seleccionados":seleccionados_str,
+                        "marca": marca
+                    },  
+                });
+                request.done(function(response){
+                    if(response.cant_autos > 0){
+                        console.log(seleccionados);
+                        $('#select_autos').html(response.autos);
+                        $('#select_autos').val(seleccionados);
+                        $('#select_autos').trigger("chosen:updated");
+                    }
+
+                })
+            }
+        }
+        
+
+        
+=======
+>>>>>>> 1d3f9eef905607a56769359a29c0c219a7638007
         $('#btn-nueva-categoria').click(function(){
             nuevaCategoria();
         });
@@ -294,7 +339,13 @@
         
         $('#btn-nuevo-color').click(function(){
 
+<<<<<<< HEAD
+        
+        $('#btn-nueva-subcategoria').click(function(){
+            nuevaSubcategoria();
+=======
             nuevoColor();
+>>>>>>> 1d3f9eef905607a56769359a29c0c219a7638007
         });
 
         function nuevoColor(){
