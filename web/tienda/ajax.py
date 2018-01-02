@@ -1,4 +1,4 @@
-from tienda.models import Prenda
+from tienda.models import Prenda, Color, Tamaño
 from django.http import JsonResponse
 from tienda.models import CategoriaRopa
 
@@ -10,7 +10,18 @@ def AdminEliminarProducto(request):
 
 def AdminNuevaCategoria(request):
     nombre = request.GET.get("nombre-categoria")
-
     categoria, creado = CategoriaRopa.objects.get_or_create(nombre=nombre)
-
     return JsonResponse({"creado":creado,"id":categoria.id,"nombre":categoria.get_nombre()})
+
+
+
+def AdminNuevoTamaño(request):
+    nombre = request.GET.get("nombre-tamaño")
+    tamaño, creado = Tamaño.objects.get_or_create(nombre=nombre)
+    return JsonResponse({"creado":creado,"id":tamaño.id,"nombre":tamaño.get_nombre()})
+
+
+def AdminNuevoColor(request):
+    nombre = request.GET.get("nombre-color")
+    color, creado = Color.objects.get_or_create(nombre=nombre)
+    return JsonResponse({"creado":creado,"id":color.id,"nombre":color.get_nombre()})

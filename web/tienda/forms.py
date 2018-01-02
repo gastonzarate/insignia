@@ -23,7 +23,7 @@ class FormNuevoProducto(forms.ModelForm):
             'precio':forms.NumberInput(attrs={'class':'form-control'}),
             'descuento':forms.NumberInput(attrs={'class':'form-control'}),
             'sexo':forms.Select(attrs={"required": True, "class": "form-control"}),
-            'tamaño':forms.Select(attrs={"required": True, "class": "form-control"}),
-            'color':forms.Select(attrs={"required": True, "class": "form-control"}),
+            'tamaño':forms.Select(attrs={"required": True, "class": "form-control tamaño-producto"}),
+            'color':forms.Select(attrs={"required": True, "class": "form-control color-producto"}),
             'cantidad':forms.NumberInput(attrs={'class':'form-control'})
         }

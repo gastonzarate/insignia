@@ -35,7 +35,7 @@ class Prenda(models.Model):
     foto5 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     color = models.ForeignKey('Color')
     cantidad = models.IntegerField()
-    estado = models.ForeignKey('EstadoPrenda')
+    estado = models.ForeignKey('EstadoPrenda',default=1)
 
     def get_nombre(self):
         return self.nombre
@@ -97,8 +97,14 @@ class Prenda(models.Model):
 class Color(models.Model):
     nombre = models.CharField(max_length=256)
 
+    def get_nombre(self):
+        return self.nombre
+
 class Tamaño(models.Model):
     nombre = models.CharField(max_length=256)
+
+    def get_nombre(self):
+        return self.nombre
 
 class Marca(models.Model):
     nombre = models.CharField(max_length=256)
