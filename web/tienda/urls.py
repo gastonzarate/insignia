@@ -11,7 +11,9 @@ urlpatterns = [
     url(r'^tienda/admin/editar/producto/$', AdminEditarProducto, name='tienda_admin_editar_producto'),
     url(r'^tienda/admin/eliminar/producto/$', AdminEliminarProducto, name='tienda_admin_eliminar_producto'),
     url(r'^tienda/checkout/$', CheckoutView, name='checkout'),
+    url(r'^tienda/nueva/categoria/$', AdminNuevaCategoria, name='admin_nueva_categoria'),
+    url(r'^tienda/nuevo/tamaño/$', AdminNuevoTamaño, name='admin_nuevo_tamaño'),
+    url(r'^tienda/nuevo/color/$', AdminNuevoColor, name='admin_nuevo_color'),
     url(r'^tienda/nueva/categoria$', AdminNuevaCategoria, name='admin_nueva_categoria'),
     url(r'^tienda/nueva/subcategoria$', AdminNuevaSubcategoria, name='admin_nueva_subcategoria'),
-
 ]

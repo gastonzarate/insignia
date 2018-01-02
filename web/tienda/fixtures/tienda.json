@@ -1,20 +1,20 @@
 [
   {
-    "model":"tienda.prenda",
+    "model":"tienda.sexo",
     "fields":{
       "nombre":"Masculino"
     },
     "pk":1
   },
   {
-    "model":"tienda.prenda",
+    "model":"tienda.sexo",
     "fields":{
       "nombre":"Femenino"
     },
     "pk":2
   },
   {
-    "model":"tienda.prenda",
+    "model":"tienda.sexo",
     "fields":{
       "nombre":"Unisex"
     },

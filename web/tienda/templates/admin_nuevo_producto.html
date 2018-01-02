@@ -225,151 +225,12 @@
 
     <!-- Jquery Validate -->
     <script src="{% static 'admin/js/plugins/validate/jquery.validate.min.js' %}"></script>
-<!--
-<script>
-    $(document).ready(function(){
-            
-
-            $(".num_id").on('keyup', function(){
-            numero = $(".num_id").val();
-            if(numero){
-
-                 let request = $.ajax({
-                    type: "GET",
-                    url: "",
-                    data:{
-                        "numero": numero
-                    },
-                });
-                request.done(function(response){
-                    if(response.existe==="true"){
-                        $(".alerta").removeClass("sr-only");
-                        $(".btn-crear").attr("disabled");
-                    }
-                    else{
-                        $(".alerta").addClass("sr-only");
-                    }
-                })
-            }
-
-        })
-
-          
-
-    });
-</script>
--->
-<script>
+    <script>
         $(document).ready(function(){
 
-            $('#id_codigo').focusout(function(){
-                codigo = $('#id_codigo').val();
-                let request = $.ajax({
-                    type: "GET",
-                    url: "",
-                    data:{
+        $("#wizard").steps();
 
-                        "codigo": codigo
-                    },  
-                });
-                request.done(function(response){
-                    if (response.existe == 'true'){
-                            swal({
-                                title: "Este codigo ya fue usado",
-                                text: "Estas intentando crear un ejemplar con un codigo ya utilizado."
-                            });
-                            $(".btn-crear").attr("disabled", true);
-                    }else{
-                        $(".btn-crear").attr("disabled", false);
-
-                    }
-
-                })
-            });
-
-            $("#wizard").steps();
-            $("#form").steps({
-                bodyTag: "fieldset",
-                onStepChanging: function (event, currentIndex, newIndex)
-                {
-                    // Always allow going backward even if the current step contains invalid fields!
-                    if (currentIndex > newIndex)
-                    {
-                        return true;
-                    }
-
-                    // Forbid suppressing "Warning" step if the user is to young
-                    if (newIndex === 3 && Number($("#age").val()) < 18)
-                    {
-                        return false;
-                    }
-
-                    var form = $(this);
-
-                    // Clean up if user went backward before
-                    if (currentIndex < newIndex)
-                    {
-                        // To remove error styles
-                        $(".body:eq(" + newIndex + ") label.error", form).remove();
-                        $(".body:eq(" + newIndex + ") .error", form).removeClass("error");
-                    }
-
-                    // Disable validation on fields that are disabled or hidden.
-                    form.validate().settings.ignore = ":disabled,:hidden";
-
-                    // Start validation; Prevent going forward if false
-                    return form.valid();
-                },
-                onStepChanged: function (event, currentIndex, priorIndex)
-                {
-                    // Suppress (skip) "Warning" step if the user is old enough.
-                    if (currentIndex === 2 && Number($("#age").val()) >= 18)
-                    {
-                        $(this).steps("next");
-                    }
-
-                    // Suppress (skip) "Warning" step if the user is old enough and wants to the previous step.
-                    if (currentIndex === 2 && priorIndex === 3)
-                    {
-                        $(this).steps("previous");
-                    }
-                },
-                onFinishing: function (event, currentIndex)
-                {
-                    var form = $(this);
-
-                    // Disable validation on fields that are disabled.
-                    // At this point it's recommended to do an overall check (mean ignoring only disabled fields)
-                    form.validate().settings.ignore = ":disabled";
-
-                    // Start validation; Prevent form submission if false
-                    return form.valid();
-                },
-                onFinished: function (event, currentIndex)
-                {
-                    var form = $(this);
-
-                    // Submit form input
-                    form.submit();
-                }
-            }).validate({
-                        errorPlacement: function (error, element)
-                        {
-                            element.before(error);
-                        },
-                        rules: {
-                            confirm: {
-                                equalTo: "#password"
-                            }
-                        }
-                    });
-            $('.chosen-select').chosen({width: "100%"});
-
-
-
-       });
-
-         $('.input-costo').keyup(function(){
+        $('.input-costo').keyup(function(){
 
                 let costo = $('.input-costo').val();
                 let porcentaje = 1.4;
@@ -378,7 +239,7 @@
                 $('.input-precio').empty();
                 $('.input-precio').val(nuevo_precio_2);
 
-            });
+        });
 
 
         $('#btn-porcentaje').click(function(){
@@ -395,10 +256,9 @@
                 $('.input-precio').val(nuevo_precio_2);
 
             }
-
-
         });
         
+<<<<<<< HEAD
         traerAutos();
         $('.marca-autos').change(function(){
             
@@ -441,18 +301,16 @@
         
 
         
+=======
+>>>>>>> 1d3f9eef905607a56769359a29c0c219a7638007
         $('#btn-nueva-categoria').click(function(){
-
             nuevaCategoria();
         });
 
         function nuevaCategoria(){
-
             let nombre = $('#nombre-categoria').val();
             if(nombre){
-
                 let request = $.ajax({
-
                     type: "GET",
                     url: "{% url 'admin_nueva_categoria' %}",
                     data:{
@@ -461,7 +319,6 @@
                     },
                 });
                 request.done(function(response){
-
                     let creado = response.creado;
                     if(response.creado){
 
@@ -480,184 +337,113 @@
 
         }
         
+        $('#btn-nuevo-color').click(function(){
 
+<<<<<<< HEAD
         
         $('#btn-nueva-subcategoria').click(function(){
+            nuevaSubcategoria();
+=======
+            nuevoColor();
+>>>>>>> 1d3f9eef905607a56769359a29c0c219a7638007
+        });
+
+        function nuevoColor(){
+
+            let nombre = $('#nombre-color').val();
+            if(nombre){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'admin_nuevo_color",
+                    data:{
+                        "nombre-color" : nombre
+                    },
+                });
+                request.done(function(response){
+                    let creado = response.creado;
+                    if(response.creado){
+                        $('.color-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-color-producto").modal('hide');//ocultamos el modal
+                        $('body').removeClass('modal-open');
+                        $('#nombre-color').val(" ");
+                        swal({
+                            title: "Nuevo color",
+                            text: "El nuevo color ya fue creado y seleccionado."
+                        });
+                    }
+                });
+            }
+        }
+
+
+        $('#btn-nueva-subcategoria').click(function(){
+
+            alert("Hola");
             nuevaSubcategoria();
         });
 
         function nuevaSubcategoria(){
 
             let id_categoria = $('.categoria-producto').val();
-            let nombre-subcategoria= $('#nombre-subcategoria').val();
-            if(nombre-subcategoria && nombre-categoria){
-
-                let request = $.ajax({
-
-                    type: "GET",
+            let nombre_subcategoria= $('#nombre-subcategoria').val();
+            if(nombre_subcategoria && nombre-categoria){
+            let request = $.ajax({
+                type: "GET",
                     url: "{% url 'admin_nueva_subcategoria' %}",
                     data:{
 
-                        "nombre-subcategoria" : nombre-subcategoria,
+                        "nombre-subcategoria" : nombre_subcategoria,
                         "id-categoria" : id_categoria
                     },
                 });
                 request.done(function(response){
-
                     let creado = response.creado;  
                     if(response.creado){
-
                         $('.subcategoria-producto').append(new Option(response.nombre,response.id, true, true));
                         $("#modal-form-subcategoria-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
-                        $('#nombre-tipo').val(" ");
+                        $('#nombre-color').val(" ");
                         swal({
                         title: "Nueva Subcategoria",
                         text: "La nueva subcategoria ya fue creado y seleccionada."
                     });
-
-
                     }
-
                 });
             }
-
         }
 
-        $('#btn-nueva-marca-auto').click(function(){
+        $('#btn-nuevo-tamaño').click(function(){
 
-            nuevaMarcaAuto();
+            nuevoTamaño();
         });
 
-        function nuevaMarcaAuto(){
+        function nuevoTamaño(){
 
-            let nombre = $('#nombre-marca-auto').val();
+            let nombre = $('#nombre-tamaño').val();
             if(nombre){
-
                 let request = $.ajax({
-
                     type: "GET",
-                    url: "",
+                    url: "{% url 'admin_nuevo_tamaño",
                     data:{
-
-                        "nombre-marca-auto" : nombre
+                        "nombre-tamaño" : nombre
                     },
                 });
                 request.done(function(response){
-
                     let creado = response.creado;
-
                     if(response.creado){
-
-                        $('.marca-autos').append(new Option(response.nombre,response.id, true, true));
-                        $('#select-marca-nuevo-auto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-marca-auto").modal('hide');//ocultamos el modal
+                        $('.tamaño-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
-                        $('#nombre-marca-auto').val(" ");
+                        $('#nombre-tamaño').val(" ");
                         swal({
-                        title: "Nueva marca de auto",
-                        text: "La nueva marca de auto fue creada y seleccionada."
-                    });
-
-
-                    }
-
-                });
-            }
-
-        }
-        
-        $('#eliminar-marca-auto').click(function(){
-
-            let id = $('.marca-autos').val();
-            if(id){
-                swal({
-                    title: "Estas seguro?",
-                    text: "Se eliminara la marca que seleccionaste",
-                    type: "warning",
-                    showCancelButton: true,
-                    confirmButtonColor: "#DD6B55",
-                    confirmButtonText: "Si, eliminar!",
-                    closeOnConfirm: false
-                }, function () {
-                            let request = $.ajax({
-
-                            type: "GET",
-                            url: "",
-                            data:{
-                                "marca_id":id
-                            },
+                            title: "Nuevo tamaño",
+                            text: "El nuevo tamaño ya fue creado y seleccionado."
                         });
-                        request.done(function(response){
-                            $(".marca-autos option[value='"+id+"']").remove();
-                            swal("Eliminada", "Se elimino la marca correctamente.", "success");
-                        });
-                    
-                });
-            }else{
-                swal({
-                    title: "Debe seleccionar una marca",
-                    text: "Seleccione la marca que desea eliminar."
+                    }
                 });
             }
-
-        });
-
-
-        $('#btn-nuevo-auto').click(function(){
-
-            nuevoAuto();
-        });
-        
-        function nuevoAuto(){
-
-            let id_marca = $('#select-marca-nuevo-auto').val();
-            let nombre = $('#nombre-auto').val();
-            if(nombre){
-                let request = $.ajax({
-
-                    type: "GET",
-                    url: "",
-                    data:{
-
-                        "nombre-auto" : nombre,
-                        "id-marca": id_marca
-                    },
-                });
-                request.done(function(response){
-
-                    let creado = response.creado;
-
-                    if(response.creado){
-
-                        $('#select_autos').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-auto").modal('hide');//ocultamos el modal
-                        $('body').removeClass('modal-open');
-                        $('#nombre-marca-auto').val(" ");
-                        $('#select_autos').trigger("chosen:updated");
-
-                        swal({
-                        title: "Nueva marca de auto",
-                        text: "La nueva marca de auto fue creada y seleccionada."
-                    });
-
-
-                    }
-                    else{
-                    swal({
-                        title: "Ya existe",
-                        text: "Ese auto ya fue creado."
-                    });
-
-                    }
-
-                });
-            }
-
         }
-
-                
-        
+    });
     </script>
 
 {% endblock %}
