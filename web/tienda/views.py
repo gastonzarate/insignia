@@ -2,7 +2,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from tienda.forms import FormNuevoProducto
-from tienda.models import Prenda, EstadoPrenda
+from tienda.models import Prenda, EstadoPrenda, CategoriaRopa
 
 
 def CatalogoView(request):
@@ -45,7 +45,7 @@ def AdminNuevoProducto(request):
             return HttpResponseRedirect(reverse('tienda_admin_nuevo_producto'))
     else:
         form = FormNuevoProducto()
-    return render(request,template_name,{'form':form})
+    return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
 
 def CheckoutView(request):
     template_name = 'tienda_checkout.html'
