@@ -113,6 +113,9 @@ class SubcategoriaRopa(models.Model):
 class CategoriaRopa(models.Model):
     nombre = models.CharField(max_length=256)
 
+    def get_nombre(self):
+        return self.nombre
+
 class EstadoPrenda(models.Model):
     nombre = models.CharField(max_length=256)
 

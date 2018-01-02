@@ -1,5 +1,5 @@
 from django.conf.urls import url
-from tienda.ajax import AdminEliminarProducto,AdminNuevaCategoria
+from tienda.ajax import *
 from tienda.views import *
 
 urlpatterns = [
@@ -12,4 +12,6 @@ urlpatterns = [
     url(r'^tienda/admin/eliminar/producto/$', AdminEliminarProducto, name='tienda_admin_eliminar_producto'),
     url(r'^tienda/checkout/$', CheckoutView, name='checkout'),
     url(r'^tienda/nueva/categoria$', AdminNuevaCategoria, name='admin_nueva_categoria'),
+    url(r'^tienda/nueva/subcategoria$', AdminNuevaSubcategoria, name='admin_nueva_subcategoria'),
+
 ]

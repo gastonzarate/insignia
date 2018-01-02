@@ -4,10 +4,10 @@
 {% block head %}
     {{block.super}}
     <!-- Sweet Alert -->
-    <link href="{% static 'inspinia2/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
-    <link href="{% static 'inspinia2/css/plugins/chosen/bootstrap-chosen.css' %}" rel="stylesheet">
-    <link href="{% static 'inspinia2/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css' %}" rel="stylesheet">
-    <link href="{% static 'inspinia2/css/plugins/steps/jquery.steps.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/chosen/bootstrap-chosen.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/steps/jquery.steps.css' %}" rel="stylesheet">
     <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
 
 {% endblock %}
@@ -69,9 +69,9 @@
                                             <div class="row">
                                                 <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva subcategoria</h3>
                                                         <div  class="form-group"><label>Categoria</label>
-                                                        <select id="select-marca-nuevo-auto" class="form-control categoria-producto">
+                                                        <select id="select-nueve-subcategoria" class="form-control categoria-producto">
                                                         {% for categoria in categorias %}
-                                                        <option value="{{categoria.id}}">{categoria.get_nombre}}</option>
+                                                        <option value="{{categoria.id}}">{{categoria.get_nombre}}</option>
                                                         {%endfor%}
                                                         </select>
                                                         </div>
@@ -214,17 +214,17 @@
 
 {% block javascript_custom %}
 <!-- Sweet alert -->
-<script src="{% static 'inspinia2/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+<script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
 
 
-<script src="{% static 'inspinia2/js/plugins/chosen/chosen.jquery.js' %}"></script>
+<script src="{% static 'admin/js/plugins/chosen/chosen.jquery.js' %}"></script>
 
  
     <!-- Steps -->
-    <script src="{% static 'inspinia2/js/plugins/staps/jquery.steps.min.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/staps/jquery.steps.min.js' %}"></script>
 
     <!-- Jquery Validate -->
-    <script src="{% static 'inspinia2/js/plugins/validate/jquery.validate.min.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/validate/jquery.validate.min.js' %}"></script>
 <!--
 <script>
     $(document).ready(function(){
@@ -454,7 +454,7 @@
                     type: "GET",
                     url: "{% url 'admin_nueva_categoria' %}",
                     data:{
-                        
+
                         "nombre-categoria" : nombre
                     },
                 });
@@ -463,14 +463,13 @@
                     let creado = response.creado;
                     if(response.creado){
 
+                          swal("Nueva categoria","La nueva categoria ya fue creada y seleccionada.","success");
+
                         $('.categoria-producto').append(new Option(response.nombre,response.id, true, true));
                         $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
                         $('#nombre-categoria').val(" ");
-                        swal({
-                        title: "Nueva categoria",
-                        text: "La nueva categoria ya fue creada y seleccionada."
-                    });
+                      
 
                     }
 
@@ -480,23 +479,26 @@
         }
         
 
-        $('#btn-nuevo-tipo').click(function(){
+        $('#btn-nueva-subcategoria').click(function(){
 
-            nuevoTipo();
+            alert("Hola");
+            nuevaSubcategoria();
         });
 
-        function nuevoTipo(){
+        function nuevaSubcategoria(){
 
-            let nombre = $('#nombre-tipo').val();
-            if(nombre){
+            let id_categoria = $('.categoria-producto').val();
+            let nombre-subcategoria= $('#nombre-subcategoria').val();
+            if(nombre-subcategoria && nombre-categoria){
 
                 let request = $.ajax({
 
                     type: "GET",
-                    url: "",
+                    url: "{% url 'admin_nueva_subcategoria' %}",
                     data:{
 
-                        "nombre-tipo" : nombre
+                        "nombre-subcategoria" : nombre-subcategoria,
+                        "id-categoria" : id_categoria
                     },
                 });
                 request.done(function(response){
@@ -504,13 +506,13 @@
                     let creado = response.creado;  
                     if(response.creado){
 
-                        $('.tipo-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-tipo-producto").modal('hide');//ocultamos el modal
+                        $('.subcategoria-producto').append(new Option(response.nombre,response.id, true, true));
+                        $("#modal-form-subcategoria-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
                         $('#nombre-tipo').val(" ");
                         swal({
-                        title: "Nueva tipo",
-                        text: "El nuevo tipo ya fue creado y seleccionado."
+                        title: "Nueva Subcategoria",
+                        text: "La nueva subcategoria ya fue creado y seleccionada."
                     });
 
 
