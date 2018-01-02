@@ -35,6 +35,63 @@ class Prenda(models.Model):
     cantidad = models.IntegerField()
     estado = models.ForeignKey('EstadoPrenda')
 
+    def get_nombre(self):
+        return self.nombre
+
+    def get_subcategoria(self):
+        return self.subcategoria
+
+    def get_sexo(self):
+        return self.sexo
+
+    def get_tamaño(self):
+        return self.tamaño
+
+    def get_cantidad_disponible(self):
+        return self.cantidad
+
+    def get_cantidad_vendidas(self):
+        return self.cantidad_vendidas
+
+    def get_descuento(self):
+        return self.descuento
+
+    def set_estado_id(self,id):
+        estado_id=id
+
+    def get_precio(self):
+        return self.precio
+
+    def get_estado(self):
+        return self.estado
+
+    def set_estado_eliminado(self):
+        self.estado.set_eliminado(self)
+
+    def eliminar(self):
+        if self.cantidad_vendidas>0:
+            self.set_estado_eliminado()
+            self.save()
+        else:
+            self.delete()
+
+    def set_data(self,prenda):
+        self.nombre = prenda.nombre
+        self.descripcion=prenda.descripcion
+        self.subcategoria = prenda.subcategoria
+        self.precio = prenda.precio
+        self.descuento=prenda.descuento
+        self.sexo=prenda.sexo
+        self.tamaño=prenda.tamaño
+        self.color=prenda.color
+        self.foto1=prenda.foto1
+        self.foto2=prenda.foto2
+        self.foto3=prenda.foto3
+        self.foto4=prenda.foto4
+        self.foto5=prenda.foto5
+        self.cantidad=prenda.cantidad
+        self.save()
+
 class Color(models.Model):
     nombre = models.CharField(max_length=256)
 
@@ -56,6 +113,9 @@ class CategoriaRopa(models.Model):
 
 class EstadoPrenda(models.Model):
     nombre = models.CharField(max_length=256)
+
+    def set_eliminado(self,prenda):
+        prenda.set_estado_id(3)
 
 class DetalleCarrito(models.Model):
     prenda = models.ForeignKey('Prenda')

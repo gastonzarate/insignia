@@ -1,9 +1,6 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
-
-# Create your views here.
 from django.urls import reverse
-
 from tienda.forms import FormNuevoProducto
 from tienda.models import Prenda, EstadoPrenda
 
@@ -25,6 +22,17 @@ def AdminHome(request):
 def AdminProductos(request):
     template_name = 'admin_productos.html'
     return render(request,template_name=template_name,context=None)
+
+def AdminEditarProducto(request):
+    prenda = Prenda.objects.get(id=request.GET.get("producto_id"))
+    if request.method == 'POST':
+        form = FormNuevoProducto(request.POST)
+        if form.is_valid():
+            prenda.set_data(form.save(commit=False))
+            return HttpResponseRedirect(reverse('tienda_admin_productos'))
+    else:
+        form = FormNuevoProducto(instance=prenda)
+    return render(request,'admin_nuevo_producto.html',{"form":form})
 
 def AdminNuevoProducto(request):
     template_name = 'admin_nuevo_producto.html'
@@ -50,7 +58,6 @@ def AdminNuevoProducto(request):
             return HttpResponseRedirect(reverse('tienda_admin_nuevo_producto'))
     else:
         form = FormNuevoProducto()
-
     return render(request,template_name,{'form':form})
 
 def CheckoutView(request):
