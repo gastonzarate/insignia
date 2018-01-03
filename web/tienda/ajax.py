@@ -30,3 +30,31 @@ def AdminNuevaSubcategoria(request):
     id_categoria = request.GET.get("id-categoria")
     subcategoria, creado = SubcategoriaRopa.objects.get_or_create(nombre=nombre,categoria_id=id_categoria)
     return JsonResponse({"creado":creado,"id":subcategoria.id,"nombre":subcategoria.get_nombre()})
+
+
+def AdminEliminarTamaño(request):
+    id = request.GET.get("id")
+    exito=False
+    if Tamaño.objects.filter(id=id).exists():
+        tamaño = Tamaño.objects.get(id=id)
+        tamaño.delete()
+        exito=True
+    return JsonResponse({"exito":exito})
+
+def AdminEliminarColor(request):
+    id = request.GET.get("id")
+    exito=False
+    if Color.objects.filter(id=id).exists():
+        color = Color.objects.get(id=id)
+        color.delete()
+        exito=True
+    return JsonResponse({"exito":exito})
+
+def AdminEliminarSubcategoria(request):
+    id = request.GET.get("id")
+    exito=False
+    if SubcategoriaRopa.objects.filter(id=id).exists():
+        subcategoria = SubcategoriaRopa.objects.get(id=id)
+        subcategoria.delete()
+        exito=True
+    return JsonResponse({"exito":exito})
