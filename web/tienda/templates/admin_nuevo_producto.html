@@ -150,6 +150,8 @@
                                         <span class="help-block m-b-none">Selecciona la subcategoria a la que pertenece</span>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button" href="#modal-form-subcategoria-producto"><i class="fa fa-plus"></i></button>
+                                    <button data-toggle="modal" class="btn btn-danger btn-circle col-xs-2 eliminar-subcategoria" style="margin-left: 5px;" type="button" href="#"><i class="fa fa-minus"></i></button>
+
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Nombre</label>
                                     <div class="col-lg-10">{{form.nombre}} <span class="help-block m-b-none">¿Cual es el nombre del producto?</span></div>
@@ -186,6 +188,8 @@
                                         <span class="help-block m-b-none">Seleccioná los tamaños disponibles</span>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tamaño-producto"><i class="fa fa-plus"></i></button>
+                                    <button data-toggle="modal" class="btn btn-danger btn-circle col-xs-2 eliminar-tamaño" style="margin-left: 5px;" type="button" href="#"><i class="fa fa-minus"></i></button>
+
 
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Color</label>
@@ -194,6 +198,8 @@
                                         <span class="help-block m-b-none">Seleccioná los colores disponibles</span>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-color-producto"><i class="fa fa-plus"></i></button>
+                                    <button data-toggle="modal" class="btn btn-danger btn-circle col-xs-2 eliminar-color" style="margin-left: 5px;" type="button" href="#"><i class="fa fa-minus"></i></button>
+
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Cantidad en stock</label>
                                     <div class="col-lg-10">
@@ -264,6 +270,7 @@
             }
         });
         
+
         $('#btn-nueva-categoria').click(function(){
             nuevaCategoria();
         });
@@ -362,6 +369,33 @@
                 });
             }
         }
+
+        $('.eliminar-subcategoria').click(function(){
+
+            let id_subcategoria = $('.subcategoria-producto').val();
+            alert(id_subcategoria);
+            if(id_subcategoria){
+                location.href = "{% url 'admin_eliminar_subcategoria' %}"
+            }
+        });
+
+
+        $('.eliminar-color').click(function(){
+
+            let id_subcategoria = $('.tamaño-producto').val();
+            if(id_subcategoria){
+                location.href = "{% url 'admin_eliminar_color' %}"
+            }
+        });
+
+
+        $('.eliminar-tamaño').click(function(){
+
+            let id_subcategoria = $('.color-producto').val();
+            if(id_subcategoria){
+                location.href = "{% url 'admin_eliminar_tamaño' %}"
+            }
+        });
 
         $('#btn-nuevo-tamaño').click(function(){
             nuevoTamaño();
