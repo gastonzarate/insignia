@@ -314,7 +314,7 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;
-                    if(response.creado){
+                    if(creado){
                         $('.color-producto').append(new Option(response.nombre,response.id, true, true));
                         $("#modal-form-color-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
@@ -351,7 +351,7 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;  
-                    if(response.creado){
+                    if(creado){
                         $('.subcategoria-producto').append(new Option(response.nombre,response.id, true, true));
                         $("#modal-form-subcategoria-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
@@ -383,7 +383,7 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;
-                    if(response.creado){
+                    if(creado){
                         $('.tamaño-producto').append(new Option(response.nombre,response.id, true, true));
                         $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
