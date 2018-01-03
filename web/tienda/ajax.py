@@ -33,28 +33,28 @@ def AdminNuevaSubcategoria(request):
 
 
 def AdminEliminarTamaño(request):
-    nombre = request.GET.get("nombre-tamaño")
+    id = request.GET.get("id")
     exito=False
-    if Tamaño.objects.filter(nombre=nombre).exists():
-        tamaño = Tamaño.objects.get(nombre=nombre)
+    if Tamaño.objects.filter(id=id).exists():
+        tamaño = Tamaño.objects.get(id=id)
         tamaño.delete()
         exito=True
     return JsonResponse({"exito":exito})
 
 def AdminEliminarColor(request):
-    nombre = request.GET.get("nombre-color")
+    id = request.GET.get("id")
     exito=False
-    if Color.objects.filter(nombre=nombre).exists():
-        color = Color.objects.get(nombre=nombre)
+    if Color.objects.filter(id=id).exists():
+        color = Color.objects.get(id=id)
         color.delete()
         exito=True
     return JsonResponse({"exito":exito})
 
 def AdminEliminarSubcategoria(request):
-    nombre = request.GET.get("nombre-subcategoria")
+    id = request.GET.get("id")
     exito=False
-    if SubcategoriaRopa.objects.filter(nombre=nombre).exists():
-        subcategoria = SubcategoriaRopa.objects.get(nombre=nombre)
+    if SubcategoriaRopa.objects.filter(id=id).exists():
+        subcategoria = SubcategoriaRopa.objects.get(id=id)
         subcategoria.delete()
         exito=True
     return JsonResponse({"exito":exito})
