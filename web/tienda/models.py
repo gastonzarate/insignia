@@ -27,7 +27,7 @@ class Prenda(models.Model):
     descuento = models.FloatField()
     sexo = models.ForeignKey('Sexo')
     tamaño = models.ForeignKey('Tamaño')
-    cantidad_vendidas = models.IntegerField()
+    cantidad_vendidas = models.IntegerField(null=True,blank=True)
     foto1 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto2 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto3 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
@@ -100,21 +100,38 @@ class Color(models.Model):
     def get_nombre(self):
         return self.nombre
 
+    def __str__(self):
+        return self.nombre
+
 class Tamaño(models.Model):
     nombre = models.CharField(max_length=256)
 
     def get_nombre(self):
         return self.nombre
 
+    def __str__(self):
+        return self.nombre
+
 class Marca(models.Model):
     nombre = models.CharField(max_length=256)
+
+    def __str__(self):
+        return self.nombre
 
 class Sexo(models.Model):
     nombre = models.CharField(max_length=256)
 
+
+    def __str__(self):
+        return self.nombre
+
 class SubcategoriaRopa(models.Model):
     nombre = models.CharField(max_length=256)
     categoria = models.ForeignKey('CategoriaRopa')
+
+    def __str__(self):
+        return self.categoria.get_nombre()+"-"+self.nombre
+
 
     def get_nombre(self):
         return self.categoria.get_nombre()+"-"+self.nombre
@@ -125,11 +142,17 @@ class CategoriaRopa(models.Model):
     def get_nombre(self):
         return self.nombre
 
+    def __str__(self):
+        return self.nombre
+
 class EstadoPrenda(models.Model):
     nombre = models.CharField(max_length=256)
 
     def set_eliminado(self,prenda):
         prenda.set_estado_id(3)
+
+    def __str__(self):
+        return self.nombre
 
 class DetalleCarrito(models.Model):
     prenda = models.ForeignKey('Prenda')
@@ -145,6 +168,9 @@ class CarritoCompra(models.Model):
 
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
+
+    def __str__(self):
+        return self.nombre
 
 class SuscriptoNewsletter(models.Model):
     email = models.EmailField()
