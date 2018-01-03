@@ -69,7 +69,7 @@
                                             <div class="row">
                                                 <div class="col-sm-12 "><h3 class="m-t-none m-b">Nueva subcategoria</h3>
                                                         <div  class="form-group"><label>Categoria</label>
-                                                        <select id="select-nueve-subcategoria" class="form-control categoria-producto">
+                                                        <select id="select-nueva-subcategoria" class="form-control categoria-producto">
                                                         {% for categoria in categorias %}
                                                         <option value="{{categoria.id}}">{{categoria.get_nombre}}</option>
                                                         {%endfor%}
@@ -296,18 +296,13 @@
             nuevoColor();
         });
 
-
-        $('#btn-nueva-subcategoria').click(function(){
-            nuevaSubcategoria();
-        });
-
         function nuevoColor(){
 
             let nombre = $('#nombre-color').val();
             if(nombre){
                 let request = $.ajax({
                     type: "GET",
-                    url: "{% url 'admin_nuevo_color",
+                    url: "{% url 'admin_nuevo_color' %}",
                     data:{
                         "nombre-color" : nombre
                     },
@@ -319,10 +314,7 @@
                         $("#modal-form-color-producto").modal('hide');//ocultamos el modal
                         $('body').removeClass('modal-open');
                         $('#nombre-color').val(" ");
-                        swal({
-                            title: "Nuevo color",
-                            text: "El nuevo color ya fue creado y seleccionado."
-                        });
+                        swal("Nuevo color","El nuevo color ya fue creado y seleccionado.","success");
                     }
                 });
             }
@@ -331,15 +323,15 @@
 
         $('#btn-nueva-subcategoria').click(function(){
 
-            alert("Hola");
             nuevaSubcategoria();
+
         });
 
         function nuevaSubcategoria(){
 
             let id_categoria = $('.categoria-producto').val();
             let nombre_subcategoria= $('#nombre-subcategoria').val();
-            if(nombre_subcategoria && nombre-categoria){
+            if(nombre_subcategoria && id_categoria){
             let request = $.ajax({
                 type: "GET",
                     url: "{% url 'admin_nueva_subcategoria' %}",
@@ -373,10 +365,11 @@
         function nuevoTamaño(){
 
             let nombre = $('#nombre-tamaño').val();
+            alert(nombre);
             if(nombre){
                 let request = $.ajax({
                     type: "GET",
-                    url: "{% url 'admin_nuevo_tamaño",
+                    url: "{% url 'admin_nuevo_tamaño' %}",
                     data:{
                         "nombre-tamaño" : nombre
                     },
