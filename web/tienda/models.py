@@ -37,6 +37,10 @@ class Prenda(models.Model):
     cantidad = models.IntegerField()
     estado = models.ForeignKey('EstadoPrenda',default=1)
 
+
+    def __str__(self):
+        return self.nombre
+
     def get_nombre(self):
         return self.nombre
 

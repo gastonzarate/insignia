@@ -372,30 +372,86 @@
 
         $('.eliminar-subcategoria').click(function(){
 
-            let id_subcategoria = $('.subcategoria-producto').val();
-            alert(id_subcategoria);
-            if(id_subcategoria){
-                location.href = "{% url 'admin_eliminar_subcategoria' %}"
+            let id = $('.subcategoria-producto').val();
+            if(id){
+            let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'admin_eliminar_subcategoria' %}",
+                    data:{
+                        "id" : id
+                    },
+                });
+                request.done(function(response){
+                    let exito = response.exito;
+                    $('.subcategoria-producto').val("");
+
+                    if(exito){
+                        swal("Eliminar subcategoria","Se elimino la subcategoria.","success");
+                        $(".subcategoria-producto option[value='"+id+"']").remove();
+
+                    }else{
+                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
+                    }
+                });
             }
-        });
 
-
-        $('.eliminar-color').click(function(){
-
-            let id_subcategoria = $('.tamaño-producto').val();
-            if(id_subcategoria){
-                location.href = "{% url 'admin_eliminar_color' %}"
-            }
         });
 
 
         $('.eliminar-tamaño').click(function(){
 
-            let id_subcategoria = $('.color-producto').val();
-            if(id_subcategoria){
-                location.href = "{% url 'admin_eliminar_tamaño' %}"
+            let id = $('.tamaño-producto').val();
+            if(id){
+            let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'admin_eliminar_tamaño' %}",
+                    data:{
+                        "id" : id
+                    },
+                });
+                request.done(function(response){
+                    let exito = response.exito;
+                    $('.tamaño-producto').val("");
+
+                    if(exito){
+                        swal("Eliminar tamaño","Se elimino el tamaño.","success");
+                        $(".tamaño-producto option[value='"+id+"']").remove();
+                    }else{
+                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
+                    }
+                });
             }
+
         });
+
+
+        $('.eliminar-color').click(function(){
+
+            let id = $('.color-producto').val();
+            if(id){
+            let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'admin_eliminar_color' %}",
+                    data:{
+                        "id" : id
+                    },
+                });
+                request.done(function(response){
+                    let exito = response.exito;
+                    $('.color-producto').val("");
+
+                    if(exito){
+                        swal("Eliminar color","Se elimino el color.","success");
+                        $(".color-producto option[value='"+id+"']").remove();
+
+                    }else{
+                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
+                    }
+                });
+            }
+
+        });
+
 
         $('#btn-nuevo-tamaño').click(function(){
             nuevoTamaño();

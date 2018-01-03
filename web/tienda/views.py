@@ -21,7 +21,7 @@ def AdminHome(request):
 
 def AdminProductos(request):
     template_name = 'admin_productos.html'
-    return render(request,template_name=template_name,context=None)
+    return render(request,template_name,{'productos':Prenda.objects.all()})
 
 def AdminEditarProducto(request):
     prenda = Prenda.objects.get(id=request.GET.get("producto_id"))
