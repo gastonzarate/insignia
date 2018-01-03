@@ -214,10 +214,10 @@
 
 {% block javascript_custom %}
 <!-- Sweet alert -->
-<script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
 
 
-<script src="{% static 'admin/js/plugins/chosen/chosen.jquery.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/chosen/chosen.jquery.js' %}"></script>
 
  
     <!-- Steps -->
@@ -275,16 +275,15 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;
-                    if(response.creado){
-
-                          swal("Nueva categoria","La nueva categoria ya fue creada y seleccionada.","success");
-
+                    $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
+                    $('body').removeClass('modal-open');
+                    $('#nombre-categoria').val(" ");
+                    if(creado){
+                        swal("Nueva categoria","La nueva categoria ya fue creada y seleccionada.","success");
                         $('.categoria-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
-                        $('body').removeClass('modal-open');
-                        $('#nombre-categoria').val(" ");
-                      
 
+                    }else{
+                        swal("La categoria ya existia","La nuevo categoria ya estaba creada.","success");
                     }
 
                 });
@@ -309,12 +308,14 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;
+                    $("#modal-form-color-producto").modal('hide');//ocultamos el modal
+                    $('body').removeClass('modal-open');
+                    $('#nombre-color').val(" ");
                     if(creado){
                         $('.color-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-color-producto").modal('hide');//ocultamos el modal
-                        $('body').removeClass('modal-open');
-                        $('#nombre-color').val(" ");
                         swal("Nuevo color","El nuevo color ya fue creado y seleccionado.","success");
+                    }else{
+                        swal("El color ya existia","El nuevo color ya estaba creado.","success");
                     }
                 });
             }
@@ -343,29 +344,26 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;  
+                    $("#modal-form-subcategoria-producto").modal('hide');//ocultamos el modal
+                    $('body').removeClass('modal-open');
+                    $('#nombre-subcategoria').val(" ");
                     if(creado){
                         $('.subcategoria-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-subcategoria-producto").modal('hide');//ocultamos el modal
-                        $('body').removeClass('modal-open');
-                        $('#nombre-color').val(" ");
-                        swal({
-                        title: "Nueva Subcategoria",
-                        text: "La nueva subcategoria ya fue creado y seleccionada."
-                    });
+                        swal("Nueva Subcategoria","La nueva subcategoria ya fue creado y seleccionada.","success");
+                    }else{
+                        swal("La subcategoria ya existia", "La nueva subcategoria ya estaba creada.", "success");
                     }
                 });
             }
         }
 
         $('#btn-nuevo-tamaño').click(function(){
-
             nuevoTamaño();
         });
 
         function nuevoTamaño(){
 
             let nombre = $('#nombre-tamaño').val();
-            alert(nombre);
             if(nombre){
                 let request = $.ajax({
                     type: "GET",
@@ -376,15 +374,15 @@
                 });
                 request.done(function(response){
                     let creado = response.creado;
+                    $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
+                    $('body').removeClass('modal-open');
+                    $('#nombre-tamaño').val(" ");
+
                     if(creado){
                         $('.tamaño-producto').append(new Option(response.nombre,response.id, true, true));
-                        $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
-                        $('body').removeClass('modal-open');
-                        $('#nombre-tamaño').val(" ");
-                        swal({
-                            title: "Nuevo tamaño",
-                            text: "El nuevo tamaño ya fue creado y seleccionado."
-                        });
+                        swal("Nuevo tamaño","El nuevo tamaño ya fue creado y seleccionado.","success");
+                    }else{
+                        swal("El tamaño ya existia","El nuevo tamaño ya estaba creado.","success");
                     }
                 });
             }
