@@ -44,6 +44,9 @@ class Prenda(models.Model):
     def get_nombre(self):
         return self.nombre
 
+    def get_descripcion(self):
+        return self.descripcion
+
     def get_subcategoria(self):
         return self.subcategoria
 
@@ -75,7 +78,7 @@ class Prenda(models.Model):
         self.estado.set_eliminado(self)
 
     def eliminar(self):
-        if self.cantidad_vendidas>0:
+        if self.get_cantidad_vendidas()>0:
             self.set_estado_eliminado()
             self.save()
         else:
