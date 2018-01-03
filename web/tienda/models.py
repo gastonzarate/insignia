@@ -60,7 +60,7 @@ class Prenda(models.Model):
         return self.cantidad
 
     def get_cantidad_vendidas(self):
-        return self.cantidad_vendidas
+        return self.cantidad_vendidas if self.cantidad_vendidas else 0
 
     def get_descuento(self):
         return self.descuento
