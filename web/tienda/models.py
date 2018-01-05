@@ -19,22 +19,44 @@ class Comentario(models.Model):
     titulo = models.CharField(max_length=256)
     user = models.ForeignKey(MyUser)
 
+class Ejemplar(models.Model):
+    precio = models.FloatField()
+    tamaño = models.ForeignKey('Tamaño')
+    color = models.ForeignKey('Color')
+    cantidad = models.IntegerField()
+    prenda = models.ForeignKey("Prenda")
+
+    def set_prenda(self,prenda):
+        self.prenda=prenda
+        self.save()
+
+    def get_precio(self):
+        return self.precio
+
+    def get_tamaño(self):
+        return self.tamaño
+
+    def get_color(self):
+        return self.color
+
+    def get_cantidad(self):
+        return self.cantidad
+
+    def get_preda(self):
+        return self.precio
+
 class Prenda(models.Model):
     nombre = models.CharField(max_length=256)
     descripcion = models.TextField()
     subcategoria = models.ForeignKey('SubcategoriaRopa')
-    precio = models.FloatField()
     descuento = models.FloatField()
     sexo = models.ForeignKey('Sexo')
-    tamaño = models.ForeignKey('Tamaño')
     cantidad_vendidas = models.IntegerField(null=True,blank=True)
     foto1 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto2 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto3 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto4 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto5 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
-    color = models.ForeignKey('Color')
-    cantidad = models.IntegerField()
     estado = models.ForeignKey('EstadoPrenda',default=1)
 
 
