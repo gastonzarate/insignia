@@ -40,29 +40,29 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              {% for prenda in carritocompra.get_detalle.get_prenda %}
+              <tr class="prenda{{prenda.id}}">
                 <td>
-                  <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="img/shop/cart/01.jpg" alt="Product"></a>
+                  <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_photo}}" alt="{{prenda.get_nombre}}"></a>
                     <div class="product-info">
-                      <h4 class="product-title"><a href="shop-single.html">Unionbay Park</a></h4><span><em>Size:</em> 10.5</span><span><em>Color:</em> Dark Blue</span>
+                      <h4 class="product-title"><a href="shop-single.html">{{prenda.get_nombre}}</a></h4><span><em>Talle:</em> {{prenda.get_tamaño}}</span><span><em>Color:</em>{{prenda.get_color}}</span>
                     </div>
                   </div>
                 </td>
                 <td class="text-center">
                   <div class="count-input">
-                    <select class="form-control">
-                      <option>1</option>
-                      <option>2</option>
-                      <option>3</option>
-                      <option>4</option>
-                      <option>5</option>
+                    <select class="form-control select-cantidad" name="select-cantidad">
+                      {% for nro in prenda.get_cantidad %}
+                      <option>{{forloop.counter}}</option>
+                      {% endfor %}
                     </select>
                   </div>
                 </td>
-                <td class="text-center text-lg text-medium">$43.90</td>
-                <td class="text-center text-lg text-medium">$18.00</td>
-                <td class="text-center"><a class="remove-from-cart" href="#" data-toggle="tooltip" title="Remove item"><i class="icon-cross"></i></a></td>
+                <td class="text-center text-lg text-medium">{{prenda.get_precio}}</td>
+                <td class="text-center text-lg text-medium">{{prenda.get_descuento}}</td>
+                <td class="text-center"><a id="{{prenda.id}}" class="remove" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
               </tr>
+              {% endfor %}
               <tr>
                 <td>
                   <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="img/shop/cart/02.jpg" alt="Product"></a>
@@ -211,5 +211,14 @@
 
 
       {% endblock %}
+      <script>
+        
+        $(document).ready(function(){
+        $("select[name=select-cantidad]").change(function(){
+              alert($('select[name=select-cantidad]').val());
+              
+          });
+      });
+      </script>
   </body>
 </html>
