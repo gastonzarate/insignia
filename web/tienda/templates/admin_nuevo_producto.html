@@ -87,54 +87,6 @@
                         </div>
                     </div>
                     <!-- HASTA ACA -->
-                    <!-- POPUP NUEVO TAMAÑO -->
-                        <div class="">
-                             <div id="modal-form-tamaño-producto" class="modal fade" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo tamaño</h3>
-
-                                                 
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-tamaño" type="text" placeholder="Ingresa el tamaño" class="form-control"></div>
-                                                        <div>
-                                                            <button id="btn-nuevo-tamaño" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
-                                                        </div>
-                                                  
-                                                </div>
-                                                
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                        </div>
-                    </div>
-                    <!-- HASTA ACA -->
-                    <!-- POPUP NUEVO TAMAÑO -->
-                        <div class="">
-                             <div id="modal-form-color-producto" class="modal fade" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo color</h3>
-
-                                                 
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-color" type="text" placeholder="Ingresa el color" class="form-control"></div>
-                                                        <div>
-                                                            <button id="btn-nuevo-color" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
-                                                        </div>
-                                                  
-                                                </div>
-                                                
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                        </div>
-                    </div>
-                    <!-- HASTA ACA -->
                         <div class="ibox-content">
                             <form class="form-horizontal" method="post">
                                 {% csrf_token %}
@@ -162,49 +114,17 @@
                                         <span class="help-block m-b-none">Ingresá una descripcion del mismo</span>
                                     </div>
                                 </div>
-                                
-                                <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
-                                    <div class="col-lg-10">
-                                        {{form.precio}}
-                                        <span class="help-block m-b-none">¿Cual es su precio?</span>
-                                    </div>
-                                </div>
+                           
                                 <div class="form-group"><label class="col-lg-2 control-label">Descuento</label>
-                                    <div class="col-lg-9 col-xs-10">
+                                    <div class="col-lg-10 col-xs-10">
                                         {{form.descuento}}
                                         <span class="help-block m-b-none">Puedes agregar un descuento si lo deseas</span>
                                     </div>
-                                    <button id="btn-porcentaje" data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button">%</button>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Sexo</label>
                                     <div class="col-lg-9 col-xs-10 ">
                                         {{form.sexo}}
                                         <span class="help-block m-b-none">Es para hombre, mujer o unisex?</span>
-                                    </div>
-                                </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Tamaño</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        {{form.tamaño}}
-                                        <span class="help-block m-b-none">Seleccioná los tamaños disponibles</span>
-                                    </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-tamaño-producto"><i class="fa fa-plus"></i></button>
-                                    <button data-toggle="modal" class="btn btn-danger btn-circle col-xs-2 eliminar-tamaño" style="margin-left: 5px;" type="button" href="#"><i class="fa fa-minus"></i></button>
-
-
-                                </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Color</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        {{form.color}}
-                                        <span class="help-block m-b-none">Seleccioná los colores disponibles</span>
-                                    </div>
-                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-color-producto"><i class="fa fa-plus"></i></button>
-                                    <button data-toggle="modal" class="btn btn-danger btn-circle col-xs-2 eliminar-color" style="margin-left: 5px;" type="button" href="#"><i class="fa fa-minus"></i></button>
-
-                                </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Cantidad en stock</label>
-                                    <div class="col-lg-10">
-                                        {{form.cantidad}}
-                                        <span class="help-block m-b-none">¿Cuanto hay disponible?</span>
                                     </div>
                                 </div>
 
@@ -254,23 +174,7 @@
         });
 
 
-        $('#btn-porcentaje').click(function(){
-
-            console.log("entre");
-            let costo = $('.input-costo').val();
-            let porcentaje = $('.input-precio').val();
-
-            if(costo && porcentaje){
-                porcentaje = (porcentaje/100)+1;
-                let nuevo_precio = Math.round(costo * porcentaje);
-                nuevo_precio_2 = nuevo_precio.toFixed(2);
-                $('.input-precio').empty();
-                $('.input-precio').val(nuevo_precio_2);
-
-            }
-        });
-        
-
+    
         $('#btn-nueva-categoria').click(function(){
             nuevaCategoria();
         });
@@ -304,36 +208,6 @@
 
         }
         
-        $('#btn-nuevo-color').click(function(){
-            nuevoColor();
-        });
-
-        function nuevoColor(){
-
-            let nombre = $('#nombre-color').val();
-            if(nombre){
-                let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_nuevo_color' %}",
-                    data:{
-                        "nombre-color" : nombre
-                    },
-                });
-                request.done(function(response){
-                    let creado = response.creado;
-                    $("#modal-form-color-producto").modal('hide');//ocultamos el modal
-                    $('body').removeClass('modal-open');
-                    $('#nombre-color').val(" ");
-                    if(creado){
-                        $('.color-producto').append(new Option(response.nombre,response.id, true, true));
-                        swal("Nuevo color","El nuevo color ya fue creado y seleccionado.","success");
-                    }else{
-                        swal("El color ya existia","El nuevo color ya estaba creado.","success");
-                    }
-                });
-            }
-        }
-
 
         $('#btn-nueva-subcategoria').click(function(){
 
@@ -398,91 +272,6 @@
         });
 
 
-        $('.eliminar-tamaño').click(function(){
-
-            let id = $('.tamaño-producto').val();
-            if(id){
-            let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_eliminar_tamaño' %}",
-                    data:{
-                        "id" : id
-                    },
-                });
-                request.done(function(response){
-                    let exito = response.exito;
-                    $('.tamaño-producto').val("");
-
-                    if(exito){
-                        swal("Eliminar tamaño","Se elimino el tamaño.","success");
-                        $(".tamaño-producto option[value='"+id+"']").remove();
-                    }else{
-                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
-                    }
-                });
-            }
-
-        });
-
-
-        $('.eliminar-color').click(function(){
-
-            let id = $('.color-producto').val();
-            if(id){
-            let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_eliminar_color' %}",
-                    data:{
-                        "id" : id
-                    },
-                });
-                request.done(function(response){
-                    let exito = response.exito;
-                    $('.color-producto').val("");
-
-                    if(exito){
-                        swal("Eliminar color","Se elimino el color.","success");
-                        $(".color-producto option[value='"+id+"']").remove();
-
-                    }else{
-                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
-                    }
-                });
-            }
-
-        });
-
-
-        $('#btn-nuevo-tamaño').click(function(){
-            nuevoTamaño();
-        });
-
-        function nuevoTamaño(){
-
-            let nombre = $('#nombre-tamaño').val();
-            if(nombre){
-                let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_nuevo_tamaño' %}",
-                    data:{
-                        "nombre-tamaño" : nombre
-                    },
-                });
-                request.done(function(response){
-                    let creado = response.creado;
-                    $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
-                    $('body').removeClass('modal-open');
-                    $('#nombre-tamaño').val(" ");
-
-                    if(creado){
-                        $('.tamaño-producto').append(new Option(response.nombre,response.id, true, true));
-                        swal("Nuevo tamaño","El nuevo tamaño ya fue creado y seleccionado.","success");
-                    }else{
-                        swal("El tamaño ya existia","El nuevo tamaño ya estaba creado.","success");
-                    }
-                });
-            }
-        }
     });
     </script>
 

@@ -71,7 +71,7 @@ Productos
                         </tr>
                         </thead>
                         <tbody>
-                        {% for producto in productos %}
+                        {% for ejemplar in prenda.get_ejemplares %}
                         <tr>
                             <td><input type="radio" name="ejemplar_id" id="{{ejemplar.id}}"></td>
                             <td>{{ejemplar.get_nombre}}</td>
