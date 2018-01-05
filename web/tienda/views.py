@@ -18,7 +18,6 @@ def ListaEjemplares(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)
     return render(request,"admin_ejemplares.html",{"prenda":prenda})
 
-
 def NuevoEjemplar(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)
     if request.method =="POST":
