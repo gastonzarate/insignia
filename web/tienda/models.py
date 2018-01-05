@@ -95,7 +95,13 @@ class Prenda(models.Model):
         return self.tamaño
 
     def get_cantidad_disponible(self):
-        return self.cantidad
+        total=0
+        for ejemplar in self.get_ejemplares():
+            total+=ejemplar.get_cantidad()
+        return total
+
+    def get_ejemplares(self):
+        return Ejemplar.objects.filter(prenda=self)
 
     def get_cantidad_vendidas(self):
         return self.cantidad_vendidas if self.cantidad_vendidas else 0
