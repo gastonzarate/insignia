@@ -89,6 +89,7 @@ TEMPLATES = [
                 'django.template.context_processors.static',
                 'django.contrib.messages.context_processors.messages',
                 'home.context_processors.site',
+                'home.context_processors.carrito_compra',
 
                 # Python Social Auth Context Processors
                 'social_django.context_processors.backends',

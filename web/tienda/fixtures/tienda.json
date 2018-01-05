@@ -40,5 +40,19 @@
       "nombre":"Eliminado"
     },
     "pk":3
+  },
+  {
+    "model":"tienda.estadocarrito",
+    "fields":{
+      "nombre":"Incompleto"
+    },
+    "pk":1
+  },
+  {
+    "model":"tienda.estadocarrito",
+    "fields":{
+      "nombre":"Pagado"
+    },
+    "pk":2
   }
 ]
