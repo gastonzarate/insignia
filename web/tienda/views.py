@@ -10,8 +10,8 @@ def CatalogoView(request):
 
     return render(request,template_name=template_name,context=None)
 
-def CarritoView(request):
-    template_name = 'tienda_carrito.html'
+def PrendaVerMas(request,prenda_id):
+    template_name = 'tienda_catalogo.html'
 
     return render(request,template_name=template_name,context=None)
 
@@ -50,4 +50,37 @@ def AdminNuevoProducto(request):
 def CheckoutView(request):
     template_name = 'tienda_checkout.html'
     return render(request,template_name=template_name,context=None)
+
+
+def AgregarCarrito(request,prenda_id):
+    prenda = get_object_or_404(Prenda,id=producto_id)
+    cantidad = int(request.GET.get("cantidad","1"))
+    if request.GET.get("next"):
+        next = request.GET.get("next").replace(".-.", "&")
+    else:
+        next= reverse('tienda_admin_prenda_ver_mas',kwargs={'prenda_id':prenda_id})
+    if not prenda.hay_stock(cantidad):
+        return HttpResponseRedirect(reverse("tienda_admin_prenda_ver_mas",kwargs={"prenda_id":prenda_id})+"?sin_stock=True")
+    user = request.user
+    if user.is_authenticated:
+        if CarritoCompra.objects.filter(user=user, estado=1).exists():
+            carrito =CarritoCompra.objects.get(user=user, estado=1)
+        else:
+            carrito = CarritoCompra(user=user)
+            carrito.save()
+
+        carrito.agregar_prenda(producto,cantidad)
+        return HttpResponseRedirect(next)
+
+    else:
+        return HttpResponseRedirect(reverse('login_page',kwargs={"prenda_id":prenda_id}))
+
+
+def CarritoView(request):
+    if request.carritocompra:
+        return render(request, "tienda_carrito.html")
+    else:
+        return HttpResponseRedirect(reverse('tienda_productos'))
+
+
 

@@ -50,6 +50,9 @@ class Prenda(models.Model):
     def get_sexo(self):
         return self.sexo
 
+    def hay_stock(self,cantidad):
+        return (self.get_cantidad_disponible()-cantidad>0)
+
     def get_tamaño(self):
         return self.tamaño
 
@@ -161,23 +164,44 @@ class EstadoPrenda(models.Model):
 class DetalleCarrito(models.Model):
     prenda = models.ForeignKey('Prenda')
     carrito_compra = models.ForeignKey('CarritoCompra')
+    cantidad = models.IntegerField(default=1)
     precio = models.FloatField()
     descuento = models.FloatField()
 
+    def get_prenda(self):
+        return self.prenda
+
+    def get_carrito_compra(self):
+        return self.carrito_compra
+
+    def get_cantidad(self):
+        return self.cantidad
+
 class CarritoCompra(models.Model):
-    token = models.CharField(max_length=256)
     user = models.ForeignKey(MyUser)
-    estado = models.ForeignKey('EstadoCarrito')
+    estado = models.ForeignKey('EstadoCarrito',default=1)
     fecha_compra = models.DateField()
+
+    def get_detalle(self):
+        return DetalleCarrito.objects.filter(carrito_compra=self)
+
+    def agregar_prenda(self,prenda,cantidad):
+        DetalleCarrito.objects.create(carrito_compra=self,prenda=prenda,cantidad=cantidad)
+    def get_estado(self):
+        return self.estado
 
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
 
     def __str__(self):
         return self.nombre
+    def es_incompleta(self):
+        return (self.id==1)
 
 class SuscriptoNewsletter(models.Model):
     email = models.EmailField()
 
     def __str__(self):
         return self.email
+
+

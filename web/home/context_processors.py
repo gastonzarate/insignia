@@ -11,3 +11,7 @@ def site(request):
         'site': site,
         'site_root': SimpleLazyObject(lambda: "{0}://{1}".format(protocol, site.domain)),
     }
+
+def carrito_compra(request):
+    if user.is_authenticated:
+        return {"carritocompra":CarritoCompra(user=request.user,estado=1)}
