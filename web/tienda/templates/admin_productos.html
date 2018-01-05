@@ -62,6 +62,7 @@ Productos
                        <thead>
                         <tr>
                             <th>#</th>
+                            <th>Ver mas</th>
                             <th>Nombre</th>
                             <th>Descripcion</th>
                             <th>Subcategoria</th>
@@ -78,6 +79,7 @@ Productos
                         {%for producto in productos%}
                         <tr>
                             <td><input type="radio" name="producto_id" id="{{producto.id}}"></td>
+                            <td><a href="{% url 'tienda_admin_prenda_ver_mas' %}?producto_id={{producto.id}}">Ver más</a></td>
                             <td><a href="{% url 'tienda_admin_editar_producto' %}?producto_id={{producto.id}}">{{producto.get_nombre}}</a></td>
                             <td>{{producto.get_descripcion}}</td>
                             <td>{{producto.get_subcategoria}}</td>
