@@ -25,6 +25,7 @@ class Ejemplar(models.Model):
     color = models.ForeignKey('Color')
     cantidad = models.IntegerField()
     prenda = models.ForeignKey("Prenda")
+    estado = models.ForeignKey('EstadoPrenda', default=1)
 
     def set_prenda(self,prenda):
         self.prenda=prenda
@@ -44,6 +45,18 @@ class Ejemplar(models.Model):
 
     def get_preda(self):
         return self.precio
+
+    def set_estado_id(self,id):
+        self.estado_id=id
+
+    def eliminar(self):
+        self.set_estado_id(3)
+
+class EstadoEjemplar(models.Model):
+    nombre = models.CharField(max_length=256)
+
+    def __str__(self):
+        return self.nombre
 
 class Prenda(models.Model):
     nombre = models.CharField(max_length=256)

@@ -54,5 +54,26 @@
       "nombre":"Pagado"
     },
     "pk":2
+  },
+  {
+    "model":"tienda.estadoejemplar",
+    "fields":{
+      "nombre":"Stock"
+    },
+    "pk":1
+  },
+  {
+    "model":"tienda.estadoejemplar",
+    "fields":{
+      "nombre":"Sin Stock"
+    },
+    "pk":2
+  },
+  {
+    "model":"tienda.estadoejemplar",
+    "fields":{
+      "nombre":"Eliminado"
+    },
+    "pk":3
   }
 ]

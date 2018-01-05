@@ -19,6 +19,7 @@ urlpatterns = [
     url(r'^tienda/nueva/categoria/$', AdminNuevaCategoria, name='admin_nueva_categoria'),
     url(r'^tienda/nuevo/tamaño/$', AdminNuevoTamaño, name='admin_nuevo_tamaño'),
     url(r'^tienda/eliminar/tamaño/$', AdminEliminarTamaño, name='admin_eliminar_tamaño'),
+    url(r'^tienda/eliminar/ejemplar/$', AdminEliminarEjemplar, name='admin_eliminar_ejemplar'),
     url(r'^tienda/nuevo/color/$', AdminNuevoColor, name='admin_nuevo_color'),
     url(r'^tienda/eliminar/color/$', AdminEliminarColor, name='admin_eliminar_color'),
     url(r'^tienda/nueva/categoria$', AdminNuevaCategoria, name='admin_nueva_categoria'),
