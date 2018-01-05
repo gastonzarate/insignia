@@ -1,6 +1,7 @@
 import os
 from django.contrib.sites.shortcuts import get_current_site
 from django.utils.functional import SimpleLazyObject
+from tienda.models import CarritoCompra
 
 
 def site(request):
@@ -13,5 +14,7 @@ def site(request):
     }
 
 def carrito_compra(request):
-    if user.is_authenticated:
-        return {"carritocompra":CarritoCompra(user=request.user,estado=1)}
+    if request.user.is_authenticated and CarritoCompra.objects.filter(user=request.user,estado=1).exists():
+        return {"carritocompra":CarritoCompra.objects.get(user=request.user,estado=1)}
+    else:
+        return {}

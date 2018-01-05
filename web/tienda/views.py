@@ -15,6 +15,18 @@ def PrendaVerMas(request,prenda_id):
 
     return render(request,template_name=template_name,context=None)
 
+def NuevoEjemplar(request,prenda_id):
+    prenda = Prenda.objects.get(id=prenda_id)
+    if request.method =="POST":
+        form = NuevoEjemplarFormulario(request.post)
+        if form.is_valid():
+            ejemplar=form.save(commit=False)
+            ejemplar.set_prenda(prenda)
+            return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar"))
+    else:
+        form = NuevoEjemplarForm()
+    return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
+
 def AdminHome(request):
     template_name = 'admin_home.html'
     return render(request,template_name=template_name,context=None)
