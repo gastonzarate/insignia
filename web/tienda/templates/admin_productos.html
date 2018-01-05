@@ -156,9 +156,8 @@ Productos
                     },
                 });
                 request.done(function(response){
-                    if(response.borrado==="true"){
+                    if(response.borrado){
                         let i = $('#'+id).parent().parent().remove();
-
                         swal("Eliminado", "El prodcuto se ha borrado correctamente", "success");
 
                     }else{

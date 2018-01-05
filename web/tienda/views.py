@@ -42,7 +42,7 @@ def AdminNuevoProducto(request):
         form = FormNuevoProducto(request.POST)
         if form.is_valid():
             form.save()
-            return HttpResponseRedirect(reverse('tienda_admin_nuevo_producto'))
+            return HttpResponseRedirect(reverse('tienda_admin_productos'))
     else:
         form = FormNuevoProducto()
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
