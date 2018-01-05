@@ -83,6 +83,7 @@ class Prenda(models.Model):
             self.save()
         else:
             self.delete()
+        return True
 
     def set_data(self,prenda):
         self.nombre = prenda.nombre
