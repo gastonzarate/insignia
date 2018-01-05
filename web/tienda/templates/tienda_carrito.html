@@ -40,7 +40,7 @@
               </tr>
             </thead>
             <tbody>
-              {% for prenda in carritocompra.get_detalle.get_prenda %}
+              {% for detalle in carritocompra.get_detalle %}
               <tr class="prenda{{prenda.id}}">
                 <td>
                   <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_photo}}" alt="{{prenda.get_nombre}}"></a>
@@ -51,7 +51,7 @@
                 </td>
                 <td class="text-center">
                   <div class="count-input">
-                    <select class="form-control select-cantidad" name="select-cantidad">
+                    <select id="{{detalle.id}}" class="form-control select-cantidad" name="select-cantidad">
                       {% for nro in prenda.get_cantidad %}
                       <option>{{forloop.counter}}</option>
                       {% endfor %}
@@ -60,7 +60,7 @@
                 </td>
                 <td class="text-center text-lg text-medium">{{prenda.get_precio}}</td>
                 <td class="text-center text-lg text-medium">{{prenda.get_descuento}}</td>
-                <td class="text-center"><a id="{{prenda.id}}" class="remove" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
+                <td class="text-center"><a class="remove" name="{{prenda.id}}" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
               </tr>
               {% endfor %}
               <tr>
@@ -216,8 +216,29 @@
         $(document).ready(function(){
         $("select[name=select-cantidad]").change(function(){
               alert($('select[name=select-cantidad]').val());
-              
+              registrarCantidad();
           });
+
+             function registrarCantidad(id){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "{%url 'tienda_cambiar_detalle' %}",
+                    data:{
+                        "cantidad": id,
+                        "detalle_id":  
+                    },
+                });
+                request.done(function(response){
+                    if(response.borrado){
+                        let i = $('#'+id).parent().parent().remove();
+                        swal("Eliminado", "El prodcuto se ha borrado correctamente", "success");
+
+                    }else{
+                        swal("Error", "El producto no se ha borrado", "error");
+                    }
+                })
+        }
+
       });
       </script>
   </body>
