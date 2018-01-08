@@ -11,3 +11,4 @@ class MyUserForm(forms.Form):
         cel = forms.IntegerField(widget=forms.NumberInput(attrs={'class': 'form-control b-r-xl'}))
         password = forms.CharField(widget=forms.PasswordInput(attrs={'class':'form-control','type':'password'}))
         confirm_password = forms.CharField(widget=forms.PasswordInput(attrs={'class': 'form-control', 'type': 'password'}))
+        deseo_ofertas = forms.BooleanField(widget=forms.CheckboxInput(attrs={'class':"custom-control-input",'type':'checkbox'}))
