@@ -1,8 +1,8 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
-from tienda.forms import FormNuevoProducto
-from tienda.models import Prenda, EstadoPrenda, CategoriaRopa
+from tienda.forms import FormNuevoProducto, NuevoEjemplarFormulario
+from tienda.models import Prenda, EstadoPrenda, CategoriaRopa, Ejemplar
 
 
 def CatalogoView(request):
@@ -21,25 +21,26 @@ def ListaEjemplares(request,prenda_id):
 def NuevoEjemplar(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)
     if request.method =="POST":
-        form = NuevoEjemplarFormulario(request.post)
+        form = NuevoEjemplarFormulario(request.POST)
         if form.is_valid():
             ejemplar=form.save(commit=False)
             ejemplar.set_prenda(prenda)
-            return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar"))
+            return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar",kwargs={"prenda_id":prenda_id}))
     else:
-        form = NuevoEjemplarForm()
+        form = NuevoEjemplarFormulario()
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
 
 def EditarEjemplar(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)
+    id=request.GET.get("ejemplar_id","")
+    ejemplar = Ejemplar.objects.get(id=id)
     if request.method =="POST":
-        form = NuevoEjemplarFormulario(request.post)
+        form = NuevoEjemplarFormulario(request.POST)
         if form.is_valid():
-            ejemplar=form.save(commit=False)
-            ejemplar.set_prenda(prenda)
-            return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar"))
+            ejemplar.set_data(form.save(commit=False))
+            return HttpResponseRedirect(reverse("admin_ejemplares",kwargs={"prenda_id":prenda_id}))
     else:
-        form = NuevoEjemplarForm()
+        form = NuevoEjemplarFormulario(instance=ejemplar)
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
 
 def AdminHome(request):

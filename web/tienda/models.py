@@ -46,11 +46,25 @@ class Ejemplar(models.Model):
     def get_preda(self):
         return self.precio
 
+    def get_estado(self):
+        return self.estado
+
     def set_estado_id(self,id):
         self.estado_id=id
 
     def eliminar(self):
         self.set_estado_id(3)
+
+    def set_data(self,ejemplar):
+        self.precio=ejemplar.precio
+        self.tamaño=ejemplar.tamaño
+        self.color=ejemplar.color
+        self.cantidad=ejemplar.cantidad
+        if ejemplar.cantidad>0:
+            self.estado_id=1
+        else:
+            self.estado_id=2
+        self.save()
 
 class EstadoEjemplar(models.Model):
     nombre = models.CharField(max_length=256)

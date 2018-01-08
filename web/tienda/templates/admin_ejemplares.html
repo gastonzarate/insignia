@@ -5,7 +5,6 @@
     {{block.super}}
    <!-- Sweet Alert -->
     <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
-    <link href="{% static 'admin/css/plugins/dataTables/datatables.min.css' %}" rel="stylesheet">
 
 {% endblock%}
 
@@ -39,7 +38,7 @@ Productos
                 </div>
                 <div class="row">
                     <div class="col-xs-3 col-md-1 col-md-offset-8 text-center">
-                        <a href="{% url 'tienda_admin_nuevo_ejemplar' %}">
+                        <a href="{% url 'tienda_admin_nuevo_ejemplar' prenda_id=prenda.id%}">
                             <button class="btn btn-success">
                                 <i class="fa fa-plus fa-2x"></i>
                             </button>
@@ -62,11 +61,10 @@ Productos
                        <thead>
                         <tr>
                             <th>#</th>
-                            <th>Nombre</th>
                             <th>Tamaño</th>
                             <th>Cantidad Disponible</th>
-                            <th>Descuento</th>
                             <th>Precio</th>
+                            <th>Color</th>
                             <th>Estado</th>
                         </tr>
                         </thead>
@@ -74,11 +72,10 @@ Productos
                         {% for ejemplar in prenda.get_ejemplares %}
                         <tr>
                             <td><input type="radio" name="ejemplar_id" id="{{ejemplar.id}}"></td>
-                            <td>{{ejemplar.get_nombre}}</td>
                             <td>{{ejemplar.get_tamaño}}</td>
-                            <td>{{ejemplar.get_cantidad_disponible}}</td>
-                            <th>{{ejemplar.get_descuento}}</th>
+                            <td>{{ejemplar.get_cantidad}}</td>
                             <th>{{ejemplar.get_precio}}</th>
+                            <th>{{ejemplar.get_color}}</th>
                             <th>{{ejemplar.get_estado}}</th>
                         </tr>
                         {%endfor%}
@@ -95,16 +92,14 @@ Productos
 
 {%block javascript_custom %}
 <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
-<script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
 
 <script>
     $(document).ready(function(){
         
-        $(document).ready(function(){
         $("#edit").click(function(){
             id = getId();
             if(id){
-                location.href = "{% url 'tienda_admin_editar_ejemplar' %}?ejemplar_id=" + id;
+                location.href = "{% url 'tienda_admin_editar_ejemplar' prenda_id=prenda.id %}?ejemplar_id=" + id;
             }else{
                 swal({
                     title: "Debe seleccionar un producto",

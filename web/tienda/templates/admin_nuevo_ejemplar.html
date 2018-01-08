@@ -65,7 +65,7 @@
                                 {% include 'home_form_errors.html' %}
                                 
                                 <div class="form-group"><label class="col-lg-2 control-label">Nombre</label>
-                                    <div class="col-lg-10">{{form.nombre}} <span class="help-block m-b-none">¿Cual es el nombre del producto?</span></div>
+                                    <div class="col-lg-10">{{form.nombre}} <span class="help-block m-b-none">{{prenda.nombre}}</span></div>
                                         <!-- VER SI UN CODIGO SE PUEDE REPETIR <span class='alerta sr-only' style='color:red;'>El codigo del producto no se puede repetir</span> -->
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
