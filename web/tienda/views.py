@@ -24,8 +24,12 @@ def NuevoEjemplar(request,prenda_id):
         form = NuevoEjemplarFormulario(request.POST)
         if form.is_valid():
             ejemplar=form.save(commit=False)
+            seguir = request.POST.get("seguir")
             ejemplar.set_prenda(prenda)
-            return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar",kwargs={"prenda_id":prenda_id}))
+            if seguir == "1":
+                return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar", kwargs={"prenda_id": prenda_id}))
+            else:
+                return HttpResponseRedirect(reverse("tienda_admin_productos"))
     else:
         form = NuevoEjemplarFormulario()
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
@@ -69,8 +73,8 @@ def AdminNuevoProducto(request):
 
         form = FormNuevoProducto(request.POST)
         if form.is_valid():
-            form.save()
-            return HttpResponseRedirect(reverse('tienda_admin_productos'))
+            prenda = form.save()
+            return HttpResponseRedirect(reverse('tienda_admin_nuevo_ejemplar',kwargs={'prenda_id':prenda.id}))
     else:
         form = FormNuevoProducto()
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
