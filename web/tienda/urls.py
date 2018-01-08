@@ -5,10 +5,10 @@ from tienda.views import *
 urlpatterns = [
     url(r'^tienda/catalogo/$', CatalogoView, name='catalogo'),
     url(r'^tienda/carrito/$', CarritoView, name='carrito'),
-    url(r'^tienda/detalle/producto/()$', CarritoView, name='detalle_carrito'),
+    url(r'^tienda/detalle/producto/(?P<prenda_id>(\d*))/$', DetalleProducto, name='detalle_producto'),
     url(r'^carrito/eliminar/detalle/$', EliminarDetalle, name='tienda_eliminar_detalle'),
     url(r'^carrito/cambiar/detalle/$', CambiarCantidadDetalle, name='tienda_cambiar_detalle'),
-    url(r'^prenda/ver/mas/(?P<prenda_id>(\d*))/$', PrendaVerMas, name='tienda_admin_prenda_ver_mas'),
+    url(r'^producto/ver/mas/(?P<prenda_id>(\d*))/$', PrendaVerMas, name='tienda_admin_prenda_ver_mas'),
     url(r'^producto/ejemplares/(?P<prenda_id>(\d*))/$', ListaEjemplares, name='admin_ejemplares'),
     url(r'^nuevo/ejemplar/(?P<prenda_id>(\d*))/$', NuevoEjemplar, name='tienda_admin_nuevo_ejemplar'),
     url(r'^editar/ejemplar/(?P<prenda_id>(\d*))/$', EditarEjemplar, name='tienda_admin_editar_ejemplar'),
