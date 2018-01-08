@@ -30,6 +30,7 @@ class SignupView(FormView):
         cel = form.cleaned_data['cel']
         password = form.cleaned_data['password']
         confirm_password = form.cleaned_data['confirm_password']
+        deseo_ofertas = form.cleaned_data['deseo_ofertas']
 
         if password != confirm_password:
             form.add_error("password", "Las contraseñas no coinciden")
@@ -39,7 +40,9 @@ class SignupView(FormView):
             if len(user)==0:
                 user = MyUser.objects.create_user(email=email, password=password, first_name=first_name, last_name=last_name, cel=cel, username=email,
                                                   verify_email=False)
-
+                if deseo_ofertas:
+                    suscripto = SuscriptoNewsletter(email=email,user=user)
+                    suscripto.save()
             else:
                 user=user[0]
                 if user.verify_email:

@@ -261,13 +261,12 @@ class SuscriptoNewsletter(models.Model):
     email = models.EmailField()
     user = models.ForeignKey(MyUser,blank=True,null=True)
 
+    def __str__(self):
+        return self.email
+
     def get_email(self):
         return self.email
 
     def get_user(self):
-        return self.user
-
-    def __str__(self):
         return self.email
-
 
