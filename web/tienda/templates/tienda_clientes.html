@@ -9,16 +9,16 @@
 
 {% endblock%}
 
-{%block productos%}
+{%block clientes%}
 active
 {%endblock%}
 
 {%block here%}
-Productos
+Clientes Suscriptos
 {%endblock%}
 
 {%block list_here%}
-<li>Productos</li>
+<li>Clientes Suscriptos</li>
 {%endblock%}
 
 {%block contenido%}
@@ -27,13 +27,13 @@ Productos
         <div class="col-lg-12">
             <div class="ibox float-e-margins">
                 <div class="row">
-                    <div class="col-xs-3 col-md-1 col-md-offset-8 text-center">
+                    <div class="col-xs-3 col-md-1 col-md-offset-11 text-center">
                         <small>Enviar email</small>
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-xs-3 col-md-1 col-md-offset-8 text-center">
-                        <a href="{% url 'tienda_admin_nuevo_producto' %}">
+                    <div class="col-xs-3 col-md-1 col-md-offset-11 text-center">
+                        <a href="malito:{%for sus in suscriptos%}{{sus.get_email}},{%endfor%}">
                             <button class="btn btn-success">
                                 <i class="fa fa-plus fa-2x"></i>
                             </button>
@@ -45,52 +45,37 @@ Productos
                         <table class="table table-striped table-bordered table-hover dataTables-example" >
                        <thead>
                         <tr>
-                            <th>#</th>
-                            <th>Ver</th>
+                            <th>Email</th>
                             <th>Nombre</th>
-                            <th>Descripcion</th>
-                            <th>Subcategoria</th>
-                            <th>Sexo</th>
-                            <th>Cantidad Disponible</th>
-                            <th>Cantidad Vendidas</th>
-                            <th>Descuento</th>
-                            <th>Estado</th>
-                            <th>Ver</th>
+                            <th>Apellido</th>
+                            <th>Celular</th>
                         </tr>
                         </thead>
                         <tbody>
-                        {%for producto in productos%}
+                        {%for sus in suscriptos%}
                         <tr>
-                            <td><input type="radio" name="producto_id" id="{{producto.id}}"></td>
-                            <td><a href="{% url 'admin_ejemplares'  prenda_id=producto.id %}"><button class="btn btn-default">Modelos</button></a></td>
-                            <td><a href="{% url 'tienda_admin_editar_producto' %}?producto_id={{producto.id}}">{{producto.get_nombre}}</a></td>
-                            <td>{{producto.get_descripcion}}</td>
-                            <td>{{producto.get_subcategoria}}</td>
-                            <td>{{producto.get_sexo}}</td>
-                            <td>{{producto.get_cantidad_disponible}}</td>
-                            <td>{{producto.get_cantidad_vendidas}}</td>
-                            <th>{{producto.get_descuento}}</th>
-                            <th>{{producto.get_estado}}</th>
-                            <th><a href="{% url 'detalle_producto'  prenda_id=producto.id %}"><button class="btn btn-default"><i class="fa fa-link"></i></button></a></th>
+                            <td>{{sus.get_email}}</td>
+                            {%if producto.get_user %}
+                            <td>{{producto.get_user.get_first_name}}</td>
+                            <td>{{producto.get_user.get_last_name}}</td>
+                            <td>{{producto.get_user.get_cel}}</td>
+                            {%else%}
+                            <td>No es usuario</td>
+                            <td>No es usuario</td>
+                            <td>No es usuario</td>
+                            {%endif%}}
+
                         </tr>
                         {%endfor%}
                         </tbody>
                         <tfoot>
                         <tr>
-                            <th>#</th>
-                            <th>Ver</th>
+                            <th>Email</th>
                             <th>Nombre</th>
-                            <th>Descripcion</th>
-                            <th>Subcategoria</th>
-                            <th>Sexo</th>
-                            <th>Cantidad Disponible</th>
-                            <th>Cantidad Vendidas</th>
-                            <th>Descuento</th>
-                            <th>Estado</th>
-                            <th>Ver</th>
+                            <th>Apellido</th>
+                            <th>Celular</th>
                         </tr>
                         </tfoot>
-
                     </table>
                     </div>
                 </div>
@@ -152,68 +137,6 @@ Productos
 
             });
 
-        $("#edit").click(function(){
-            id = getId();
-            if(id){
-                location.href = "{% url 'tienda_admin_editar_producto' %}?producto_id=" + id;
-            }else{
-                swal({
-                    title: "Debe seleccionar un producto",
-                    text: "Seleccione el producto que desea editar."
-                });
-            }
-        });
-
-        $("#eliminar").click(function(){
-            id = getId();
-            if(id){
-              swal({
-                title: "¿Esta seguro que desea eliminar el producto?",
-                text: "No podra volver a visualizarlo.",
-                type: "warning",
-                showCancelButton: true,
-                confirmButtonColor: "#DD6B55",
-                confirmButtonText: "Si, borralo!",
-                cancelButtonText: "Cancelar!",
-                closeOnConfirm: false,
-                closeOnCancel: false,
-            }, function (isConfirm) {
-                if(isConfirm){
-                    borrarProducto(id);
-                }else{
-                    swal("Cancelado", "El producto no se ha borrado :)", "error");
-                }
-            });
-            }else{
-                swal({
-                    title: "Debe seleccionar un producto",
-                    text: "Seleccione el producto que desea eliminar."
-                });
-            }
-        })
-
-        function borrarProducto(id){
-                let request = $.ajax({
-                    type: "GET",
-                    url: "{%url 'tienda_admin_eliminar_producto' %}",
-                    data:{
-                        "producto_id": id
-                    },
-                });
-                request.done(function(response){
-                    if(response.borrado){
-                        let i = $('#'+id).parent().parent().remove();
-                        swal("Eliminado", "El prodcuto se ha borrado correctamente", "success");
-
-                    }else{
-                        swal("Error", "El producto no se ha borrado", "error");
-                    }
-                })
-        }
-
-        function getId(){
-            return $("input[name=producto_id]:checked").attr("id");
-        }
 
     });
 </script>

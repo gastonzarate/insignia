@@ -2,7 +2,7 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
 from tienda.forms import FormNuevoProducto, NuevoEjemplarFormulario
-from tienda.models import Prenda, EstadoPrenda, CategoriaRopa, Ejemplar
+from tienda.models import Prenda, EstadoPrenda, CategoriaRopa, Ejemplar, SuscriptoNewsletter
 
 
 def CatalogoView(request):
@@ -12,7 +12,7 @@ def CatalogoView(request):
 
 def Clientes(request):
     template_name = 'tienda_clientes.html'
-    return render(request,template_name=template_name,context={})
+    return render(request,template_name=template_name,context={"suscriptos":SuscriptoNewsletter.objects.all()})
 
 
 def DetalleProducto(request,prenda_id):
