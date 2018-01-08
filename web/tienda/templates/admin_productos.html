@@ -62,7 +62,7 @@ Productos
                        <thead>
                         <tr>
                             <th>#</th>
-                            <th>Ver mas</th>
+                            <th>Ver</th>
                             <th>Nombre</th>
                             <th>Descripcion</th>
                             <th>Subcategoria</th>
@@ -71,13 +71,14 @@ Productos
                             <th>Cantidad Vendidas</th>
                             <th>Descuento</th>
                             <th>Estado</th>
+                            <th>Ver</th>
                         </tr>
                         </thead>
                         <tbody>
                         {%for producto in productos%}
                         <tr>
                             <td><input type="radio" name="producto_id" id="{{producto.id}}"></td>
-                            <td><a href="{% url 'admin_ejemplares'  prenda_id=producto.id %}"><button class="btn btn-default">Ver más</button></a></td>
+                            <td><a href="{% url 'admin_ejemplares'  prenda_id=producto.id %}"><button class="btn btn-default">Modelos</button></a></td>
                             <td><a href="{% url 'tienda_admin_editar_producto' %}?producto_id={{producto.id}}">{{producto.get_nombre}}</a></td>
                             <td>{{producto.get_descripcion}}</td>
                             <td>{{producto.get_subcategoria}}</td>
@@ -86,13 +87,14 @@ Productos
                             <td>{{producto.get_cantidad_vendidas}}</td>
                             <th>{{producto.get_descuento}}</th>
                             <th>{{producto.get_estado}}</th>
+                            <th><a href="{% url 'detalle_producto'  prenda_id=producto.id %}"><button class="btn btn-default"><i class="fa fa-link"></i></button></a></th>
                         </tr>
                         {%endfor%}
                         </tbody>
                         <tfoot>
                         <tr>
                             <th>#</th>
-                            <th>Ver mas</th>
+                            <th>Ver</th>
                             <th>Nombre</th>
                             <th>Descripcion</th>
                             <th>Subcategoria</th>
@@ -101,6 +103,7 @@ Productos
                             <th>Cantidad Vendidas</th>
                             <th>Descuento</th>
                             <th>Estado</th>
+                            <th>Ver</th>
                         </tr>
                         </tfoot>
 

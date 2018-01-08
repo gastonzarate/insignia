@@ -134,13 +134,13 @@ Stock
                 if(isConfirm){
                     borrarProducto(id);
                 }else{
-                    swal("Cancelado", "El producto no se ha borrado :)", "error");
+                    swal("Cancelado", "El modelo no se ha borrado :)", "error");
                 }
             });
             }else{
                 swal({
-                    title: "Debe seleccionar un producto",
-                    text: "Seleccione el producto que desea eliminar."
+                    title: "Debe seleccionar un modelo",
+                    text: "Seleccione el modelo que desea eliminar."
                 });
             }
         })
@@ -156,10 +156,10 @@ Stock
                 request.done(function(response){
                     if(response.borrado){
                         let i = $('#'+id).parent().parent().remove();
-                        swal("Eliminado", "El producto se ha borrado correctamente", "success");
+                        swal("Eliminado", "El modelo se ha borrado correctamente", "success");
 
                     }else{
-                        swal("Error", "El producto no se ha borrado", "error");
+                        swal("Error", "El modelo no se ha borrado", "error");
                     }
                 })
         }
