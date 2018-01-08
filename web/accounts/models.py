@@ -81,6 +81,10 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         verbose_name = _('user')
         verbose_name_plural = _('users')
 
+
+    def get_cel(self):
+        return self.cel
+
     def get_date_joined(self):
         return self.date_joined
 
@@ -121,36 +125,14 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     def set_is_active(self,is_active):
         self.is_active = is_active
 
-    def get_name_plan(self):
-        if self.get_plan() == None or self.get_plan().is_free():
-            return "Cuenta Gratuita"
-        else:
-            return "Cuenta Premium"
-
-    def get_plan(self):
-        return (self.get_customer().get_plan() if self.get_customer() != None  else Free.objects.all().first())
-
-
     def get_email(self):
         return self.email
-
-    def get_customer(self):
-        return self.customer
-
-    def set_customer(self,customer):
-        self.customer = customer
 
     def activate_email(self):
         self.verify_email = True
         self.is_active = True
         self.save(force_update=True,update_fields=['verify_email','is_active'])
         return self
-
-    def set_plan_free(self):
-        self.set_customer(None)
-
-    def set_customer(self, customer):
-        self.customer = customer
 
 
     def set_subscribe_email(self,subscribe_email):

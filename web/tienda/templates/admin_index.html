@@ -67,6 +67,12 @@
                     {% endblock %}
                     
                     {% block nueva_opcion %}
+                    <li class="{% block clientes %} {% endblock %}">
+                        <a  href="{% url 'admin_clientes' %}">
+                            <i class="fa fa-users"></i>
+                            <span class="nav-label">Clientes</span>
+                        </a>
+                    </li>
                     {% endblock %}
 
                     {% block nueva_opcion2%}
