@@ -41,7 +41,7 @@ class SignupView(FormView):
                 user = MyUser.objects.create_user(email=email, password=password, first_name=first_name, last_name=last_name, cel=cel, username=email,
                                                   verify_email=False)
                 if deseo_ofertas:
-                    suscripto = SuscriptoNewsletter(email=email)
+                    suscripto = SuscriptoNewsletter(email=email,user=user)
                     suscripto.save()
             else:
                 user=user[0]
