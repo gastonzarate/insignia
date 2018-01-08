@@ -10,6 +10,11 @@ def CatalogoView(request):
 
     return render(request,template_name=template_name,context=None)
 
+def Clientes(request):
+    template_name = 'tienda_clientes.html'
+    return render(request,template_name=template_name,context={})
+
+
 def DetalleProducto(request,prenda_id):
     template_name = 'tienda_catalogo.html'
     return render(request,template_name=template_name,context=None)

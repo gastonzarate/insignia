@@ -259,6 +259,7 @@ class EstadoCarrito(models.Model):
 
 class SuscriptoNewsletter(models.Model):
     email = models.EmailField()
+    user = models.ForeignKey(MyUser,blank=True,null=True)
 
     def __str__(self):
         return self.email

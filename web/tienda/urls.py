@@ -12,6 +12,7 @@ urlpatterns = [
     url(r'^producto/ejemplares/(?P<prenda_id>(\d*))/$', ListaEjemplares, name='admin_ejemplares'),
     url(r'^nuevo/ejemplar/(?P<prenda_id>(\d*))/$', NuevoEjemplar, name='tienda_admin_nuevo_ejemplar'),
     url(r'^editar/ejemplar/(?P<prenda_id>(\d*))/$', EditarEjemplar, name='tienda_admin_editar_ejemplar'),
+    url(r'^tienda/admin/clientes/$', Clientes, name='admin_clientes'),
     url(r'^tienda/admin/home/$', AdminHome, name='admin_home'),
     url(r'^tienda/admin/productos/$', AdminProductos, name='tienda_admin_productos'),
     url(r'^tienda/admin/nuevo/producto/$', AdminNuevoProducto, name='tienda_admin_nuevo_producto'),
