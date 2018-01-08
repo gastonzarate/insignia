@@ -8,16 +8,19 @@
 
 {% endblock%}
 
-{%block listaproductos%}
+{%block productos%}
 active
 {%endblock%}
 
+
 {%block here%}
-Productos
+Stock
 {%endblock%}
 
 {%block list_here%}
 <li>Productos</li>
+<li>{{prenda.nombre}}</li>
+<li class="active">Stock</li>
 {%endblock%}
 
 {%block contenido%}
@@ -56,6 +59,12 @@ Productos
                     </div>
                 </div>
             <div class="ibox-content">
+                <h2><a href="{% url 'detalle_producto' prenda_id=prenda.id%} ">{{prenda.get_nombre}}</a></h2>
+                <p>{{prenda.get_descripcion}}</p>
+                <p>{{prenda.get_subcategoria}}</p>
+                <p>{{prenda.get_sexo}}</p>
+                <p>Cantidad vendidas: {{prenda.get_cantidad_vendidas}}</p>
+                <p>Estado: {{prenda.get_estado}}</p>
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered table-hover dataTables-example" >
                        <thead>
@@ -72,7 +81,7 @@ Productos
                         {% for ejemplar in prenda.get_ejemplares %}
                         <tr>
                             <td><input type="radio" name="ejemplar_id" id="{{ejemplar.id}}"></td>
-                            <td>{{ejemplar.get_tamaño}}</td>
+                            <td><a href="{% url 'tienda_admin_editar_ejemplar' prenda_id=prenda.id %}?ejemplar_id={{ejemplar.id}}">{{ejemplar.get_tamaño}}</a></td>
                             <td>{{ejemplar.get_cantidad}}</td>
                             <th>{{ejemplar.get_precio}}</th>
                             <th>{{ejemplar.get_color}}</th>
@@ -125,13 +134,13 @@ Productos
                 if(isConfirm){
                     borrarProducto(id);
                 }else{
-                    swal("Cancelado", "El producto no se ha borrado :)", "error");
+                    swal("Cancelado", "El modelo no se ha borrado :)", "error");
                 }
             });
             }else{
                 swal({
-                    title: "Debe seleccionar un producto",
-                    text: "Seleccione el producto que desea eliminar."
+                    title: "Debe seleccionar un modelo",
+                    text: "Seleccione el modelo que desea eliminar."
                 });
             }
         })
@@ -147,10 +156,10 @@ Productos
                 request.done(function(response){
                     if(response.borrado){
                         let i = $('#'+id).parent().parent().remove();
-                        swal("Eliminado", "El producto se ha borrado correctamente", "success");
+                        swal("Eliminado", "El modelo se ha borrado correctamente", "success");
 
                     }else{
-                        swal("Error", "El producto no se ha borrado", "error");
+                        swal("Error", "El modelo no se ha borrado", "error");
                     }
                 })
         }
