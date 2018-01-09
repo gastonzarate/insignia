@@ -292,7 +292,7 @@ class PaginaPrincipalImagenes(models.Model):
         return self.fotocarrusel2 if self.fotocarrusel2 else "/static/common/img/components/ingreso1.jpg"
 
     def get_fotocarrusel3(self):
-        return self.fotocarrusel3 if self.fotocarrusel3 else "/static/common/img/components/img03.jpg"
+        return self.fotocarrusel3 if self.fotocarrusel3 else "/static/common/img/components/ingreso3.jpg"
 
     def set_imagenes(self,PaginaPrincipalImagenes):
         self.fotohead=PaginaPrincipalImagenes.fotohead

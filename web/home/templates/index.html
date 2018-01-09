@@ -451,9 +451,9 @@
               <section class="widget widget-links widget-light-skin">
                 <h3 class="widget-title">Terminos y condiciones</h3>
                 <ul>
-                  <li><a href="#">Envios</a></li>
-                  <li><a href="#">Terminos y condiciones</a></li>
-                  <li><a href="#">Devoluciones</a></li>
+                  <li><a href="{% url 'info_tyc' %}">Envios</a></li>
+                  <li><a href="{% url 'info_envios' %}">Terminos y condiciones</a></li>
+                  <li><a href="{% url 'info_devoluciones' %}">Devoluciones</a></li>
                 </ul>
               </section>
             </div>
@@ -559,6 +559,14 @@
 	}
 
     </style>
+    <script>
+        $(document).ready(function(){
+              {% if exito %}
+                  swal("Registro newsletter","Felicidades, te has registrado exitosamente.","success");
+              {% endif %}
+        });
+   
+    </script>
   </body>
 
 </html>

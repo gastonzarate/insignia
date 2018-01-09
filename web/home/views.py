@@ -163,3 +163,13 @@ def HomeView(request):
     context['imagenes'] = PaginaPrincipalImagenes.objects.all().first()
     context['categorias'] = CategoriaRopa.objects.all()
     return render(request,'index.html',context)
+
+
+def InfoEnvios(request):
+    return render(request,'home_info_envios.html',context=None)
+
+def InfoTyc(request):
+    return render(request,'home_info_tyc.html',context=None)
+
+def InfoDevoluciones(request):
+    return render(request,'home_info_devoluciones.html',context=None)
