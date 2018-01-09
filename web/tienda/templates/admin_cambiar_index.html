@@ -20,9 +20,7 @@ Nuevo modelo
 {%endblock%}
 
 {%block list_here%}
-<li>Configuraciones</li>
-<li>Pagina Principal</li>
-<li class="active">Nuevo Modelo</li>
+<li>Configuracion</li>
 {%endblock%}
 
 
@@ -42,21 +40,25 @@ Nuevo modelo
                                 {% include 'home_form_errors.html' %}
                                 <div class="form-group"><label class="col-lg-2 control-label">Foto Principal</label>
                                     <div class="col-lg-10">{{form.fotohead}} 
+                                        <span class="help-block m-b-none">Tamaño ideal: 560 x 315 px</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Foto Carrusel 1</label>
                                     <div class="col-lg-10">
                                         {{form.fotocarrusel1}}
+                                        <span class="help-block m-b-none">Tamaño ideal: 945 x 610 px</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Foto Carrusel 2</label>
                                     <div class="col-lg-9 col-xs-10">
                                         {{form.fotocarrusel2}}
+                                        <span class="help-block m-b-none">Tamaño ideal: 945 x 610 px</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Foto Carrusel 3</label>
                                     <div class="col-lg-9 col-xs-10">
                                         {{form.fotocarrusel3}}
+                                        <span class="help-block m-b-none">Tamaño ideal: 945 x 610 px</span>
                                     </div>
                                 </div>
                                 <div class="form-group">
