@@ -431,7 +431,7 @@
 
       <!-- Page Content-->
       <!-- Hero-->
-      <section class="fw-section padding-top-10x padding-bottom-10x" style="background-image: url({% static 'common/img/hero/hero-bg.png' %});">
+      <section class="fw-section padding-top-10x padding-bottom-10x" style="background-image: url({{imagenes.get_fotohead}});">
         <div class="container padding-top-2x text-center">
           <div class="d-inline-block mb-30"><img class="d-block w-150" style="height: 75px; width: 400px !important;" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Braun"></div>
           <h2 class="text-white text-normal mb-2"></h2>
@@ -445,7 +445,7 @@
           <div class="col-xl-10">
           	<h6 class="text-muted text-normal text-uppercase padding-top-1x mt-4">Vos + Estilo + Insignia </h6>
             <hr class="margin-bottom-1x">
-            <div class="owl-carousel" data-owl-carousel="{ &quot;nav&quot;: true, &quot;dots&quot;: true, &quot;loop&quot;: true }"><img src="{% static 'common/img/components/ingreso2.jpg' %}" alt="Image" style="filter: brightness(70%);"><img src="{% static 'common/img/components/ingreso1.jpg' %}" alt="Image" style="filter: brightness(70%);"><img src="{% static 'common/img/components/img03.jpg' %}" alt="Image" style="filter: brightness(70%);"></div>
+            <div class="owl-carousel" data-owl-carousel="{ &quot;nav&quot;: true, &quot;dots&quot;: true, &quot;loop&quot;: true }"><img src="{{imagenes.get_fotocarrusel1}}" alt="Image" style="filter: brightness(70%);"><img src="{{imagenes.get_fotocarrusel2}}" alt="Image" style="filter: brightness(70%);"><img src="{{imagenes.get_fotocarrusel3}}" alt="Image" style="filter: brightness(70%);"></div>
 			<div class="text-center">
             	<a class="btn btn-primary scroll-to" href="{% url 'catalogo' %}" style="margin-top: 50px;">Ver Catalogo</a>
 			</div>
