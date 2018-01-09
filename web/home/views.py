@@ -14,7 +14,7 @@ from django.views.generic.edit import FormView
 from home.emails import email_verify_password, email_welcome, email_contact_technical, \
     email_contact_commercial
 from tienda.forms import NewsletterForm
-from tienda.models import SuscriptoNewsletter, PaginaPrincipalImagenes, CategoriaRopa
+from tienda.models import SuscriptoNewsletter, PaginaPrincipalImagenes, CategoriaRopa, Prenda
 from .forms import SignupForm, LoginForm, SupportForm
 
 
@@ -148,6 +148,7 @@ def Unsubscribe(request):
 def HomeView(request):
     context = {}
     form = NewsletterForm
+    exito = False
     if request.method=="POST":
         form_newsletter = form(request.POST)
         if form_newsletter.is_valid():
@@ -156,10 +157,15 @@ def HomeView(request):
             if len(suscripto)==0:
                 suscripto = SuscriptoNewsletter(email=email)
                 suscripto.save()
+            exito=True
     else:
         form = NewsletterForm()
-
+    context['exito'] = exito
     context['form'] = form
     context['imagenes'] = PaginaPrincipalImagenes.objects.all().first()
     context['categorias'] = CategoriaRopa.objects.all()
+    context['prendas_mas_vendidas'] = Prenda.objects.all().order_by("-cantidad_vendidas")[:6]
+    if len(Prenda.objects.all())>=2:
+        context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
+        context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
     return render(request,'index.html',context)
