@@ -25,7 +25,10 @@ def CambiarImagenPrincipal(request):
 
 def CatalogoView(request):
     template_name = 'tienda_catalogo.html'
+    return render(request,template_name=template_name,context=None)
 
+def Compras(request):
+    template_name = 'tienda_catalogo.html'
     return render(request,template_name=template_name,context=None)
 
 def Clientes(request):

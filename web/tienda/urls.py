@@ -5,6 +5,7 @@ from tienda.views import *
 urlpatterns = [
     url(r'^tienda/catalogo/$', CatalogoView, name='catalogo'),
     url(r'^tienda/carrito/$', CarritoView, name='carrito'),
+    url(r'^tienda/compras/$', Compras, name='compras'),
     url(r'^tienda/detalle/producto/(?P<prenda_id>(\d*))/$', DetalleProducto, name='detalle_producto'),
     url(r'^carrito/eliminar/detalle/$', EliminarDetalle, name='tienda_eliminar_detalle'),
     url(r'^carrito/cambiar/detalle/$', CambiarCantidadDetalle, name='tienda_cambiar_detalle'),

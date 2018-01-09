@@ -34,84 +34,30 @@
       </div>
       <nav class="offcanvas-menu">
         <ul class="menu">
-          <li class="has-children"><span><a href="{% url 'admin_home' %}">Dashboard</a></span>
-          </li>
-          <li class="has-children"><span><a href="#">Men's Shoes</a><span class="sub-menu-toggle"></span></span>
+          {% if  user.is_staff %}
+          <li class="has-children"><span><a href="{% url 'admin_home' %}">Dashboard</a></span></li>
+          {%endif%}
+          <li class="has-children"><span><a href="{% url 'compras' %}">Mis Compras</a></span></li>
+          {% for categoria in categorias %}
+          <li class="has-children"><span><a href="{% url 'catalogo' %}?categoria={{categoria}}">{{categoria}}</a><span class="sub-menu-toggle"></span></span>
             <ul class="offcanvas-submenu">
-              <li><a href="#">Sneakers</a></li>
-              <li><a href="#">Loafers</a></li>
-              <li><a href="#">Boat Shoes</a></li>
-              <li><a href="#">Sandals</a></li>
-              <li><a href="#">View All</a></li>
+              {% for subcategoria in categoria.get_subcategorias %}
+              <li><a href="{% url 'catalogo' %}?subcategoria={{subcategoria.get_nombre_solo}}">{{subcategoria.get_nombre_solo}}</a></li>
+              {%endfor%}
             </ul>
           </li>
-          <li class="has-children"><span><a href="#">Women's Shoes</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Sandals</a></li>
-              <li><a href="#">Flats</a></li>
-              <li><a href="#">Sneakers</a></li>
-              <li><a href="#">Heels</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
-          <li class="has-children"><span><a href="#">Men's Clothing</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Shirts &amp; Tops</a></li>
-              <li><a href="#">Pants</a></li>
-              <li><a href="#">Jackets</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
-          <li class="has-children"><span><a href="#">Women's Clothing</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Dresses</a></li>
-              <li><a href="#">Shirts &amp; Tops</a></li>
-              <li><a href="#">Shorts</a></li>
-              <li><a href="#">Swimwear</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
-          <li class="has-children"><span><a href="#">Kid's Shoes</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Boots</a></li>
-              <li><a href="#">Sandals</a></li>
-              <li><a href="#">Crib Shoes</a></li>
-              <li><a href="#">Loafers</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
-          <li class="has-children"><span><a href="#">Bags</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Handbags</a></li>
-              <li><a href="#">Backpacks</a></li>
-              <li><a href="#">Luggage</a></li>
-              <li><a href="#">Wallets</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
-          <li class="has-children"><span><a href="#">Accessories</a><span class="sub-menu-toggle"></span></span>
-            <ul class="offcanvas-submenu">
-              <li><a href="#">Sunglasses</a></li>
-              <li><a href="#">Hats</a></li>
-              <li><a href="#">Watches</a></li>
-              <li><a href="#">Jewelry</a></li>
-              <li><a href="#">Belts</a></li>
-              <li><a href="#">View All</a></li>
-            </ul>
-          </li>
+          {%endfor%}
         </ul>
       </nav>
     </div>
     <!-- Off-Canvas Mobile Menu-->
     <div class="offcanvas-container" id="mobile-menu"><a class="account-link" href="account-orders.html">
-        <div class="user-ava"><img src="{% static 'common/img/account/user-ava-md.jpg' %}" alt="Daniel Adams">
-        </div>
         <div class="user-info">
           <h6 class="user-name">Daniel Adams</h6><span class="text-sm text-white opacity-60">290 Reward points</span>
         </div></a>
       <nav class="offcanvas-menu">
         <ul class="menu">
-          <li class="has-children active"><span><a href="{% url 'index' %}"><span>Home</span></a><span class="sub-menu-toggle"></span></span>
+          <li class="has-children active"><span><a href="{% url 'index' %}"><span>Inicio</span></a><span class="sub-menu-toggle"></span></span>
             <ul class="offcanvas-submenu">
                 <li><a href="index.html">Featured Products Slider</a></li>
                 <li><a href="home-featured-categories.html">Featured Categories</a></li>
@@ -317,7 +263,7 @@
       <!-- Main Navigation-->
       <nav class="site-menu">
         <ul>
-          <li class="has-megamenu {% block nav_home %} active {% endblock %}"><a href="{% url 'index' %}"><span>Home</span></a>
+          <li class="has-megamenu {% block nav_home %} active {% endblock %}"><a href="{% url 'index' %}"><span>Inicio</span></a>
             
           </li>
           <li class="{% block nav_catalogo %} {% endblock %}"><a href="{% url 'catalogo' %}"><span>Catalogo</span></a>

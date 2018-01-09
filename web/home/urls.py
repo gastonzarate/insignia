@@ -10,12 +10,8 @@ admin.autodiscover()
 
 urlpatterns = [
     url(r'^unsubscribe/$', login_required(Unsubscribe), name="unsubscribe"),
-    url(r'^support/$', login_required(Support),  name="support"),
     url(r'^logout/$', logout, {'next_page': '/'}, name="logout_page"),
-    url(r'^signup/entity/social/(?P<pk_entity>\d{1,1000000})$', login_required(TrialSocial), name='signup_page_trial_social'),
-    url(r'^signup/entity/(?P<pk_entity>\d{1,1000000})$', SignupTrialView, name='signup_page_trial'),
     url(r'^signup/$', SignupView.as_view(), name='signup_page'),
-    url(r'^terms/and/privacity/$', TermsAndPrivacityView.as_view(), name='terms_and_privacity'),
     url(r'^signup/email_sent/$', SignupEmailSentView.as_view(), name='signup_email_sent_page'),
     url(r'^signup/verify/yes/$', SignupVerified.as_view(), name='signup_verified_page'),
     url(r'^signup/verify/not/$', SignupNotVerified.as_view(), name='signup_not_verified_page'),
