@@ -270,3 +270,28 @@ class SuscriptoNewsletter(models.Model):
     def get_user(self):
         return self.email
 
+
+class PaginaPrincipalImagenes(models.Model):
+    fotohead = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    fotocarrusel1 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    fotocarrusel2 =S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    fotocarrusel3 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+
+    def get_fotohead(self):
+        return self.fotohead if self.fotohead else "/static/common/img/hero/hero-bg.png"
+
+    def get_fotocarrusel1(self):
+        return self.fotocarrusel1 if self.fotocarrusel1 else "/static/common/img/components/ingreso2.jpg"
+
+    def get_fotocarrusel2(self):
+        return self.fotocarrusel2 if self.fotocarrusel2 else "/static/common/img/components/ingreso1.jpg"
+
+    def get_fotocarrusel3(self):
+        return self.fotocarrusel3 if self.fotocarrusel3 else "/static/common/img/components/img03.jpg"
+
+    def set_imagenes(self,PaginaPrincipalImagenes):
+        self.fotohead=PaginaPrincipalImagenes.fotohead
+        self.fotocarrusel1 = PaginaPrincipalImagenes.fotocarrusel1
+        self.fotocarrusel2 = PaginaPrincipalImagenes.fotocarrusel2
+        self.fotocarrusel3 = PaginaPrincipalImagenes.fotocarrusel3
+        self.save()

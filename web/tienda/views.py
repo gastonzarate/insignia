@@ -5,6 +5,24 @@ from tienda.forms import FormNuevoProducto, NuevoEjemplarFormulario
 from tienda.models import Prenda, EstadoPrenda, CategoriaRopa, Ejemplar, SuscriptoNewsletter
 
 
+def CambiarImagenPrincipal(request):
+    template_name = 'tienda_cambiar_imagen.html'
+    exito=False
+    if request.method=="POST":
+        form = FormPaginaPrincipalImagenes(request.POST)
+        if form.is_valid():
+            if PaginaPrincipalImagenes.objects.all().exists():
+                PaginaPrincipalImagenes.objects.all().first().set_imagenes(form.save(commit=False))
+            else:
+                form.save()
+            exito=True
+    elif PaginaPrincipalImagenes.objects.all().exists():
+        form = FormPaginaPrincipalImagenes(instance=PaginaPrincipalImagenes.objects.all().first())
+    else:
+        form = FormPaginaPrincipalImagenes()
+    return render(request,template_name=template_name,context={"form":form,"exito":exito})
+
+
 def CatalogoView(request):
     template_name = 'tienda_catalogo.html'
 

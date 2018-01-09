@@ -8,6 +8,7 @@ urlpatterns = [
     url(r'^tienda/detalle/producto/(?P<prenda_id>(\d*))/$', DetalleProducto, name='detalle_producto'),
     url(r'^carrito/eliminar/detalle/$', EliminarDetalle, name='tienda_eliminar_detalle'),
     url(r'^carrito/cambiar/detalle/$', CambiarCantidadDetalle, name='tienda_cambiar_detalle'),
+    url(r'^tienda/admin/cambiar/imagen/principal/$', CambiarImagenPrincipal, name='tienda_cambiar_imagen_principal'),
     url(r'^producto/ver/mas/(?P<prenda_id>(\d*))/$', PrendaVerMas, name='tienda_admin_prenda_ver_mas'),
     url(r'^producto/ejemplares/(?P<prenda_id>(\d*))/$', ListaEjemplares, name='admin_ejemplares'),
     url(r'^nuevo/ejemplar/(?P<prenda_id>(\d*))/$', NuevoEjemplar, name='tienda_admin_nuevo_ejemplar'),

@@ -66,7 +66,7 @@
                     </li>
                     {% endblock %}
                     
-                    {% block nueva_opcion %}
+                    {% block clientes %}
                     <li class="{% block clientes %} {% endblock %}">
                         <a  href="{% url 'admin_clientes' %}">
                             <i class="fa fa-users"></i>
@@ -75,7 +75,14 @@
                     </li>
                     {% endblock %}
 
-                    {% block nueva_opcion2%}
+
+                    {% block configuracion%}
+                    <li class="{% block configuracion%} {% endblock %}">
+                        <a  href="{% url 'tienda_cambiar_imagen_principal' %}">
+                            <i class="fa fa-cog"></i>
+                            <span class="nav-label">Configuracion</span>
+                        </a>
+                    </li>
                     {% endblock %}
                 </ul>
             </div>
