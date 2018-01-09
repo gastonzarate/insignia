@@ -1,12 +1,12 @@
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
-from tienda.forms import FormNuevoProducto, NuevoEjemplarFormulario
-from tienda.models import Prenda, EstadoPrenda, CategoriaRopa, Ejemplar, SuscriptoNewsletter
+from tienda.forms import *
+from tienda.models import *
 
 
 def CambiarImagenPrincipal(request):
-    template_name = 'tienda_cambiar_imagen.html'
+    template_name = 'admin_cambiar_index.html'
     exito=False
     if request.method=="POST":
         form = FormPaginaPrincipalImagenes(request.POST)
