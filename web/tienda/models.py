@@ -294,7 +294,7 @@ class DetalleCarrito(models.Model):
         return self.cantidad
 
     def get_subtotal(self):
-        return self.get_precio()*self.cantidad*self.get_descuento/100
+        return (self.get_precio()*self.get_cantidad())*(self.get_descuento()/100)
 
     def get_descuento(self):
         return self.descuento if self.descuento else self.get_ejemplar().get_descuento()
