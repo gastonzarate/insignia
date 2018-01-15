@@ -60,7 +60,7 @@
                 </td>
                 <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_precio}}</td>
                 <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_descuento}}%</td>
-                <td class="text-center"><a class="remove" name="{{detalle.get_ejemplar.id}}" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
+                <td class="text-center"><a class="remove" name="{{detalle.get_ejemplar.id}}" href="{% url 'eliminar_detalle' detalle_id=detalle.id %}" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
               </tr>
               {% endfor %}
             </tbody>
