@@ -52,165 +52,51 @@ active
             <div class="isotope-grid cols-3 mb-2">
               <div class="gutter-sizer"></div>
               <div class="grid-sizer"></div>
+              {% for prenda in prendas %}
+              {% with ejemplar=prenda.get_random_ejemplar %}
               <!-- Product-->
+
               <div class="grid-item">
                 <div class="product-card">
-                  <div class="product-badge text-danger">50% Off</div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/01.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Unionbay Park</a></h3>
+                  <div class="product-badge text-danger">{% if ejemplar.get_estado.is_stock %} -{{prenda.get_descuento}}% {%else %} Sin stock {% endif %}</div><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_foto1}}" alt="{{prenda.get_name}}"></a>
+                  <h3 class="product-title"><a href="shop-single.html">{{prenda.get_name}}</a></h3>
                   <h4 class="product-price">
-                    <del>$99.99</del>$49.99
+                    </del>${{ejemplar.get_precio}}
                   </h4>
                   <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
+                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist" style="margin-bottom: 15px;"><i class="icon-heart"></i></button>
+                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Agregar al carrito</button>
                   </div>
                 </div>
               </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/02.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Cole Haan Crossbody</a></h3>
-                  <h4 class="product-price">$200.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card">
-                    <div class="rating-stars"><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star"></i>
-                    </div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/03.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Oakley Kickback</a></h3>
-                  <h4 class="product-price">$155.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card">
-                  <div class="product-badge text-muted">Out of stock</div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/08.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Off the Shoulder Top</a></h3>
-                  <h4 class="product-price">$128.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button><a class="btn btn-outline-secondary btn-sm" href="shop-single.html">View Details</a>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card">
-                    <div class="rating-stars"><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star"></i><i class="icon-star"></i>
-                    </div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/05.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Jordan City Man's Hoodie</a></h3>
-                  <h4 class="product-price">$65.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card">
-                  <div class="product-badge text-danger">40% Off</div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/06.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Palace Shell Track Jacket</a></h3>
-                  <h4 class="product-price">
-                    <del>$60.00</del>$36.00
-                  </h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/04.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Waist Leather Belt</a></h3>
-                  <h4 class="product-price">$47.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/10.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Daily Fabric Cap</a></h3>
-                  <h4 class="product-price">$31.99</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card">
-                    <div class="rating-stars"><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i>
-                    </div><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/11.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Top-Sider Fathom</a></h3>
-                  <h4 class="product-price">$90.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/16.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Big Wordmark Tote</a></h3>
-                  <h4 class="product-price">$29.99</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/14.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Skagen Holst Watch</a></h3>
-                  <h4 class="product-price">$145.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
-              <!-- Product-->
-              <div class="grid-item">
-                <div class="product-card"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/15.jpg" alt="Product"></a>
-                  <h3 class="product-title"><a href="shop-single.html">Metal Star Earings</a></h3>
-                  <h4 class="product-price">$90.00</h4>
-                  <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                    <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                  </div>
-                </div>
-              </div>
+              {% endwith %}
+              {% endfor %}
+              
             </div>
             <!-- Pagination-->
+
+
             <nav class="pagination">
-              <div class="column">
-                <ul class="pages">
-                  <li class="active"><a href="#">1</a></li>
-                  <li><a href="#">2</a></li>
-                  <li><a href="#">3</a></li>
-                  <li><a href="#">4</a></li>
-                  <li>...</li>
-                  <li><a href="#">12</a></li>
-                </ul>
-              </div>
-              <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="#">Next&nbsp;<i class="icon-arrow-right"></i></a></div>
-            </nav>
+			    	{% if prendas.has_previous %}
+					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
+					{% endif %}
+			    	<div class="column">
+        				<ul class="pages">
+					        {% if prendas.has_previous %}
+					            <li><a href="?page=1">1</a></li>
+					        {% endif %}
+					            <li class="active"><a href="#">{{ prendas.number }}</a></li>
+					        {% if prendas.has_next %}
+			                    <li>...</li>
+					            <li><a href="?page={{ prendas.paginator.num_pages }}">{{ prendas.paginator.num_pages }}</a></li>
+					        {% endif %}
+					    </ul>
+			        </div>
+			        {% if prendas.has_next %}
+			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
+			        {% endif %}
+			</nav>
+            
           </div>
           <!-- Sidebar          -->
           <div class="col-xl-3 col-lg-4 order-lg-1">
@@ -220,66 +106,17 @@ active
               <section class="widget widget-categories">
                 <h3 class="widget-title">Categorias</h3>
                 <ul>
-                  <li class="has-children expanded"><a href="#">Shoes</a><span>(1138)</span>
+                	{% for categoria in categorias %}
+                  <li class="has-children expanded"><a href="#">{{categoria}}</a>
+                  	{% for subcategoria in categoria.get_subcategorias %}
                     <ul>
-                      <li><a href="#">Women's</a><span>(508)</span>
-                        <ul>
-                          <li><a href="#">Sneakers</a></li>
-                          <li><a href="#">Heels</a></li>
-                          <li><a href="#">Loafers</a></li>
-                          <li><a href="#">Sandals</a></li>
-                        </ul>
+                      <li><a href="#">{{subcategoria.get_nombre_solo}}</a>
                       </li>
-                      <li><a href="#">Men's</a><span>(423)</span>
-                        <ul>
-                          <li><a href="#">Boots</a></li>
-                          <li><a href="#">Oxfords</a></li>
-                          <li><a href="#">Loafers</a></li>
-                          <li><a href="#">Sandals</a></li>
-                        </ul>
-                      </li>
-                      <li><a href="#">Boy's Shoes</a><span>(97)</span></li>
-                      <li><a href="#">Girl's Shoes</a><span>(110)</span></li>
                     </ul>
+                    {% endfor %}
                   </li>
-                  <li class="has-children"><a href="#">Clothing</a><span>(2356)</span>
-                    <ul>
-                      <li><a href="#">Women's</a><span>(1032)</span>
-                        <ul>
-                          <li><a href="#">Dresses</a></li>
-                          <li><a href="#">Shirts &amp; Tops</a></li>
-                          <li><a href="#">Swimwear</a></li>
-                          <li><a href="#">Shorts</a></li>
-                        </ul>
-                      </li>
-                      <li><a href="#">Men's</a><span>(937)</span>
-                        <ul>
-                          <li><a href="#">Shirts &amp; Tops</a></li>
-                          <li><a href="#">Shorts</a></li>
-                          <li><a href="#">Swimwear</a></li>
-                          <li><a href="#">Pants</a></li>
-                        </ul>
-                      </li>
-                      <li><a href="#">Kid's Clothing</a><span>(386)</span></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="#">Bags</a><span>(420)</span>
-                    <ul>
-                      <li><a href="#">Handbags</a><span>(180)</span></li>
-                      <li><a href="#">Backpacks</a><span>(132)</span></li>
-                      <li><a href="#">Wallets &amp; Accessories</a><span>(47)</span></li>
-                      <li><a href="#">Luggage</a><span>(61)</span></li>
-                    </ul>
-                  </li>
-                  <li class="has-children"><a href="#">Accessories</a><span>(874)</span>
-                    <ul>
-                      <li><a href="#">Sunglasses</a><span>(211)</span></li>
-                      <li><a href="#">Hats</a><span>(195)</span></li>
-                      <li><a href="#">Watches</a><span>(159)</span></li>
-                      <li><a href="#">Jewelry</a><span>(203)</span></li>
-                      <li><a href="#">Belts</a><span>(106)</span></li>
-                    </ul>
-                  </li>
+                  {% endfor %}
+                  
                 </ul>
               </section>
               <!-- Widget Price Range

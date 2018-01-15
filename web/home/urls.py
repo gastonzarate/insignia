@@ -30,4 +30,8 @@ urlpatterns = [
     url(r'^password/reset/complete/$', password_reset_complete, {'template_name': 'home_password_reset_success.html'},
         name='password_reset_complete'),
     url(r'', include('social_django.urls', namespace='social')),
+    url(r'info/envios/$', InfoEnvios, name='info_envios'),
+    url(r'info/tyc/$', InfoTyc, name='info_tyc'),
+    url(r'info/devoluciones/$', InfoDevoluciones, name='info_devoluciones'),
+
 ]

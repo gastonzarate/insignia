@@ -23,7 +23,7 @@ CSRF_COOKIE_SECURE=True
 
 ADMINS=[('Support', EMAIL_HOST_USER_SOPORTE)]
 
-ALLOWED_HOSTS = ['www.tudominio.com',]
+ALLOWED_HOSTS = ['insignia-sys.herokuapp.com','www.insigniaclothing.com.ar','insigniaclothing.com.ar']
 
 INSTALLED_APPS += [
      'django.contrib.staticfiles',

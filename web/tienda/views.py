@@ -3,7 +3,7 @@ from django.shortcuts import render
 from django.urls import reverse
 from tienda.forms import *
 from tienda.models import *
-
+from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 
 def CambiarImagenPrincipal(request):
     template_name = 'admin_cambiar_index.html'
@@ -24,8 +24,21 @@ def CambiarImagenPrincipal(request):
 
 
 def CatalogoView(request):
+    context = {}
     template_name = 'tienda_catalogo.html'
-    return render(request,template_name=template_name,context=None)
+    lista_prendas = Prenda.objects.all()
+    paginator = Paginator(lista_prendas,9)
+    page = request.GET.get('page')
+    try:
+        prendas = paginator.page(page)
+    except PageNotAnInteger:
+        prendas = paginator.page(1)
+    except EmptyPage:
+        prendas = paginator.page(paginator.num_pages)
+
+    context['categorias'] = CategoriaRopa.objects.all()
+    context['prendas'] = prendas
+    return render(request,template_name=template_name,context=context)
 
 def Compras(request):
     template_name = 'tienda_catalogo.html'

@@ -169,3 +169,12 @@ def HomeView(request):
         context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
         context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
     return render(request,'index.html',context)
+
+def InfoEnvios(request):
+    return render(request,'home_info_envios.html',context=None)
+
+def InfoTyc(request):
+    return render(request,'home_info_tyc.html',context=None)
+
+def InfoDevoluciones(request):
+    return render(request,'home_info_devoluciones.html',context=None)
