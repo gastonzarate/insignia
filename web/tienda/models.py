@@ -71,6 +71,8 @@ class Ejemplar(models.Model):
             self.estado_id=2
         self.save()
 
+    def get_prenda(self):
+        return self.prenda
 
 class EstadoEjemplar(models.Model):
     nombre = models.CharField(max_length=256)
@@ -291,11 +293,24 @@ class CarritoCompra(models.Model):
     def get_detalle(self):
         return DetalleCarrito.objects.filter(carrito_compra=self)
 
+    def agregar_prenda(self,prenda,cantidad):
+        DetalleCarrito.objects.create(carrito_compra=self,prenda=prenda,cantidad=cantidad)
+
     def agregar_ejemplar(self,ejemplar,cantidad):
         DetalleCarrito.objects.create(carrito_compra=self,ejemplar=ejemplar,cantidad=cantidad)
 
     def get_estado(self):
         return self.estado
+
+    def get_total(self):
+        detalles = self.get_detalle()
+        total = 0
+        for detalle in detalles:
+            total += detalle.get_precio() * detalle.get_cantidad()
+        return total
+
+
+
 
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
