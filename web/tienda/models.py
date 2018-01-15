@@ -45,6 +45,9 @@ class Ejemplar(models.Model):
     def get_cantidad(self):
         return self.cantidad
 
+    def get_cantidad_range(self):
+        return range(self.cantidad)
+
     def get_estado(self):
         return self.estado
 
