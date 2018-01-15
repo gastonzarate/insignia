@@ -43,9 +43,6 @@ class Ejemplar(models.Model):
     def get_cantidad(self):
         return self.cantidad
 
-    def get_preda(self):
-        return self.precio
-
     def get_estado(self):
         return self.estado
 
@@ -72,6 +69,12 @@ class EstadoEjemplar(models.Model):
     def __str__(self):
         return self.nombre
 
+    def is_stock(self):
+        if self.id == 1:
+            return True
+        else:
+            return False
+
 class Prenda(models.Model):
     nombre = models.CharField(max_length=256)
     descripcion = models.TextField()
@@ -89,6 +92,21 @@ class Prenda(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    def get_foto1(self):
+        return self.foto1 if self.foto1 else "/static/common/img/hero/hero-bg.png"
+
+    def get_foto2(self):
+        return self.foto2 if self.foto2 else "/static/common/img/hero/hero-bg.png"
+
+    def get_foto3(self):
+        return self.foto3 if self.foto3 else "/static/common/img/hero/hero-bg.png"
+
+    def get_foto4(self):
+        return self.foto4 if self.foto4 else "/static/common/img/hero/hero-bg.png"
+
+    def get_foto5(self):
+        return self.foto5 if self.foto5 else "/static/common/img/hero/hero-bg.png"
 
     def get_nombre(self):
         return self.nombre
@@ -160,6 +178,13 @@ class Prenda(models.Model):
         self.cantidad=prenda.cantidad
         self.save()
 
+    def get_random_ejemplar(self):
+        if self.estado.is_stock:
+            return Ejemplar.objects.filter(prenda__id=self.id,estado__id=1).first()
+        else:
+            return Ejemplar.objects.filter(prenda__id=self.id).first()
+
+
 class Color(models.Model):
     nombre = models.CharField(max_length=256)
 
@@ -224,6 +249,12 @@ class EstadoPrenda(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    def is_stock(self):
+        if self.id == 1:
+            return True
+        else:
+            return False
 
 class DetalleCarrito(models.Model):
     prenda = models.ForeignKey('Prenda')
