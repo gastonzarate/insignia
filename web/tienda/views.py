@@ -4,6 +4,7 @@ from django.urls import reverse
 from tienda.forms import *
 from tienda.models import *
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
+from django.shortcuts import get_object_or_404
 
 def CambiarImagenPrincipal(request):
     template_name = 'admin_cambiar_index.html'
@@ -135,7 +136,7 @@ def AgregarCarrito(request,ejemplar_id):
         next = request.GET.get("next").replace(".-.", "&")
     else:
         next= reverse('tienda_admin_prenda_ver_mas',kwargs={'prenda_id':ejemplar.get_prenda().id})
-    if not prenda.hay_stock(cantidad):
+    if not ejemplar.hay_stock(cantidad):
         return HttpResponseRedirect(reverse("tienda_admin_prenda_ver_mas",kwargs={"prenda_id":ejemplar.get_prenda().id})+"?sin_stock=True")
     user = request.user
     if user.is_authenticated:
