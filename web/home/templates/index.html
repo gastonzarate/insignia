@@ -75,7 +75,10 @@
               {%endfor%}
             </ul>
           </li>
+          {% if user.is_authenticated %}
           <li class="has-children "><span><a href="{% url 'carrito' %}"><span>Carrito</span></a></span></li>
+          {%endif%}
+          
           <li class="has-children "><span><a href="#foot"><span>Contacto</span></a></span></li>
           {% if user.is_authenticated %}
           <li class="has-children "><span><a href="{% url 'logout_page'%}"><span>Cerrar Sesion</span></a></span></li>
@@ -160,8 +163,10 @@
               </li>
             </ul>
           </li>
+            {% if user.is_authenticated %}
+
           <li class="{% block nav_carrito %} {% endblock %}"><a href="{% url 'carrito' %}"><span>Carrito</span></a>
-           
+          {% endif %} 
           </li>
           <li class="has-megamenu {% block nav_contacto %} {% endblock %}"><a href="#foot"><span>Contacto</span></a>
             
@@ -183,21 +188,17 @@
           	
 				{% if user.is_authenticated %}
 
-
-            <div class="cart"><a href="{% url 'carrito' %}"></a><i class="icon-head"></i><span class="count">$289.68</span><span class="subtotal">{{user.first_name}}</span>
+            {% if carritocompra.get_detalle %}
+            <div class="cart"><a href="{% url 'carrito' %}"></a><i class="icon-head"></i><span class="count">${{carritocompra.get_total}}</span><span class="subtotal">{{user.first_name}}</span>
               <div class="toolbar-dropdown">
-                <div class="dropdown-product-item"><span class="dropdown-product-remove"><i class="icon-cross"></i></span><a class="dropdown-product-thumb" href="shop-single.html"><img src="{% static 'common/img/cart-dropdown/01.jpg' %}" alt="Product"></a>
-                  <div class="dropdown-product-info"><a class="dropdown-product-title" href="shop-single.html">Unionbay Park</a><span class="dropdown-product-details">1 x $43.90</span></div>
+                {% for detalle in carritocompra.get_detalle %}
+                <div class="dropdown-product-item"><span class="dropdown-product-remove"><i class="icon-cross"></i></span><a class="dropdown-product-thumb" href="shop-single.html"><img src="{{detalle.get_ejemplar.get_prenda.get_foto1}}" alt="{{detalle.get_ejemplar.get_prenda.get_nombre}}"></a>
+                  <div class="dropdown-product-info"><a class="dropdown-product-title" href="shop-single.html">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a><span class="dropdown-product-details">{{detalle.get_cantidad}} x ${{detalle.get_precio}}</span></div>
                 </div>
-                <div class="dropdown-product-item"><span class="dropdown-product-remove"><i class="icon-cross"></i></span><a class="dropdown-product-thumb" href="shop-single.html"><img src="{% static 'common/img/cart-dropdown/02.jpg' %}" alt="Product"></a>
-                  <div class="dropdown-product-info"><a class="dropdown-product-title" href="shop-single.html">Daily Fabric Cap</a><span class="dropdown-product-details">2 x $24.89</span></div>
-                </div>
-                <div class="dropdown-product-item"><span class="dropdown-product-remove"><i class="icon-cross"></i></span><a class="dropdown-product-thumb" href="shop-single.html"><img src="{% static 'common/img/cart-dropdown/03.jpg' %}" alt="Product"></a>
-                  <div class="dropdown-product-info"><a class="dropdown-product-title" href="shop-single.html">Haan Crossbody</a><span class="dropdown-product-details">1 x $200.00</span></div>
-                </div>
+                {% endfor %}
                 <div class="toolbar-dropdown-group">
                   <div class="column"><span class="text-lg">Total:</span></div>
-                  <div class="column text-right"><span class="text-lg text-medium">$289.68&nbsp;</span></div>
+                  <div class="column text-right"><span class="text-lg text-medium">${{carritocompra.get_total}}&nbsp;</span></div>
                 </div>
                 <div class="toolbar-dropdown-group">
                   <div class="column"><a class="btn btn-sm btn-block btn-secondary" href="{% url 'carrito' %}">Ver carrito</a></div>
@@ -205,7 +206,18 @@
                 </div>
               </div>
             </div>
-			
+            {% else %}
+			       <div class="cart"><a href="{% url 'catalogo' %}"></a><i class="icon-head"></i><span class="count"></span><span class="subtotal">{{user.first_name}}</span>
+              <div class="toolbar-dropdown">
+                <div class="toolbar-dropdown-group">
+                  <div class="column"><span class="text-lg">No hay productos</span></div>
+                </div>
+                <div class="toolbar-dropdown-group">
+                  <div class="column"><a class="btn btn-sm btn-block btn-secondary" href="{% url 'catalogo' %}">Ver catalogo</a></div>
+                </div>
+              </div>
+            </div>
+            {% endif %}
 			<div class="cart"><a href="{% url 'logout_page' %}"></a><i class="icon-skip-forward"></i><span class="count">Salir</span>
             </div>
 
