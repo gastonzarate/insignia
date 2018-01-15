@@ -23,6 +23,7 @@ def CambiarImagenPrincipal(request):
     return render(request,template_name=template_name,context={"form":form,"exito":exito})
 
 
+
 def CatalogoView(request):
     context = {}
     template_name = 'tienda_catalogo.html'
@@ -127,15 +128,15 @@ def CheckoutView(request):
     return render(request,template_name=template_name,context=None)
 
 
-def AgregarCarrito(request,prenda_id):
-    prenda = get_object_or_404(Prenda,id=producto_id)
+def AgregarCarrito(request,ejemplar_id):
+    ejemplar = get_object_or_404(Ejemplar,id=ejemplar_id)
     cantidad = int(request.GET.get("cantidad","1"))
     if request.GET.get("next"):
         next = request.GET.get("next").replace(".-.", "&")
     else:
-        next= reverse('tienda_admin_prenda_ver_mas',kwargs={'prenda_id':prenda_id})
+        next= reverse('tienda_admin_prenda_ver_mas',kwargs={'prenda_id':ejemplar.get_prenda().id})
     if not prenda.hay_stock(cantidad):
-        return HttpResponseRedirect(reverse("tienda_admin_prenda_ver_mas",kwargs={"prenda_id":prenda_id})+"?sin_stock=True")
+        return HttpResponseRedirect(reverse("tienda_admin_prenda_ver_mas",kwargs={"prenda_id":ejemplar.get_prenda().id})+"?sin_stock=True")
     user = request.user
     if user.is_authenticated:
         if CarritoCompra.objects.filter(user=user, estado=1).exists():
@@ -144,18 +145,16 @@ def AgregarCarrito(request,prenda_id):
             carrito = CarritoCompra(user=user)
             carrito.save()
 
-        carrito.agregar_prenda(producto,cantidad)
+        carrito.agregar_ejemplar(ejemplar,cantidad)
         return HttpResponseRedirect(next)
 
     else:
-        return HttpResponseRedirect(reverse('login_page',kwargs={"prenda_id":prenda_id}))
+        return HttpResponseRedirect(reverse('login_page',kwargs={"prenda_id":ejemplar.get_prenda().id}))
 
 
 def CarritoView(request):
-    if request.carritocompra:
+    if CarritoCompra.objects.filter(user=request.user,estado=1).exists():
         return render(request, "tienda_carrito.html")
     else:
-        return HttpResponseRedirect(reverse('tienda_productos'))
-
-
+        return HttpResponseRedirect(reverse('catalogo'))
 

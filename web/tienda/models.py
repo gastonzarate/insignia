@@ -1,11 +1,7 @@
 import os
-
 from django.db import models
-
-# Create your models here.
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser
-
 
 class Estrella(models.Model):
     nombre = models.CharField(max_length=256)

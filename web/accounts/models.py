@@ -10,7 +10,6 @@ from django.utils import timezone
 from s3direct.fields import S3DirectField
 
 
-
 def _generate_code():
     return binascii.hexlify(os.urandom(20))
 
@@ -80,7 +79,6 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
     class Meta:
         verbose_name = _('user')
         verbose_name_plural = _('users')
-
 
     def get_cel(self):
         return self.cel
@@ -160,3 +158,4 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
 class CodeValidator(models.Model):
     code = models.CharField(max_length=40, primary_key=True)
     user = models.ForeignKey(MyUser)
+

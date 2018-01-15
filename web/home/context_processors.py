@@ -17,4 +17,4 @@ def carrito_compra(request):
     if request.user.is_authenticated and CarritoCompra.objects.filter(user=request.user,estado=1).exists():
         return {"carritocompra":CarritoCompra.objects.get(user=request.user,estado=1)}
     else:
-        return {"carritocompra":None}
+        return {"carritocompra":""}
