@@ -87,7 +87,7 @@ def CambiarCantidadDetalle(request):
     cantidad = request.GET.get("cantidad","")
     detalle = DetalleCarrito.objects.get(id=detalle_id)
     modificado=False
-    if detalle.get_prenda().hay_stock(cantidad):
+    if detalle.get_ejemplar().hay_stock(cantidad):
         detalle.set_cantidad(cantidad)
         modificado=True
     return JsonResponse({"modificado":modificado})

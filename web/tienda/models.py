@@ -226,14 +226,14 @@ class EstadoPrenda(models.Model):
         return self.nombre
 
 class DetalleCarrito(models.Model):
-    prenda = models.ForeignKey('Prenda')
+    ejemplar = models.ForeignKey('Ejemplar')
     carrito_compra = models.ForeignKey('CarritoCompra')
     cantidad = models.IntegerField(default=1)
     precio = models.FloatField()
     descuento = models.FloatField()
 
-    def get_prenda(self):
-        return self.prenda
+    def get_ejemplar(self):
+        return self.ejemplar
 
     def get_carrito_compra(self):
         return self.carrito_compra
