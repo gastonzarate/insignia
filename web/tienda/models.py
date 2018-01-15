@@ -39,6 +39,15 @@ class Ejemplar(models.Model):
     def get_color(self):
         return self.color
 
+    def get_nombre(self):
+        return self.prenda.get_nombre()
+
+    def get_foto1(self):
+        return self.prenda.get_foto1()
+
+    def get_descuento(self):
+        return self.prenda.get_descuento()
+
     def get_prenda(self):
         return self.prenda
 
@@ -283,6 +292,15 @@ class DetalleCarrito(models.Model):
 
     def get_cantidad(self):
         return self.cantidad
+
+    def get_subtotal(self):
+        return self.get_precio()*self.cantidad*descuento/100
+
+    def get_descuento(self):
+        return self.descuento if self.descuento else self.get_ejemplar().get_descuento()
+
+    def get_precio(self):
+        return self.precio if self.precio else self.get_ejemplar().get_precio()
 
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
