@@ -41,26 +41,28 @@
             </thead>
             <tbody>
               {% for detalle in carritocompra.get_detalle %}
-              <tr class="prenda{{prenda.id}}">
+              <tr class="prenda{{detalle.get_ejemplar.id}}">
                 <td>
-                  <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_photo}}" alt="{{prenda.get_nombre}}"></a>
+                  <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="{{detalle.get_ejemplar.get_foto1}}" alt="{{detalle.get_ejemplar.get_nombre}}"></a>
                     <div class="product-info">
-                      <h4 class="product-title"><a href="shop-single.html">{{prenda.get_nombre}}</a></h4><span><em>Talle:</em> {{prenda.get_tamaño}}</span><span><em>Color:</em>{{prenda.get_color}}</span>
+                      <h4 class="product-title"><a href="shop-single.html">{{detalle.get_ejemplar.get_nombre}}</a></h4><span><em>Talle:</em> {{detalle.get_ejemplar.get_tamaño}}</span><span><em>Color:</em>{{detalle.get_ejemplar.get_color}}</span>
                     </div>
                   </div>
                 </td>
                 <td class="text-center">
                   <div class="count-input">
                     <select id="{{detalle.id}}" class="form-control select-cantidad" name="select-cantidad">
-                      {% for nro in prenda.get_cantidad %}
+                      {% with detalle.get_ejemplar.get_cantidad|center:n as  range%}
+                      {% for nro in range %}
                       <option>{{forloop.counter}}</option>
                       {% endfor %}
+                      {% endwith %}
                     </select>
                   </div>
                 </td>
-                <td class="text-center text-lg text-medium">{{prenda.get_precio}}</td>
-                <td class="text-center text-lg text-medium">{{prenda.get_descuento}}</td>
-                <td class="text-center"><a class="remove" name="{{prenda.id}}" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
+                <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_precio}}</td>
+                <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_descuento}}</td>
+                <td class="text-center"><a class="remove" name="{{detalle.get_ejemplar.id}}" href="#" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
               </tr>
               {% endfor %}
               <tr>

@@ -3,8 +3,10 @@ from django.db import models
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser
 
+
 class Estrella(models.Model):
     nombre = models.CharField(max_length=256)
+
 
 class Comentario(models.Model):
     nombre = models.CharField(max_length=256)
@@ -14,6 +16,7 @@ class Comentario(models.Model):
     estrellas = models.ForeignKey('Estrella')
     titulo = models.CharField(max_length=256)
     user = models.ForeignKey(MyUser)
+
 
 class Ejemplar(models.Model):
     precio = models.FloatField()
@@ -36,6 +39,9 @@ class Ejemplar(models.Model):
     def get_color(self):
         return self.color
 
+    def get_prenda(self):
+        return self.prenda
+
     def get_cantidad(self):
         return self.cantidad
 
@@ -47,6 +53,9 @@ class Ejemplar(models.Model):
 
     def eliminar(self):
         self.set_estado_id(3)
+
+    def hay_stock(self, cantidad):
+        return (self.get_cantidad() - cantidad > 0)
 
     def set_data(self,ejemplar):
         self.precio=ejemplar.precio
@@ -73,6 +82,7 @@ class EstadoEjemplar(models.Model):
             return True
         else:
             return False
+
 
 class Prenda(models.Model):
     nombre = models.CharField(max_length=256)
@@ -259,8 +269,8 @@ class DetalleCarrito(models.Model):
     ejemplar = models.ForeignKey('Ejemplar')
     carrito_compra = models.ForeignKey('CarritoCompra')
     cantidad = models.IntegerField(default=1)
-    precio = models.FloatField()
-    descuento = models.FloatField()
+    precio = models.FloatField(null=True,blank=True)
+    descuento = models.FloatField(null=True,blank=True)
 
     def get_ejemplar(self):
         return self.ejemplar
@@ -274,13 +284,17 @@ class DetalleCarrito(models.Model):
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
     estado = models.ForeignKey('EstadoCarrito',default=1)
-    fecha_compra = models.DateField()
+    fecha_compra = models.DateField(null=True,blank=True)
+    fecha_creacion= models.DateField(auto_now_add=True)
 
     def get_detalle(self):
         return DetalleCarrito.objects.filter(carrito_compra=self)
 
     def agregar_prenda(self,prenda,cantidad):
         DetalleCarrito.objects.create(carrito_compra=self,prenda=prenda,cantidad=cantidad)
+
+    def agregar_ejemplar(self,ejemplar,cantidad):
+        DetalleCarrito.objects.create(carrito_compra=self,ejemplar=ejemplar,cantidad=cantidad)
 
     def get_estado(self):
         return self.estado
