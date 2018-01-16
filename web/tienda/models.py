@@ -334,6 +334,8 @@ class CarritoCompra(models.Model):
             total += detalle.get_subtotal()
         return total
 
+    def get_fecha_compra(self):
+        return self.fecha_compra
 
 
 
