@@ -116,11 +116,13 @@ active
               <!-- Widget Size Filter-->
               <section class="widget">
                 <h3 class="widget-title">Filtrar por tamaño</h3>
+               	<form id="tamaños">
                 {% for tamaño in tamaños %}
                 <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">{{tamaño.get_nombre}}<span class="text-muted">({{tamaño.get_cantidad}})</span></span>
+                  <input id="input-check" class="custom-control-input" type="radio" name="check" checked="false" value="{{tamaño.id}}"><span class="custom-control-indicator"></span><span class="custom-control-description">{{tamaño.get_nombre}}<span class="text-muted">({{tamaño.get_cantidad}})</span></span>
                 </label>
                 {%endfor%}
+                </form>
               </section>
               
             </aside>
@@ -134,8 +136,11 @@ active
 	
 	{% block javascript %}
       <script>
-      	
+
+   
         $(document).ready(function(){
+
+
         	$("select[name=orden]").change(function(){
 
 		      	let orden = $("#orden").val();
@@ -144,6 +149,12 @@ active
 
         	});
 
+        	$("input[name=check]").change(function(){
+
+		      	let tamaño_id = $("input[name=check]").val();
+		      	window.location.href = "{% url 'catalogo' %}"+"?orden_id={{orden_id}}"+"&categoria_id={{categoria_id}}"+"&subcategoria_id={{subcategoria_id}}"+"&tamaño_id="+tamaño_id;
+
+        	});
       </script>
       {% endblock %}
   </body>
