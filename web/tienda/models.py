@@ -339,8 +339,12 @@ class EstadoCarrito(models.Model):
 
     def __str__(self):
         return self.nombre
+
     def es_incompleta(self):
         return (self.id==1)
+
+    def es_pagado(self):
+        return (self.id==2)
 
 class SuscriptoNewsletter(models.Model):
     email = models.EmailField()
