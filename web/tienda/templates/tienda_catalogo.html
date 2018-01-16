@@ -28,19 +28,15 @@ active
         <div class="row">
           <!-- Products-->
           <div class="col-xl-9 col-lg-8 order-lg-2">
-            Shop Toolbar
             <div class="shop-toolbar padding-bottom-1x mb-2">
               <div class="column">
                 <div class="shop-sorting">
-                  <label for="sorting">Sort by:</label>
-                  <select class="form-control" id="sorting">
-                    <option>Popularity</option>
-                    <option>Low - High Price</option>
-                    <option>High - Low Price</option>
-                    <option>Avarage Rating</option>
-                    <option>A - Z Order</option>
-                    <option>Z - A Order</option>
-                  </select><span class="text-muted">Showing:&nbsp;</span><span>1 - 12 items</span>
+                  <label for="sorting">Ordenar por:</label>
+                  <select class="form-control" id="orden" name="orden">
+                    <option id="1" value="1">Precio mas bajo a mas alto</option>
+                    <option id="2" value="2">Precio alto a Precio bajo</option>
+                    <option id="3" value="3">Calificacion</option>
+                  </select><span class="text-muted">Mostrando:&nbsp;</span><span>9 productos</span>
                 </div>
               </div>
               <div class="column">
@@ -136,6 +132,21 @@ active
         {{block.super}}
       {% endblock %}
       {% endblock %}
+	
+	{% block javascript %}
+      <script>
+      	
+        $(document).ready(function(){
+        	alert("Hola");
+        	$("select[name=orden]").change(function(){
 
+		      	let orden = $("#orden").val();
+		      	window.location.href = "{% url 'catalogo' %}"+"?orden_id="+orden+"&categoria_id={{categoria_id}}"+"&subcategoria_id={{subcategoria_id}}"+"&tamaño_id={{tamaño_id}}";
+		      	});
+
+        	});
+
+      </script>
+      {% endblock %}
   </body>
 </html>
