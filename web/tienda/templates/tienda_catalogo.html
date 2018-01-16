@@ -37,7 +37,7 @@ active
                     <option id="1" value="1" {% ifequal orden_id '1' %}selected{%endifequal%}>Precio mas bajo a mas alto</option>
                     <option id="2" value="2" {% ifequal orden_id '2' %}selected{%endifequal%}>Precio alto a Precio bajo</option>
                     <option id="3" value="3" {% ifequal orden_id '3' %}selected{%endifequal%}>Calificacion</option>
-                  </select><span class="text-muted">Mostrando:&nbsp;</span><span>9 productos</span>
+                  </select><span class="text-muted">Mostrando maximo:&nbsp;</span><span>9 productos</span>
                 </div>
               </div>
               <div class="column sr-only">
@@ -71,23 +71,23 @@ active
 
 
             <nav class="pagination">
-			    	{% if prendas.has_previous %}
-					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
+			    	{% if ejemplares.has_previous %}
+					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
 					{% endif %}
 			    	<div class="column">
         				<ul class="pages">
-					        {% if prendas.has_previous %}
+					        {% if ejemplares.has_previous %}
 					            <li><a href="?page=1">1</a></li>
 					        {% endif %}
-					            <li class="active"><a href="#">{{ prendas.number }}</a></li>
-					        {% if prendas.has_next %}
+					            <li class="active"><a href="#">{{ ejemplares.number }}</a></li>
+					        {% if ejemplares.has_next %}
 			                    <li>...</li>
-					            <li><a href="?page={{ prendas.paginator.num_pages }}">{{ prendas.paginator.num_pages }}</a></li>
+					            <li><a href="?page={{ ejemplares.paginator.num_pages }}">{{ ejemplares.paginator.num_pages }}</a></li>
 					        {% endif %}
 					    </ul>
 			        </div>
-			        {% if prendas.has_next %}
-			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
+			        {% if ejemplares.has_next %}
+			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
 			        {% endif %}
 			</nav>
             

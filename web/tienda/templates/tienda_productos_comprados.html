@@ -39,94 +39,37 @@
               <div class="product-info">
                 <h3 class="product-title"><a href="shop-single.html">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a></h3>
                 <h4 class="product-price">
-                  ${{detalle.get_precio}}
+                  ${{detalle.get_subtotal}} Cantidad: {{detalle.get_cantidad}}
                 </h4>
                 <p class="hidden-xs-down">{{detalle.get_ejemplar.get_prenda.get_descripcion}}</p>
+                <p class="hidden-xs-down">{{detalle.get_carrito_compra.get_fecha_compra}}</p>
+
               </div>
             </div>
             {% endfor %}
-            <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/02.jpg" alt="Product"></a>
-              <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">Cole Haan Crossbody</a></h3>
-                <h4 class="product-price">$200.00</h4>
-                <p class="hidden-xs-down">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore odit officiis illo perferendis deserunt, ipsam dolor ad dolorem eaque veritatis harum facilis aliquid id doloribus incidunt quam beatae, soluta magni alori sedum quanto.</p>
-              </div>
-            </div>
-            <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html">
-                  <div class="rating-stars"><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star"></i>
-                  </div><img src="img/shop/products/03.jpg" alt="Product"></a>
-              <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">Oakley Kickback</a></h3>
-                <h4 class="product-price">$155.00</h4>
-                <p class="hidden-xs-down">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore odit officiis illo perferendis deserunt, ipsam dolor ad dolorem eaque veritatis harum facilis aliquid id doloribus incidunt quam beatae, soluta magni alori sedum quanto.</p>
-                <div class="product-buttons">
-                  <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                  <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-            <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html"><img src="img/shop/products/04.jpg" alt="Product"></a>
-              <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">Waist Leather Belt</a></h3>
-                <h4 class="product-price">$47.00</h4>
-                <p class="hidden-xs-down">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore odit officiis illo perferendis deserunt, ipsam dolor ad dolorem eaque veritatis harum facilis aliquid id doloribus incidunt quam beatae, soluta magni alori sedum quanto.</p>
-                <div class="product-buttons">
-                  <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                  <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                </div>
-              </div>
-            </div>
-            <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html">
-                <div class="product-badge text-muted">Out of stock</div><img src="img/shop/products/10.jpg" alt="Product"></a>
-              <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">Daily Fabric Cap</a></h3>
-                <h4 class="product-price">$31.99</h4>
-                <p class="hidden-xs-down">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore odit officiis illo perferendis deserunt, ipsam dolor ad dolorem eaque veritatis harum facilis aliquid id doloribus incidunt quam beatae, soluta magni alori sedum quanto.</p>
-                <div class="product-buttons">
-                  <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button><a class="btn btn-outline-secondary btn-sm" href="shop-single.html">View Details</a>
-                </div>
-              </div>
-            </div>
-            <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html">
-                  <div class="rating-stars"><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i><i class="icon-star filled"></i>
-                  </div><img src="img/shop/products/11.jpg" alt="Product"></a>
-              <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">Top-Sider Fathom</a></h3>
-                <h4 class="product-price">$90.00</h4>
-                <p class="hidden-xs-down">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Tempore odit officiis illo perferendis deserunt, ipsam dolor ad dolorem eaque veritatis harum facilis aliquid id doloribus incidunt quam beatae, soluta magni alori sedum quanto.</p>
-                <div class="product-buttons">
-                  <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist"><i class="icon-heart"></i></button>
-                  <button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!">Add to Cart</button>
-                </div>
-              </div>
-            </div>
+            
             <div class="pt-2">
               <!-- Pagination-->
               <nav class="pagination">
-            {% if prendas.has_previous %}
-                  <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
+            {% if detalles.has_previous %}
+                  <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ detalles.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
           {% endif %}
-            <div class="column">
+              <div class="column">
                 <ul class="pages">
-                  {% if prendas.has_previous %}
+                  {% if detalles.has_previous %}
                       <li><a href="?page=1">1</a></li>
                   {% endif %}
-                      <li class="active"><a href="#">{{ prendas.number }}</a></li>
-                  {% if prendas.has_next %}
+                      <li class="active"><a href="#">{{ detalles.number }}</a></li>
+                  {% if detalles.has_next %}
                           <li>...</li>
-                      <li><a href="?page={{ prendas.paginator.num_pages }}">{{ prendas.paginator.num_pages }}</a></li>
+                      <li><a href="?page={{ detalles.paginator.num_pages }}">{{ detalles.paginator.num_pages }}</a></li>
                   {% endif %}
               </ul>
               </div>
-              {% if prendas.has_next %}
-              <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ prendas.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
+              {% if detalles.has_next %}
+              <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ detalles.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
               {% endif %}
-      </nav>
+              </nav>
             </div>
           </div>
         </div>
