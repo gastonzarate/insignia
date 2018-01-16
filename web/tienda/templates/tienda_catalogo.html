@@ -119,7 +119,14 @@ active
                	<form id="tamaños">
                 {% for tamaño in tamaños %}
                 <label class="custom-control custom-checkbox d-block">
-                  <input id="input-check" class="custom-control-input" type="radio" name="check" checked="false" value="{{tamaño.id}}"><span class="custom-control-indicator"></span><span class="custom-control-description">{{tamaño.get_nombre}}<span class="text-muted">({{tamaño.get_cantidad}})</span></span>
+                  <input id="{{tamaño.id}}" class="custom-control-input tamano" type="checkbox"
+                         {% ifequal tamaño.get_string_id tamaño_id %} checked {%endifequal%}
+                         value="{{tamaño.id}}">
+                  <span class="custom-control-indicator"></span>
+                  <span class="custom-control-description">
+                    {{tamaño.get_nombre}}
+                    <span class="text-muted">({{tamaño.get_cantidad}})</span>
+                  </span>
                 </label>
                 {%endfor%}
                 </form>
@@ -149,11 +156,13 @@ active
 
         	});
 
-        	$("input[name=check]").click(function(){
-
-		      	let tamano_id = $("input[name=check]").val();
-		      	alert(tamano_id);
-		      	window.location.href = "{% url 'catalogo' %}"+"?orden_id={{orden_id}}"+"&categoria_id={{categoria_id}}"+"&subcategoria_id={{subcategoria_id}}"+"&tamaño_id="+tamano_id;
+        	$(".tamano").click(function(){
+		      	let tamano_id = this.id;
+		      	if(tamano_id!="{{tamaño_id}}"){
+                    window.location.href = "{% url 'catalogo' %}" + "?orden_id={{orden_id}}" + "&categoria_id={{categoria_id}}" + "&subcategoria_id={{subcategoria_id}}" + "&tamaño_id=" + tamano_id;
+                }else{
+		          window.location.href = "{% url 'catalogo' %}" + "?orden_id={{orden_id}}" + "&categoria_id={{categoria_id}}" + "&subcategoria_id={{subcategoria_id}}";
+                }
         	});
       </script>
       {% endblock %}
