@@ -1,0 +1,106 @@
+{% extends 'index.html' %}
+
+    <!-- Off-Canvas Wrapper-->
+    <div class="offcanvas-wrapper">
+      {% block contenido %}
+      <!-- Page Title-->
+      <div class="page-title">
+        <div class="container">
+          <div class="column">
+            <h1>Ver más</h1>
+          </div>
+          <div class="column">
+            <ul class="breadcrumbs">
+              <li><a href="index.html">Inicio</a>
+              </li>
+              <li class="separator">&nbsp;</li>
+              <li><a href="shop-grid-ls.html">Catalogo</a>
+              </li>
+              <li class="separator">&nbsp;</li>
+              <li>Ver más</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Page Content-->
+      <div class="container padding-bottom-3x mb-1">
+        <div class="row">
+          <!-- Poduct Gallery-->
+          <div class="col-md-6">
+            <div class="product-gallery"><span class="product-badge text-danger">-%{{prenda.get_descuento}}</span>
+              <div class="gallery-wrapper">
+                <div class="gallery-item active"><a href="{{prenda.get_foto1}}" data-hash="one" data-size="1000x667"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto2}}" data-hash="two" data-size="1000x667"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto3}}" data-hash="three" data-size="1000x667"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto4}}" data-hash="four" data-size="1000x667"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto5}}" data-hash="five" data-size="1000x667"></a></div>
+              </div>
+              <div class="product-carousel owl-carousel">
+                <div data-hash="one"><img src="{{prenda.get_foto1}}" alt="Product"></div>
+                <div data-hash="two"><img src="{{prenda.get_foto2}}" alt="Product"></div>
+                <div data-hash="three"><img src="{{prenda.get_foto3}}" alt="Product"></div>
+                <div data-hash="four"><img src="{{prenda.get_foto4}}" alt="Product"></div>
+                <div data-hash="five"><img src="{{prenda.get_foto5}}" alt="Product"></div>
+              </div>
+              <ul class="product-thumbnails">
+                <li class="active"><a href="#one"><img src="{{prenda.get_foto1}}" alt="Product"></a></li>
+                <li><a href="#two"><img src="{{prenda.get_foto2}}" alt="Product"></a></li>
+                <li><a href="#three"><img src="{{prenda.get_foto3}}" alt="Product"></a></li>
+                <li><a href="#four"><img src="{{prenda.get_foto4}}" alt="Product"></a></li>
+                <li><a href="#five"><img src="{{prenda.get_foto5}}" alt="Product"></a></li>
+              </ul>
+            </div>
+          </div>
+          <!-- Product Info-->
+          <div class="col-md-6">
+            <div class="padding-top-2x mt-2 hidden-md-up"></div>
+            <h2 class="padding-top-1x text-normal">{{prenda.get_nombre}}</h2><span class="h2 d-block">
+              <del class="text-muted text-normal"></del>${{ejemplar.get_subtotal}}</span>
+            <p>{{prenda.get_descripcion}}</p>
+            <div class="row margin-top-1x">
+              <div class="col-sm-4">
+                <div class="form-group">
+                  <label for="size">Tamaños</label>
+                  <select class="form-control" id="size">
+                    <option>Elegir tamaño</option>
+                    {% for ejemplar in ejemplares %}
+                    <option>{{ejemplar.get_tamaño}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-5">
+                <div class="form-group">
+                  <label for="color">Color</label>
+                  <select class="form-control" id="color">
+                    {% for ejemplar in ejemplares %}
+                    <option>{{ejemplar.get_color}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+              <div class="col-sm-3">
+                <div class="form-group">
+                  <label for="quantity">Cantidad</label>
+                  <select class="form-control" id="quantity">
+                    {% for cant in ejemplar.get_cantidad_range %}
+                    <option>{{forloop.counter}}</option>
+                    {% endfor %}
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="padding-bottom-1x mb-2"><span class="text-medium">Categoria:&nbsp;</span>{{prenda.get_subcategoria}}</div>
+            <hr class="mb-3">
+            <div class="d-flex flex-wrap justify-content-between">
+              
+              <div class="sp-buttons mt-2 mb-2">
+                <button class="btn btn-primary" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!"><i class="icon-bag"></i> Agregar al carrito</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+      {% endblock %}
+  </body>
+</html>

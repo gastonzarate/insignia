@@ -31,4 +31,5 @@ urlpatterns = [
     url(r'^tienda/nueva/categoria$', AdminNuevaCategoria, name='admin_nueva_categoria'),
     url(r'^tienda/nueva/subcategoria$', AdminNuevaSubcategoria, name='admin_nueva_subcategoria'),
     url(r'^tienda/eliminar/subcategoria$', AdminEliminarSubcategoria, name='admin_eliminar_subcategoria'),
+
 ]
