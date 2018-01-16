@@ -25,48 +25,61 @@ def CambiarImagenPrincipal(request):
 
 
 def get_orden(id):
-    return{
-        3:"-estrellas",
-        2:"precio",
-        1:"-precio"
-    }
+    return {
+        '3':"-prenda__estrellas",
+        '2':"-precio",
+        '1':"precio"
+    }[id]
+
+def filtrar_distintos_ejemplares(ejemplares):
+    dic = {}
+    for ejemplar in ejemplares:
+        if not ejemplar.id in dic:
+            dic[ejemplar.id]=ejemplar
+    return dic.values()
 
 def CatalogoView(request):
     subcategoria_id=request.GET.get("subcategoria_id") if request.GET.get("subcategoria_id") else ""
     categoria_id=request.GET.get("categoria_id") if request.GET.get("categoria_id") else ""
     tamaño_id=request.GET.get("tamaño_id") if request.GET.get("tamaño_id") else ""
-    orden_id=request.GET.get("orden_id") if request.GET.get("orden_id") else ""
+    orden=get_orden(request.GET.get("orden_id")) if request.GET.get("orden_id") else ""
+    orden_id = request.GET.get("orden_id") if request.GET.get("orden_id") else ""
 
-    if subcategoria_id and tamaño_id and orden_id:
+    if subcategoria_id and tamaño_id and orden:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1,2],prenda__subcategoria_id=subcategoria_id,tamaño_id=tamaño_id).\
-            order_by(get_orden(orden_id)).distinct('prenda')
-    elif categoria_id and tamaño_id and orden_id:
+            order_by(orden)
+        lista_ejemplares = filtrar_distintos_ejemplares(lista_ejemplares)
+    elif categoria_id and tamaño_id and orden:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2], prenda__subcategoria__categoria_id=categoria_id,tamaño_id=tamaño_id). \
-            order_by(get_orden(orden_id)).distinct('prenda')
+            order_by(orden)
+        lista_ejemplares = filtrar_distintos_ejemplares(lista_ejemplares)
     elif subcategoria_id and tamaño_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
                                                    prenda__subcategoria_id=subcategoria_id,tamaño_id=tamaño_id).distinct('prenda')
-    elif subcategoria_id and orden_id:
+    elif subcategoria_id and orden:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
-                                                   prenda__subcategoria_id=subcategoria_id).order_by(get_orden(orden_id)).distinct('prenda')
+                                                   prenda__subcategoria_id=subcategoria_id).order_by(orden)
+        lista_ejemplares = filtrar_distintos_ejemplares(lista_ejemplares)
     elif categoria_id and tamaño_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
                                                    prenda__subcategoria__categoria_id=categoria_id,
                                                    tamaño_id=tamaño_id).distinct('prenda')
-    elif categoria_id and orden_id:
+    elif categoria_id and orden:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
-                                                   prenda__subcategoria__categoria_id=categoria_id).order_by(get_orden(orden_id)).distinct('prenda')
-    elif tamaño_id and orden_id:
+                                                   prenda__subcategoria__categoria_id=categoria_id).order_by(orden)
+    elif tamaño_id and orden:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
-                                                   tamaño_id=tamaño_id).order_by(get_orden(orden_id)).distinct('prenda')
+                                                   tamaño_id=tamaño_id).order_by(orden)
+        lista_ejemplares = filtrar_distintos_ejemplares(lista_ejemplares)
     elif tamaño_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
                                                    tamaño_id=tamaño_id).distinct('prenda')
     elif categoria_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
                                                    prenda__subcategoria__categoria_id=categoria_id).distinct('prenda')
-    elif orden_id:
-        lista_ejemplares=Ejemplar.objects.all().order_by(get_orden(orden_id)).distinct('prenda')
+    elif orden:
+        lista_ejemplares=Ejemplar.objects.all().order_by(orden)
+        lista_ejemplares = filtrar_distintos_ejemplares(lista_ejemplares)
     elif subcategoria_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1,2],prenda__subcategoria_id=subcategoria_id).distinct('prenda')
     else:
