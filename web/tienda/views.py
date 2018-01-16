@@ -55,7 +55,7 @@ def CatalogoView(request):
                                                    tamaño_id=tamaño_id).distinct('prenda')
     elif categoria_id and orden_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
-                                                   prenda__subcategoria__categoria_id=categoria_id).order_by(get_orden(orden_id)).distinct('prenda_id')
+                                                   prenda__subcategoria__categoria_id=categoria_id).order_by(get_orden(orden_id)).distinct('prenda')
     elif tamaño_id and orden_id:
         lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
                                                    tamaño_id=tamaño_id).order_by(get_orden(orden_id)).distinct('prenda')
