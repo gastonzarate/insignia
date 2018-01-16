@@ -68,20 +68,6 @@ def AdminEliminarSubcategoria(request):
         exito=True
     return JsonResponse({"exito":exito})
 
-def EliminarDetalle(request):
-    detalle_id = request.GET.get("detalle_id")
-    detalle = DetalleCarrito.objects.get(id=detalle_id)
-    eliminado = False
-    carrito = detalle.get_carrito_compra()
-    if carrito.get_estado().es_incompleta():
-        detalle.delete()
-        eliminado=True
-    retornar=False
-    if not carrito.get_detalle():
-        retornar=True
-    return JsonResponse({"retornar":retornar,"eliminado":eliminado})
-
-
 def CambiarCantidadDetalle(request):
     detalle_id = request.GET.get("detalle_id","")
     cantidad = request.GET.get("cantidad","")

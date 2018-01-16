@@ -28,7 +28,11 @@ def CambiarImagenPrincipal(request):
 def CatalogoView(request):
     context = {}
     template_name = 'tienda_catalogo.html'
-    lista_prendas = Prenda.objects.all()
+    subcategoria_id=request.GET.get("subcategoria_id")
+    if subcategoria_id:
+        lista_prendas = Prenda.objects.filter(estado_id__in=[1,2],subcategoria_id=subcategoria_id)
+    else:
+        lista_prendas = Prenda.objects.filter(estado_id__in=[1,2])
     paginator = Paginator(lista_prendas,9)
     page = request.GET.get('page')
     try:
@@ -145,7 +149,6 @@ def AgregarCarrito(request,ejemplar_id):
         else:
             carrito = CarritoCompra(user=user)
             carrito.save()
-
         carrito.agregar_ejemplar(ejemplar,cantidad)
         return HttpResponseRedirect(next)
 
@@ -159,3 +162,12 @@ def CarritoView(request):
     else:
         return HttpResponseRedirect(reverse('catalogo'))
 
+def EliminarDetalle(request,detalle_id):
+    detalle = DetalleCarrito.objects.get(id=detalle_id)
+    carrito = detalle.get_carrito_compra()
+    if carrito.get_estado().es_incompleta():
+        detalle.delete()
+    if carrito.get_detalle():
+       return HttpResponseRedirect(reverse("carrito"))
+    else:
+        return HttpResponseRedirect(reverse("catalogo"))

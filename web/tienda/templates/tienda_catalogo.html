@@ -28,7 +28,7 @@ active
         <div class="row">
           <!-- Products-->
           <div class="col-xl-9 col-lg-8 order-lg-2">
-            <!-- Shop Toolbar
+            Shop Toolbar
             <div class="shop-toolbar padding-bottom-1x mb-2">
               <div class="column">
                 <div class="shop-sorting">
@@ -47,7 +47,6 @@ active
                 <div class="shop-view"><a class="grid-view active" href="shop-grid-ls.html"><span></span><span></span><span></span></a><a class="list-view" href="shop-list-ls.html"><span></span><span></span><span></span></a></div>
               </div>
             </div>
-            -->
             <!-- Products Grid-->
             <div class="isotope-grid cols-3 mb-2">
               <div class="gutter-sizer"></div>
@@ -61,7 +60,7 @@ active
                   <div class="product-badge text-danger">{% if ejemplar.get_estado.is_stock %} -{{prenda.get_descuento}}% {%else %} Sin stock {% endif %}</div><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_foto1}}" alt="{{prenda.get_name}}"></a>
                   <h3 class="product-title"><a href="shop-single.html">{{prenda.get_name}}</a></h3>
                   <h4 class="product-price">
-                    </del>${{ejemplar.get_precio}}
+                    </del>${{ejemplar.get_subtotal}}
                   </h4>
                   <div class="product-buttons">
                     <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist" style="margin-bottom: 15px;"><i class="icon-heart"></i></button>
@@ -110,7 +109,7 @@ active
                   <li class="has-children expanded"><a href="#">{{categoria}}</a>
                   	{% for subcategoria in categoria.get_subcategorias %}
                     <ul>
-                      <li><a href="#">{{subcategoria.get_nombre_solo}}</a>
+                      <li><a href="{% url 'catalogo'%}?subcategoria_id={{subcategoria.id}}">{{subcategoria.get_nombre_solo}}</a>
                       </li>
                     </ul>
                     {% endfor %}
