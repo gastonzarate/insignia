@@ -99,8 +99,25 @@ def CatalogoView(request):
                                                                         'tamaños':Tamaño.objects.all()})
 
 def Compras(request):
-    template_name = 'tienda_catalogo.html'
-    return render(request,template_name=template_name,context=None)
+    template_name = 'tienda_productos_comprados.html'
+    context = {}
+    lista_detalles = []
+    carritos = CarritoCompra.objects.filter(user=request.user,estado=2)
+    for car in carritos:
+        lista_detalles += car.get_detalle()
+
+    paginator = Paginator(lista_detalles, 9)
+    page = request.GET.get('page')
+    try:
+        detalles = paginator.page(page)
+    except PageNotAnInteger:
+        detalles = paginator.page(1)
+    except EmptyPage:
+        detalles = paginator.page(paginator.num_pages)
+
+    context['detalles'] = detalles
+
+    return render(request,template_name=template_name,context=context)
 
 def Clientes(request):
     template_name = 'tienda_clientes.html'
