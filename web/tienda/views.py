@@ -34,9 +34,9 @@ def get_orden(id):
 def filtrar_distintos_ejemplares(ejemplares):
     dic = {}
     for ejemplar in ejemplares:
-        if not ejemplar.id in dic:
-            dic[ejemplar.id]=ejemplar
-    return dic.values()
+        if not ejemplar in dic:
+            dic[ejemplar]= ejemplar
+    return dic.values() if not dic else []
 
 def CatalogoView(request):
     subcategoria_id=request.GET.get("subcategoria_id") if request.GET.get("subcategoria_id") else ""

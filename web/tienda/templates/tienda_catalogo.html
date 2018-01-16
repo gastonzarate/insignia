@@ -149,11 +149,11 @@ active
 
         	});
 
-        	$("input[name=check]").change(function(){
+        	$("input[name=check]").click(function(){
 
-		      	let tamaño_id = $("input[name=check]").val();
-		      	window.location.href = "{% url 'catalogo' %}"+"?orden_id={{orden_id}}"+"&categoria_id={{categoria_id}}"+"&subcategoria_id={{subcategoria_id}}"+"&tamaño_id="+tamaño_id;
-
+		      	let tamano_id = $("input[name=check]").val();
+		      	alert(tamano_id);
+		      	window.location.href = "{% url 'catalogo' %}"+"?orden_id={{orden_id}}"+"&categoria_id={{categoria_id}}"+"&subcategoria_id={{subcategoria_id}}"+"&tamaño_id="+tamano_id;
         	});
       </script>
       {% endblock %}

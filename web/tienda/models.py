@@ -228,6 +228,9 @@ class Tamaño(models.Model):
     def __str__(self):
         return self.nombre
 
+    def get_cantidad(self):
+        return len(Ejemplar.objects.filter(tamaño=self))
+
 class Marca(models.Model):
     nombre = models.CharField(max_length=256)
 
