@@ -112,6 +112,7 @@ class Prenda(models.Model):
     foto4 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto5 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     estado = models.ForeignKey('EstadoPrenda',default=1)
+    estrellas = models.FloatField(default=1)
 
 
     def __str__(self):

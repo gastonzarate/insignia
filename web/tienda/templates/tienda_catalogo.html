@@ -47,14 +47,13 @@ active
             <div class="isotope-grid cols-3 mb-2">
               <div class="gutter-sizer"></div>
               <div class="grid-sizer"></div>
-              {% for prenda in prendas %}
-              {% with ejemplar=prenda.get_random_ejemplar %}
+              {% for ejemplar in ejemplares %}
               <!-- Product-->
 
               <div class="grid-item">
                 <div class="product-card">
-                  <div class="product-badge text-danger">{% if ejemplar.get_estado.is_stock %} -{{prenda.get_descuento}}% {%else %} Sin stock {% endif %}</div><a class="product-thumb" href="shop-single.html"><img src="{{prenda.get_foto1}}" alt="{{prenda.get_name}}"></a>
-                  <h3 class="product-title"><a href="shop-single.html">{{prenda.get_name}}</a></h3>
+                  <div class="product-badge text-danger">{% if ejemplar.get_estado.is_stock %} -{{ejemplar.get_descuento}}% {%else %} Sin stock {% endif %}</div><a class="product-thumb" href="shop-single.html"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}"></a>
+                  <h3 class="product-title"><a href="shop-single.html">{{ejemplar.get_nombre}}</a></h3>
                   <h4 class="product-price">
                     </del>${{ejemplar.get_subtotal}}
                   </h4>
@@ -64,7 +63,6 @@ active
                   </div>
                 </div>
               </div>
-              {% endwith %}
               {% endfor %}
               
             </div>
