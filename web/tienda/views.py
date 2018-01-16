@@ -29,6 +29,9 @@ def CatalogoView(request):
     context = {}
     template_name = 'tienda_catalogo.html'
     subcategoria_id=request.GET.get("subcategoria_id")
+    categoria_id=request.GET.get("categoria_id")
+    tamaño_id=request.GET.get("tamaño_id")
+    orden_id=request.GET.get("subcategoria_id")
     if subcategoria_id:
         lista_prendas = Prenda.objects.filter(estado_id__in=[1,2],subcategoria_id=subcategoria_id)
     else:
@@ -168,6 +171,6 @@ def EliminarDetalle(request,detalle_id):
     if carrito.get_estado().es_incompleta():
         detalle.delete()
     if carrito.get_detalle():
-       return HttpResponseRedirect(reverse("carrito"))
+        return HttpResponseRedirect(reverse("carrito"))
     else:
         return HttpResponseRedirect(reverse("catalogo"))

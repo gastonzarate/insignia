@@ -106,10 +106,10 @@ active
                 <h3 class="widget-title">Categorias</h3>
                 <ul>
                 	{% for categoria in categorias %}
-                  <li class="has-children expanded"><a href="#">{{categoria}}</a>
+                  <li class="has-children expanded"><a href="{% url 'catalogo'%}?categoria_id={{categoria.id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}">{{categoria}}</a>
                   	{% for subcategoria in categoria.get_subcategorias %}
                     <ul>
-                      <li><a href="{% url 'catalogo'%}?subcategoria_id={{subcategoria.id}}">{{subcategoria.get_nombre_solo}}</a>
+                      <li><a href="{% url 'catalogo'%}?subcategoria_id={{subcategoria.id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}">{{subcategoria.get_nombre_solo}}</a>
                       </li>
                     </ul>
                     {% endfor %}
@@ -118,64 +118,14 @@ active
                   
                 </ul>
               </section>
-              <!-- Widget Price Range
-              <section class="widget widget-categories">
-                <h3 class="widget-title">Price Range</h3>
-                <form class="price-range-slider" method="post" data-start-min="250" data-start-max="650" data-min="0" data-max="1000" data-step="1">
-                  <div class="ui-range-slider"></div>
-                  <footer class="ui-range-slider-footer">
-                    <div class="column">
-                      <button class="btn btn-outline-primary btn-sm" type="submit">Filter</button>
-                    </div>
-                    <div class="column">
-                      <div class="ui-range-values">
-                        <div class="ui-range-value-min">$<span></span>
-                          <input type="hidden">
-                        </div>&nbsp;-&nbsp;
-                        <div class="ui-range-value-max">$<span></span>
-                          <input type="hidden">
-                        </div>
-                      </div>
-                    </div>
-                  </footer>
-                </form>
-              </section>
-              -->
-              <!-- Widget Brand Filter
-              <section class="widget">
-                <h3 class="widget-title">Filter by Brand</h3>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Adidas&nbsp;<span class="text-muted">(254)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Bilabong&nbsp;<span class="text-muted">(39)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Calvin Klein&nbsp;<span class="text-muted">(128)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Nike&nbsp;<span class="text-muted">(310)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Tommy Bahama&nbsp;<span class="text-muted">(42)</span></span>
-                </label>
-              </section>
-              -->
               <!-- Widget Size Filter-->
               <section class="widget">
                 <h3 class="widget-title">Filter by Size</h3>
+                {% for tamaño in tamaños %}
                 <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">XL&nbsp;<span class="text-muted">(208)</span></span>
+                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">{{tamaño.get_nombre}}<span class="text-muted">({{tamaño.get_cantidad}})</span></span>
                 </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">L&nbsp;<span class="text-muted">(311)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">M&nbsp;<span class="text-muted">(485)</span></span>
-                </label>
-                <label class="custom-control custom-checkbox d-block">
-                  <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">S&nbsp;<span class="text-muted">(213)</span></span>
-                </label>
+                {%endfor%}
               </section>
               
             </aside>

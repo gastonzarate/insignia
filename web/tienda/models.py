@@ -33,6 +33,9 @@ class Ejemplar(models.Model):
     def get_precio(self):
         return self.precio
 
+    def get_subtotal(self):
+        return self.precio- self.precio*self.get_prenda().get_descuento()/100
+
     def get_tamaño(self):
         return self.tamaño
 
