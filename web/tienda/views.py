@@ -24,30 +24,66 @@ def CambiarImagenPrincipal(request):
     return render(request,template_name=template_name,context={"form":form,"exito":exito})
 
 
+def get_orden(id):
+    return{
+        3:"-estrellas",
+        2:"precio",
+        1:"-precio"
+    }
 
 def CatalogoView(request):
-    context = {}
-    template_name = 'tienda_catalogo.html'
-    subcategoria_id=request.GET.get("subcategoria_id")
-    categoria_id=request.GET.get("categoria_id")
-    tamaño_id=request.GET.get("tamaño_id")
-    orden_id=request.GET.get("subcategoria_id")
-    if subcategoria_id:
-        lista_prendas = Prenda.objects.filter(estado_id__in=[1,2],subcategoria_id=subcategoria_id)
+    subcategoria_id=request.GET.get("subcategoria_id") if request.GET.get("subcategoria_id") else ""
+    categoria_id=request.GET.get("categoria_id") if request.GET.get("categoria_id") else ""
+    tamaño_id=request.GET.get("tamaño_id") if request.GET.get("tamaño_id") else ""
+    orden_id=request.GET.get("orden_id") if request.GET.get("orden_id") else ""
+
+    if subcategoria_id and tamaño_id and orden_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1,2],prenda__subcategoria_id=subcategoria_id,tamaño_id=tamaño_id).\
+            order_by(get_orden(orden_id)).distinct('prenda')
+    elif categoria_id and tamaño_id and orden_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2], prenda__subcategoria__categoria_id=categoria_id,tamaño_id=tamaño_id). \
+            order_by(get_orden(orden_id)).distinct('prenda')
+    elif subcategoria_id and tamaño_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   prenda__subcategoria_id=subcategoria_id,tamaño_id=tamaño_id).distinct('prenda')
+    elif subcategoria_id and orden_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   prenda__subcategoria_id=subcategoria_id).order_by(get_orden(orden_id)).distinct('prenda')
+    elif categoria_id and tamaño_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   prenda__subcategoria__categoria_id=categoria_id,
+                                                   tamaño_id=tamaño_id).distinct('prenda')
+    elif categoria_id and orden_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   prenda__subcategoria__categoria_id=categoria_id).order_by(get_orden(orden_id)).distinct('prenda_id')
+    elif tamaño_id and orden_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   tamaño_id=tamaño_id).order_by(get_orden(orden_id)).distinct('prenda')
+    elif tamaño_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   tamaño_id=tamaño_id).distinct('prenda')
+    elif categoria_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1, 2],
+                                                   prenda__subcategoria__categoria_id=categoria_id).distinct('prenda')
+    elif orden_id:
+        lista_ejemplares=Ejemplar.objects.all().order_by(get_orden(orden_id)).distinct('prenda')
+    elif subcategoria_id:
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1,2],prenda__subcategoria_id=subcategoria_id).distinct('prenda')
     else:
-        lista_prendas = Prenda.objects.filter(estado_id__in=[1,2])
-    paginator = Paginator(lista_prendas,9)
+        lista_ejemplares = Ejemplar.objects.filter(estado_id__in=[1,2]).distinct('prenda')
+
+    paginator = Paginator(lista_ejemplares,9)
     page = request.GET.get('page')
     try:
-        prendas = paginator.page(page)
+        ejemplares = paginator.page(page)
     except PageNotAnInteger:
-        prendas = paginator.page(1)
+        ejemplares = paginator.page(1)
     except EmptyPage:
-        prendas = paginator.page(paginator.num_pages)
+        ejemplares = paginator.page(paginator.num_pages)
 
-    context['categorias'] = CategoriaRopa.objects.all()
-    context['prendas'] = prendas
-    return render(request,template_name=template_name,context=context)
+    return render(request,template_name='tienda_catalogo.html',context={'categorias':CategoriaRopa.objects.all(),'ejemplares':ejemplares,
+                                                               'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
+                                                                        'tamaños':Tamaño.objects.all()})
 
 def Compras(request):
     template_name = 'tienda_catalogo.html'
