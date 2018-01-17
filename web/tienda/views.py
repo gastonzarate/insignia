@@ -221,8 +221,8 @@ def CheckoutView(request):
     return render(request,template_name=template_name,context=None)
 
 
-def AgregarCarrito(request,prenda_id):
-    ejemplar = get_object_or_404(Ejemplar,prenda_id=prenda_id, color_id=request.GET.get("color_id"),tamaño_id=request.GET.get("tamaño_id"))
+def AgregarCarrito(request):
+    ejemplar = get_object_or_404(Ejemplar,prenda_id=request.GET.get("prenda_id"), color_id=request.GET.get("color_id"),tamaño_id=request.GET.get("tamaño_id"))
     cantidad = int(request.GET.get("cantidad","1"))
     if request.GET.get("next"):
         next = request.GET.get("next").replace(".-.", "&")
