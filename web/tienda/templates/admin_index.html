@@ -84,6 +84,15 @@
                         </a>
                     </li>
                     {% endblock %}
+
+                    {% block menu_sorteo%}
+                    <li class="{% block sorteo %} {% endblock %}">
+                        <a  href="{% url 'tienda_admin_sorteos' %}">
+                            <i class="fa fa-gift"></i>
+                            <span class="nav-label">Sorteo</span>
+                        </a>
+                    </li>
+                    {% endblock %}
                 </ul>
             </div>
         </nav>

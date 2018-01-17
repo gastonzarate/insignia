@@ -79,6 +79,7 @@ active
             <nav class="pagination">
 			    	{% if ejemplares.has_previous %}
 					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
+                  <div class="column text-left hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}"><i class="icon-arrow-left"></i></a></div>
 					{% endif %}
 			    	<div class="column">
         				<ul class="pages">
@@ -94,6 +95,7 @@ active
 			        </div>
 			        {% if ejemplares.has_next %}
 			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
+              <div class="column text-right hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}">&nbsp;<i class="icon-arrow-right"></i></a></div>
 			        {% endif %}
 			</nav>
             

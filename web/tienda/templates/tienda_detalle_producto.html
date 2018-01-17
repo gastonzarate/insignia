@@ -177,7 +177,7 @@
 	                request.done(function(response){
 
 	                    $("select[name=select-cantidades]").html(response.cantidades);
-	            		$(".span-precio").html(response.precio);        
+	            		$(".span-precio").html("$"+response.precio);        
 	                });
 	            }
 

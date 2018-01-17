@@ -259,3 +259,9 @@ def EliminarDetalle(request,detalle_id):
         return HttpResponseRedirect(reverse("carrito"))
     else:
         return HttpResponseRedirect(reverse("catalogo"))
+
+def ListaSorteos(request):
+
+    template_name = "admin_sorteos.html"
+
+    return render(request,template_name=template_name,context=None)
