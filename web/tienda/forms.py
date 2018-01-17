@@ -1,6 +1,7 @@
 from django import forms
 from s3direct.widgets import S3DirectWidget
-from tienda.models import SuscriptoNewsletter, SubcategoriaRopa, Sexo, Marca, Tamaño, Color, Prenda,Ejemplar, PaginaPrincipalImagenes
+from tienda.models import SuscriptoNewsletter, SubcategoriaRopa, Sexo, Marca, Tamaño, 
+    Color, Prenda,Ejemplar, PaginaPrincipalImagenes,Sorteo
 
 
 class NewsletterForm(forms.ModelForm):
@@ -38,3 +39,13 @@ class FormPaginaPrincipalImagenes(forms.ModelForm):
     class Meta:
         model = PaginaPrincipalImagenes
         fields=["fotohead","fotocarrusel1","fotocarrusel2","fotocarrusel3"]
+
+class NuevoSorteoForm(forms.ModelForm):
+    class Meta:
+        model=Sorteo
+        fields=['nombre','descripcion','foto','fecha_finalizacion']
+        widgets={
+            'nombre':forms.TextInput(attrs={'class':'form-control'}),
+            'descripcion':forms.TextInput(attrs={'class':'form-control'}),
+            'fecha_finalizacion':forms.DateInput(attrs={'class':'form-control'}),
+        }

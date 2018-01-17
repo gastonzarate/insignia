@@ -419,8 +419,8 @@ class Sorteo(models.Model):
     descripcion = models.TextField()
     foto = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     fecha_inicio = models.DateField(auto_now_add=True)
-    fecha_finalizacion = models.DateField(auto_now_add=True)
-    estado = models.ForeignKey(EstadoSorteo)
+    fecha_finalizacion = models.DateField()
+    estado = models.ForeignKey(EstadoSorteo,default=1)
 
     def get_nombre(self):
         return self.nombre
@@ -440,6 +440,11 @@ class Sorteo(models.Model):
     def get_estado(self):
         return self.estado
 
+    def set_datos(self,sorteo):
+        self.nombre=sorteo.nombre
+        self.descripcion = sorteo.descripcion
+        self.fecha_finalizacion = sorteo.fecha_finalizacion
+        self.save()
 
 class Participantes(models.Model):
     nombre = models.CharField(max_length=256)
