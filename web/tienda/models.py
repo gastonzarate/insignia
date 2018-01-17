@@ -441,7 +441,7 @@ class Sorteo(models.Model):
         return self.estado
 
 
-class Participantes(self):
+class Participantes(models.Model):
     nombre = models.CharField(max_length=256)
     email = models.EmailField()
     dni = models.CharField(max_length=15)
