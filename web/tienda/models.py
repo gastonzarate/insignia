@@ -465,3 +465,6 @@ class Participantes(models.Model):
     def get_sorteo(self):
         return self.sorteo
 
+    def get_user(self):
+        return self.user
+
