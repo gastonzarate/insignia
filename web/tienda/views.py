@@ -133,14 +133,17 @@ def DetalleProducto(request,prenda_id):
 def PrendaVerMas(request,prenda_id):
     template_name = 'tienda_detalle_producto.html'
     context = {}
-    tamaño = request.GET.get("tamaño")
-    color = request.GET.get("color")
-    
+    id_tam = request.GET.get("id_tam")
+    id_col = request.GET.get("id_col")
+
     prenda = Prenda.objects.get(id=prenda_id)
     #Obtengo todos los ejemplares
     ejemplares = Ejemplar.objects.filter(prenda=prenda).order_by("precio")
     #Obtengo el ejemplar de precio mas bajo
-    ejemplar = ejemplares[0]
+    if id_tam or id_col:
+        ejemplar = Ejemplar.objects.get(prenda=prenda,tamaño_id=id_tam,color_id=id_col)
+    else:
+        ejemplar = ejemplares[0]
     context["prenda"]=prenda
     context["ejemplares"]=ejemplares
     context["ejemplar"]=ejemplar

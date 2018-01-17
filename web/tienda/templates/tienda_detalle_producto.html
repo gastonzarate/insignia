@@ -61,10 +61,10 @@
               <div class="col-sm-4">
                 <div class="form-group">
                   <label for="size">Tamaños</label>
-                  <select class="form-control" id="size" class="select-tamaño">
+                  <select class="form-control" id="size" name="select-tamaño">
                     <option>Elegir tamaño</option>
                     {% for ejemplar in ejemplares %}
-                    <option>{{ejemplar.get_tamaño}}</option>
+                    <option value="{{ejemplar.get_tamaño.id}}">{{ejemplar.get_tamaño}}</option>
                     {% endfor %}
                   </select>
                 </div>
@@ -72,9 +72,10 @@
               <div class="col-sm-5">
                 <div class="form-group">
                   <label for="color">Color</label>
-                  <select class="form-control" id="color">
+                  <select class="form-control" id="color" name="select-color">
+                    <option>Elegir Color</option>
                     {% for ejemplar in ejemplares %}
-                    <option>{{ejemplar.get_color}}</option>
+                    <option value="{{ejemplar.get_color.id}}">{{ejemplar.get_color}}</option>
                     {% endfor %}
                   </select>
                 </div>
@@ -82,7 +83,7 @@
               <div class="col-sm-3">
                 <div class="form-group">
                   <label for="quantity">Cantidad</label>
-                  <select class="form-control" id="quantity">
+                  <select class="form-control" id="quantity" name="select-cantidades">
                     {% for cant in ejemplar.get_cantidad_range %}
                     <option>{{forloop.counter}}</option>
                     {% endfor %}
@@ -106,9 +107,83 @@
 
       <script>
       	
-      	$("select-tamaño")
+        $(document).ready(function(){
+
+        	$('.eliminar-subcategoria').click(function(){
+
+            let id = $('.subcategoria-producto').val();
+            if(id){
+            let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'admin_eliminar_subcategoria' %}",
+                    data:{
+                        "id" : id
+                    },
+                });
+                request.done(function(response){
+                    let exito = response.exito;
+                    $('.subcategoria-producto').val("");
+
+                    if(exito){
+                        swal("Eliminar subcategoria","Se elimino la subcategoria.","success");
+                        $(".subcategoria-producto option[value='"+id+"']").remove();
+
+                    }else{
+                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
+                    }
+                });
+            }
+
+        });
 
 
+	      	$("select[name=select-tamaño]").change(function(){
+
+	      		let id_tam = $("select[name=select-tamaño]").val();
+	      		if(id_tam){
+	            	let request = $.ajax({
+	                    type: "GET",
+	                    url: "{% url 'buscar_colores' %}",
+	                    data:{
+	                        "prenda_id" : {{prenda.id}},
+	                        "tamaño_id" : id_tam
+	                    },
+	                });
+	                request.done(function(response){
+
+	                    $("select[name=select-color]").html(response.colores);
+	                    
+	                });
+	            }
+
+	      	});
+
+	      	$("select[name=select-color]").change(function(){
+
+	      		let id_tam = $("select[name=select-tamaño]").val();
+	      		let id_col = $("select[name=select-color]").val();
+
+	      		if(id_tam && id_col){
+	            	let request = $.ajax({
+	                    type: "GET",
+	                    url: "{% url 'buscar_cantidades' %}",
+	                    data:{
+	                        "prenda_id" : {{prenda.id}},
+	                        "tamaño_id" : id_tam,
+	                        "color_id" : id_col
+
+	                    },
+	                });
+	                request.done(function(response){
+
+	                    $("select[name=select-cantidades]").html(response.cantidades);
+	                    
+	                });
+	            }
+
+	      	});
+
+      	});
 
       </script>
       {% endblock %}
