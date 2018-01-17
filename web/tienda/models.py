@@ -455,13 +455,16 @@ class Sorteo(models.Model):
         return len(self.get_participantes())
 
     def get_link(self):
-        return reverse('lista_sorteos')
+        return reverse('sorteo')
+
+    def get_fecha_finalizacion_regresiva(self):
+        return "%i/%i/%i" % (self.fecha.month,self.fecha.day,self.fecha.year)
 
 class Participantes(models.Model):
-    nombre = models.CharField(max_length=256)
-    email = models.EmailField()
-    dni = models.CharField(max_length=15)
-    user= models.ForeignKey(MyUser)
+    nombre = models.CharField(max_length=256,blank=True,null=True)
+    email = models.EmailField(blank=True,null=True)
+    dni = models.CharField(max_length=15,blank=True,null=True)
+    user= models.ForeignKey(MyUser,blank=True,null=True)
     sorteo= models.ForeignKey(Sorteo)
     fecha_inscripto= models.DateField(auto_now_add=True)
     es_ganador=models.BooleanField(default=False)
@@ -483,4 +486,7 @@ class Participantes(models.Model):
 
     def get_user(self):
         return self.user
+
+    def set_sorteo(self,sorteo):
+        self.sorteo=sorteo
 

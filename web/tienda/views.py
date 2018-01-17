@@ -292,3 +292,24 @@ def EditarSorteo(request):
     else:
         form = NuevoSorteoForm(instance=sorteo)
     return render(request,'admin_sorteos_nuevo.html',{'form':form})
+
+
+
+def Sorteos(request,sorteo_id):
+    sorteo = Sorteo.objects.get(id=request.GET.get("sorteo_id"))
+    if request.method=="POST":
+        form = ParticipanteForm(request.POST)
+        if request.user:
+            participanteParticipantes.objects.create(user=request.user,sorteo=sorteo)
+        elif form.is_valid():
+            participante = form.save(commit=False)
+            participante.set_sorteo(sorteo)
+            participante.save()
+        return HttpResponseRedirect(reverse('gracias',kwargs={"participante_id":participante.id}))
+    else:
+        form = ParticipanteForm()
+    return render(request,'sorteos.html',{'form':form,'sorteo':sorteo})
+
+def Gracias(request,participante_id):
+    participante = Participantes.objects.get(id=request.GET.get("participante_id"))
+    return render(request,'gracias.html',{'participante':participante})
