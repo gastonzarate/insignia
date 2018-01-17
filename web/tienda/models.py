@@ -447,6 +447,15 @@ class Sorteo(models.Model):
         self.fecha_finalizacion = sorteo.fecha_finalizacion
         self.save()
 
+    def get_participantes(self):
+        return Participantes.objects.filter(sorteo=self)
+
+    def get_cantidad_inscriptos(self):
+        return len(self.get_participantes())
+
+    def get_link(self):
+        return reverse('lista_sorteos')
+
 class Participantes(models.Model):
     nombre = models.CharField(max_length=256)
     email = models.EmailField()
