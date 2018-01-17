@@ -455,7 +455,7 @@ class Sorteo(models.Model):
         return len(self.get_participantes())
 
     def get_link(self):
-        return reverse('lista_sorteos')
+        return reverse('sorteo')
 
     def get_fecha_finalizacion_regresiva(self):
         return "%i/%i/%i" % (self.fecha.month,self.fecha.day,self.fecha.year)
