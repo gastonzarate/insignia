@@ -263,6 +263,10 @@ class SubcategoriaRopa(models.Model):
     def get_nombre(self):
         return self.categoria.get_nombre()+"-"+self.nombre
 
+    def get_string_id(self):
+        return "%i" % self.id
+
+
 class CategoriaRopa(models.Model):
     nombre = models.CharField(max_length=256)
 
@@ -274,6 +278,10 @@ class CategoriaRopa(models.Model):
 
     def get_subcategorias(self):
         return SubcategoriaRopa.objects.filter(categoria=self)
+
+    def get_string_id(self):
+        return "%i" % self.id
+
 
 class EstadoPrenda(models.Model):
     nombre = models.CharField(max_length=256)
