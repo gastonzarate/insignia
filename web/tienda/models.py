@@ -455,10 +455,10 @@ class Sorteo(models.Model):
         return len(self.get_participantes())
 
     def get_link(self):
-        return reverse('sorteo')
+        return reverse('sorteo', kwargs={"sorteo_id":self.id})
 
     def get_fecha_finalizacion_regresiva(self):
-        return "%i/%i/%i" % (self.fecha.month,self.fecha.day,self.fecha.year)
+        return "%i/%i/%i" % (self.fecha_finalizacion.month,self.fecha_finalizacion.day,self.fecha_finalizacion.year)
 
 class Participantes(models.Model):
     nombre = models.CharField(max_length=256,blank=True,null=True)

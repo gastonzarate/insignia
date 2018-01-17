@@ -1,3 +1,4 @@
+{% load staticfiles %}
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -32,10 +33,10 @@
     <div class="offcanvas-wrapper">
       <!-- Page Content-->
       <div class="row no-gutters">
-        <div class="col-md-6 fh-section" style="background-image: url(img/coming-soon-bg.jpg);"><span class="overlay" style="background-color: #374250; opacity: .85;"></span>
+        <div class="col-md-6 fh-section" style="background-image: url({{sorteo.get_foto}});"><span class="overlay" style="background-color: #374250; opacity: .85;"></span>
           <div class="d-flex flex-column fh-section py-5 px-3 justify-content-between">
             <div class="w-100 text-center">
-              <div class="d-inline-block mb-5" style="width: 129px;"><img class="d-block" src="{% static 'common/img/hero/logo-braun3.png' %}" alt="Insignia"></div>
+              <div class="d-inline-block mb-5" style="width: 129px;"><img class="d-block" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Insignia"></div>
               <h1 class="text-white text-normal mb-2">{{sorteo.get_nombre}}</h1>
               <h5 class="text-white text-normal opacity-80 mb-4">{{sorteo.get_descripcion}}</h5>
               <div class="countdown countdown-inverse" data-date-time="{{sorteo.get_fecha_finalizacion_regresiva}} 12:00:00">
@@ -64,8 +65,13 @@
           <div class="d-flex flex-column fh-section py-5 px-3 justify-content-center align-items-center">
             <div class="text-center" style="max-width: 500px;">
               <div class="h1 text-normal mb-2">Registrate</div>
+              {% if not user %}
               <h5 class="text-normal text-muted mb-4">¡Completa los siguientes datos y ya estaras participando!</h5>
+              {% else %}
+              <h5 class="text-normal text-muted mb-4">¡Hace click en el boton participar y listo!</h5>
+              {% endif %}
               <form action="." method="post">
+                {% csrf_token %}
                 {% if not user %}
                 <div class="form-group">
                   {{form.nombre}}
@@ -77,7 +83,7 @@
                   {{form.dni}}
                 </div>
                 {% else %}
-              <h5 class="text-normal text-muted mb-4">Ya estas logeado como {{user.get_first_name}}</h5>
+              <h5 class="text-normal text-muted mb-4">Ya estas logueado como {{user.get_first_name}}</h5>
                 {% endif %}
                 <button class="btn btn-primary" type="submit"></i>&nbsp;Participar</button>
               </form>
