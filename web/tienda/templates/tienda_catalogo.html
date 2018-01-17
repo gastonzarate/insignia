@@ -59,8 +59,8 @@ active
                     </del>${{ejemplar.get_subtotal}}
                   </h4>
                   <div class="product-buttons">
-                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist" style="margin-bottom: 15px;"><i class="icon-heart"></i></button>
-                    {% if ejemplar.get_estado.is_stock %}<a href="{% url 'agregar_carrito' ejemplar_id=ejemplar.id %}">{%endif%}<button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%} data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="Se agrego al carrito!">Agregar al carrito</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
+                    <button class="btn btn-outline-secondary btn-sm btn-wishlist" data-toggle="tooltip" title="Whishlist" style="margin-bottom: 15px;"><i class="icon-heart"></i></button><br>
+                    {% if ejemplar.get_estado.is_stock %}<a href="{% url 'tienda_admin_prenda_ver_mas' prenda_id=ejemplar.get_prenda.id %}">{%endif%}<button class="btn btn-outline-primary btn-sm" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%}>Ver más</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
                   </div>
                 </div>
               </div>

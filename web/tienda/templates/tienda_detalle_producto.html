@@ -61,7 +61,7 @@
               <div class="col-sm-4">
                 <div class="form-group">
                   <label for="size">Tamaños</label>
-                  <select class="form-control" id="size">
+                  <select class="form-control" id="size" class="select-tamaño">
                     <option>Elegir tamaño</option>
                     {% for ejemplar in ejemplares %}
                     <option>{{ejemplar.get_tamaño}}</option>
@@ -95,12 +95,22 @@
             <div class="d-flex flex-wrap justify-content-between">
               
               <div class="sp-buttons mt-2 mb-2">
-                <button class="btn btn-primary" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="successfuly added to cart!"><i class="icon-bag"></i> Agregar al carrito</button>
+                {% if ejemplar.get_estado.is_stock %}<a href="{% url 'agregar_carrito' ejemplar_id=ejemplar.id %}">{%endif%}<button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%} data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="Se agrego al carrito!">Agregar al carrito</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
               </div>
             </div>
           </div>
         </div>
         
+      {% endblock %}
+      {% block javascript %}
+
+      <script>
+      	
+      	$("select-tamaño")
+
+
+
+      </script>
       {% endblock %}
   </body>
 </html>
