@@ -95,4 +95,4 @@ def CantidadDeColoresTamaño(request):
     ejemplar = Ejemplar.objects.filter(prenda_id=prenda_id, tamaño_id=tamaño_id, color_id=color_id).first()
     for i in ejemplar.get_cantidad_range():
         cantidades+='<option value="%i">%i</option>' %(i+1,i+1)
-    return JsonResponse({'cantidades':cantidades})
+    return JsonResponse({'cantidades':cantidades,"precio":ejemplar.get_subtotal()})
