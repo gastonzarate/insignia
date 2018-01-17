@@ -9,7 +9,6 @@
 {% endblock%}
 
 {%block productos%}
-active
 {%endblock%}
 
 
@@ -18,10 +17,12 @@ Stock
 {%endblock%}
 
 {%block list_here%}
-<li>Productos</li>
-<li>{{prenda.nombre}}</li>
-<li class="active">Stock</li>
+<li class="active">Sorteos</li>
 {%endblock%}
+
+{% block sorteo %}
+active
+{% endblock %}
 
 {%block contenido%}
 <div class="wrapper wrapper-content animated fadeInRight">
@@ -59,33 +60,35 @@ Stock
                     </div>
                 </div>
             <div class="ibox-content">
-                <h2><a href="{% url 'detalle_producto' prenda_id=prenda.id%} ">{{prenda.get_nombre}}</a></h2>
-                <p>{{prenda.get_descripcion}}</p>
-                <p>{{prenda.get_subcategoria}}</p>
-                <p>{{prenda.get_sexo}}</p>
-                <p>Cantidad vendidas: {{prenda.get_cantidad_vendidas}}</p>
-                <p>Estado: {{prenda.get_estado}}</p>
+                
                 <div class="table-responsive">
                     <table class="table table-striped table-bordered table-hover dataTables-example" >
                        <thead>
                         <tr>
                             <th>#</th>
-                            <th>Tamaño</th>
-                            <th>Cantidad Disponible</th>
-                            <th>Precio</th>
-                            <th>Color</th>
+                            <th>Nombre</th>
+                            <th>Descripcion</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Finalizacion</th>
                             <th>Estado</th>
+                            <th>Cantidad Inscriptos</th>
+                            <th>Inscriptos</th>
+
+
                         </tr>
                         </thead>
                         <tbody>
-                        {% for ejemplar in prenda.get_ejemplares %}
+                        {% for sorteo in sorteos %}
                         <tr>
-                            <td><input type="radio" name="ejemplar_id" id="{{ejemplar.id}}"></td>
-                            <td><a href="{% url 'tienda_admin_editar_ejemplar' prenda_id=prenda.id %}?ejemplar_id={{ejemplar.id}}">{{ejemplar.get_tamaño}}</a></td>
-                            <td>{{ejemplar.get_cantidad}}</td>
-                            <th>{{ejemplar.get_precio}}</th>
-                            <th>{{ejemplar.get_color}}</th>
-                            <th>{{ejemplar.get_estado}}</th>
+                            <td><input type="radio" name="sorteo_id" id="{{sorteo.id}}"></td>
+                            <td><a href="#">{{sorteo.get_nombre}}</a></td>
+                            <td>{{sorteo.get_descripcion}}</td>
+                            <th>{{sorteo.get_fecha_inicio}}</th>
+                            <th>{{sorteo.get_fecha_finalizacion}}</th>
+                            <th>{{sorteo.get_estado}}</th>
+                            <th>{{sorteo.get_cantidad_inscriptos}}</th>
+                            <th><a href="{% url 'admin_sorteo_inscriptos' sorteo_id=sorteo.id %}">Ver Inscriptos</a></th>
+
                         </tr>
                         {%endfor%}
                         </tbody>
