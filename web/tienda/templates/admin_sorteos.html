@@ -13,7 +13,7 @@
 
 
 {%block here%}
-Stock
+Sorteo
 {%endblock%}
 
 {%block list_here%}
@@ -42,7 +42,7 @@ active
                 </div>
                 <div class="row">
                     <div class="col-xs-3 col-md-1 col-md-offset-8 text-center">
-                        <a href="{% url 'tienda_admin_nuevo_ejemplar' prenda_id=prenda.id%}">
+                        <a href="{% url 'tienda_admin_nuevo_sorteo' %}">
                             <button class="btn btn-success">
                                 <i class="fa fa-plus fa-2x"></i>
                             </button>
@@ -111,7 +111,7 @@ active
         $("#edit").click(function(){
             id = getId();
             if(id){
-                location.href = "{% url 'tienda_admin_editar_ejemplar' prenda_id=prenda.id %}?ejemplar_id=" + id;
+                location.href = "{% url 'tienda_admin_editar_sorteo' %}?sorteo_id=" + id;
             }else{
                 swal({
                     title: "Debe seleccionar un producto",
@@ -124,34 +124,34 @@ active
             id = getId();
             if(id){
               swal({
-                title: "¿Esta seguro que desea eliminar el producto?",
-                text: "No podra volver a visualizarlo.",
+                title: "¿Esta seguro que desea eliminar el sorteo?",
+                text: "Se perderan toda la informacion de usuarios inscriptos.",
                 type: "warning",
                 showCancelButton: true,
                 confirmButtonColor: "#DD6B55",
                 confirmButtonText: "Si, borralo!",
-                cancelButtonText: "Cancelar!",
+                cancelButtonText: "Mejor no!",
                 closeOnConfirm: false,
                 closeOnCancel: false,
             }, function (isConfirm) {
                 if(isConfirm){
-                    borrarProducto(id);
+                    borrarSorteo(id);
                 }else{
-                    swal("Cancelado", "El modelo no se ha borrado :)", "error");
+                    swal("Cancelado", "El sorteo no se ha borrado :)", "error");
                 }
             });
             }else{
                 swal({
-                    title: "Debe seleccionar un modelo",
-                    text: "Seleccione el modelo que desea eliminar."
+                    title: "Debe seleccionar un sorteo",
+                    text: "Seleccione el sorteo que desea eliminar."
                 });
             }
         })
 
-        function borrarProducto(id){
+        function borrarSorteo(id){
                 let request = $.ajax({
                     type: "GET",
-                    url: "{%url 'tienda_admin_eliminar_ejemplar' %}",
+                    url: "{%url 'tienda_admin_eliminar_sorteo' %}",
                     data:{
                         "id": id
                     },
@@ -159,16 +159,16 @@ active
                 request.done(function(response){
                     if(response.borrado){
                         let i = $('#'+id).parent().parent().remove();
-                        swal("Eliminado", "El modelo se ha borrado correctamente", "success");
+                        swal("Eliminado", "El sorteo se ha borrado correctamente", "success");
 
                     }else{
-                        swal("Error", "El modelo no se ha borrado", "error");
+                        swal("Error", "El sorteo no se ha borrado", "error");
                     }
                 })
         }
 
         function getId(){
-            return $("input[name=ejemplar_id]:checked").attr("id");
+            return $("input[name=sorteo_id]:checked").attr("id");
         }
 
     });
