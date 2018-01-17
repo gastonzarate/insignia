@@ -73,6 +73,7 @@ active
                             <th>Estado</th>
                             <th>Cantidad Inscriptos</th>
                             <th>Inscriptos</th>
+                            <th>Link</th>
 
 
                         </tr>
@@ -88,6 +89,8 @@ active
                             <th>{{sorteo.get_estado}}</th>
                             <th>{{sorteo.get_cantidad_inscriptos}}</th>
                             <th><a href="{% url 'admin_sorteo_inscriptos' sorteo_id=sorteo.id %}">Ver Inscriptos</a></th>
+                            <th><a href="{{sorteo.get_link}}">{{sorteo.get_link}}</a></th>
+
 
                         </tr>
                         {%endfor%}
