@@ -128,12 +128,25 @@ def Clientes(request):
 
 
 def DetalleProducto(request,prenda_id):
-    template_name = 'tienda_catalogo.html'
+    template_name = 'tienda_detalle_producto.html'
     return render(request,template_name=template_name,context=None)
 
 def PrendaVerMas(request,prenda_id):
-    template_name = 'tienda_catalogo.html'
-    return render(request,template_name=template_name,context=None)
+    template_name = 'tienda_detalle_producto.html'
+    context = {}
+    tamaño = request.GET.get("tamaño")
+    color = request.GET.get("color")
+    
+    prenda = Prenda.objects.get(id=prenda_id)
+    #Obtengo todos los ejemplares
+    ejemplares = Ejemplar.objects.filter(prenda=prenda).order_by("precio")
+    #Obtengo el ejemplar de precio mas bajo
+    ejemplar = ejemplares[0]
+    context["prenda"]=prenda
+    context["ejemplares"]=ejemplares
+    context["ejemplar"]=ejemplar
+
+    return render(request,template_name=template_name,context=context)
 
 def ListaEjemplares(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)

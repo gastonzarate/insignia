@@ -77,3 +77,22 @@ def CambiarCantidadDetalle(request):
         detalle.set_cantidad(cantidad)
         modificado=True
     return JsonResponse({"modificado":modificado})
+
+
+def ColoresDeTalle(request):
+    prenda_id=request.GET.get("prenda_id")
+    tamaño_id=request.GET.get("tamaño_id")
+    colores ="<option value="">------</option>"
+    for ejemplar in Ejemplar.objects.filter(prenda_id=prenda_id,tamaño_id=tamaño_id):
+        colores+='<option value="%i">%s</option>' %(ejemplar.get_color().id,ejemplar.get_color())
+    return JsonResponse({'colores':colores})
+
+def CantidadDeColoresTamaño(request):
+    prenda_id=request.GET.get("prenda_id")
+    tamaño_id=request.GET.get("tamaño_id")
+    color_id=request.GET.get("color_id")
+    cantidades ="<option value="">------</option>"
+    ejemplar = Ejemplar.objects.filter(prenda_id=prenda_id, tamaño_id=tamaño_id, color_id=color_id).first()
+    for i in ejemplar.get_cantidad_range():
+        cantidades+='<option value="%i">%i</option>' %(i,i)
+    return JsonResponse({'cantidades':cantidades})

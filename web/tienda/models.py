@@ -86,6 +86,9 @@ class Ejemplar(models.Model):
     def get_prenda(self):
         return self.prenda
 
+    def get_cantidad_range(self):
+        return range(self.cantidad)
+
 class EstadoEjemplar(models.Model):
     nombre = models.CharField(max_length=256)
 
