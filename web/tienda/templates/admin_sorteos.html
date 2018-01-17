@@ -156,11 +156,11 @@ active
                     type: "GET",
                     url: "{%url 'tienda_admin_eliminar_sorteo' %}",
                     data:{
-                        "id": id
+                        "sorteo_id": id
                     },
                 });
                 request.done(function(response){
-                    if(response.borrado){
+                    if(response.eliminado){
                         let i = $('#'+id).parent().parent().remove();
                         swal("Eliminado", "El sorteo se ha borrado correctamente", "success");
 
