@@ -270,3 +270,25 @@ def ListaParticipantes(request,sorteo_id):
     return render(request,template_name=template_name,context={'inscriptos':
         Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_resgistro')})
 
+
+def NuevoSorteo(request):
+    if request.method=="POST":
+        form = NuevoSorteoForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return HttpResponseRedirect(reverse('tienda_admin_sorteos'))
+    else:
+        form = NuevoSorteoForm()
+    render(request,'admin_sorteos_nuevo.html',{'form':form})
+
+
+def EditarSorteo(request):
+    sorteo = Sorteo.objects.get(request.GET.get("sorteo_id"))
+    if request.method=="POST":
+        form = NuevoSorteoForm(request.POST)
+        if form.is_valid():
+            soteo.set_datos(form.save(commit=False))
+            return HttpResponseRedirect(reverse('tienda_admin_sorteos'))
+    else:
+        form = NuevoSorteoForm()
+    render(request,'admin_sorteos_nuevo.html',{'form':form})

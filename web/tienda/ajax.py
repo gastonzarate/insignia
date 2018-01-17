@@ -96,3 +96,9 @@ def CantidadDeColoresTamaño(request):
     for i in ejemplar.get_cantidad_range():
         cantidades+='<option value="%i">%i</option>' %(i+1,i+1)
     return JsonResponse({'cantidades':cantidades,"precio":ejemplar.get_subtotal()})
+
+
+def EliminarSorteo(request):
+    sorteo = Sorteo.objects.get(id=request.GET.get('sorteo_id'))
+    sorteo.delete()
+    return JsonResponse({'eliminado':True})
