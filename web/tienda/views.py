@@ -26,6 +26,7 @@ def CambiarImagenPrincipal(request):
 
 def get_orden(id):
     return {
+        '4':"-prenda__descuento",
         '3':"-prenda__estrellas",
         '2':"-precio",
         '1':"precio"
@@ -98,7 +99,7 @@ def CatalogoView(request):
 
     return render(request,template_name='tienda_catalogo.html',context={'categorias':CategoriaRopa.objects.all(),'ejemplares':ejemplares,
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
-                                                                        'tamaños':Tamaño.objects.all()})
+                                                                        'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id})
 
 def Compras(request):
     template_name = 'tienda_productos_comprados.html'
