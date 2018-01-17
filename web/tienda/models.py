@@ -443,6 +443,7 @@ class Sorteo(models.Model):
     def set_datos(self,sorteo):
         self.nombre=sorteo.nombre
         self.descripcion = sorteo.descripcion
+        self.foto=sorteo.foto
         self.fecha_finalizacion = sorteo.fecha_finalizacion
         self.save()
 

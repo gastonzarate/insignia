@@ -1,7 +1,6 @@
 from django import forms
 from s3direct.widgets import S3DirectWidget
-from tienda.models import SuscriptoNewsletter, SubcategoriaRopa, Sexo, Marca, Tamaño, 
-    Color, Prenda,Ejemplar, PaginaPrincipalImagenes,Sorteo
+from tienda.models import SuscriptoNewsletter, SubcategoriaRopa, Sexo, Marca, Tamaño, Color, Prenda,Ejemplar, PaginaPrincipalImagenes,Sorteo
 
 
 class NewsletterForm(forms.ModelForm):

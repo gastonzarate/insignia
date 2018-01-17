@@ -37,6 +37,7 @@ urlpatterns = [
     url(r'^tienda/admin/sorteos/$', ListaSorteos, name='tienda_admin_sorteos'),
     url(r'^tienda/admin/nuevo/sorteos/$', NuevoSorteo, name='tienda_admin_nuevo_sorteo'),
     url(r'^tienda/admin/editar/sorteos/$', EditarSorteo, name='tienda_admin_editar_sorteo'),
-    url(r'^tienda/admin/eliminar/sorteos/$', ELiminarSorteo, name='tienda_admin_eliminar_sorteo'),
+    url(r'^tienda/admin/eliminar/sorteos/$', EliminarSorteo, name='tienda_admin_eliminar_sorteo'),
+    url(r'^tienda/sorteos/$', EliminarSorteo, name='tienda_admin_eliminar_sorteo'),
 
 ]
