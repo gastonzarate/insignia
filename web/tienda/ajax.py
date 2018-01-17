@@ -1,5 +1,5 @@
 from tienda.models import Prenda, SubcategoriaRopa
-from tienda.models import Prenda, Color, Tamaño, SubcategoriaRopa
+from tienda.models import Prenda, Color, Tamaño, SubcategoriaRopa, Ejemplar
 from django.http import JsonResponse
 from tienda.models import CategoriaRopa
 
