@@ -283,7 +283,7 @@ def NuevoSorteo(request):
 
 
 def EditarSorteo(request):
-    sorteo = Sorteo.objects.get(request.GET.get("sorteo_id"))
+    sorteo = Sorteo.objects.get(id=request.GET.get("sorteo_id"))
     if request.method=="POST":
         form = NuevoSorteoForm(request.POST)
         if form.is_valid():
