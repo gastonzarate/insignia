@@ -279,7 +279,7 @@ def NuevoSorteo(request):
             return HttpResponseRedirect(reverse('tienda_admin_sorteos'))
     else:
         form = NuevoSorteoForm()
-    render(request,'admin_sorteos_nuevo.html',{'form':form})
+    return render(request,'admin_sorteos_nuevo.html',{'form':form})
 
 
 def EditarSorteo(request):
@@ -291,4 +291,4 @@ def EditarSorteo(request):
             return HttpResponseRedirect(reverse('tienda_admin_sorteos'))
     else:
         form = NuevoSorteoForm()
-    render(request,'admin_sorteos_nuevo.html',{'form':form})
+   return render(request,'admin_sorteos_nuevo.html',{'form':form})
