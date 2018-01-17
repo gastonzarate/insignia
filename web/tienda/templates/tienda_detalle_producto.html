@@ -96,7 +96,7 @@
             <div class="d-flex flex-wrap justify-content-between">
               
               <div class="sp-buttons mt-2 mb-2">
-                {% if ejemplar.get_estado.is_stock %}<a href="{% url 'agregar_carrito' ejemplar_id=ejemplar.id %}">{%endif%}<button class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%} data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="Se agrego al carrito!">Agregar al carrito</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
+                {% if ejemplar.get_estado.is_stock %}<a href="#">{%endif%}<button id="btn-agregar" class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%} data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="Se agrego al carrito!">Agregar al carrito</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
               </div>
             </div>
           </div>
@@ -183,6 +183,15 @@
 
 	      	});
 
+	      	$(".btn-agregar").click(function(){
+
+	      		let id_tam = $("select[name=select-tamaño]").val();
+	      		let id_col = $("select[name=select-color]").val();
+	      		let cantidad = $("select[name=select-cantidades]").val();
+
+	      		location.href = "{% url 'agregar_carrito' %}" + "?tamaño_id=" + id_tam + "&color_id=" + id_col + "&cantidad=" + cantidad + "&prenda_id=" + {{prenda.id}}
+	      		
+	      	});
       	});
 
       </script>
