@@ -183,14 +183,14 @@
 
 	      	});
 
-	      	$(".btn-agregar").click(function(){
+	      	$("#btn-agregar").click(function(){
 
 	      		let id_tam = $("select[name=select-tamaño]").val();
 	      		let id_col = $("select[name=select-color]").val();
 	      		let cantidad = $("select[name=select-cantidades]").val();
 
 	      		location.href = "{% url 'agregar_carrito' %}" + "?tamaño_id=" + id_tam + "&color_id=" + id_col + "&cantidad=" + cantidad + "&prenda_id=" + {{prenda.id}}
-	      		
+
 	      	});
       	});
 
