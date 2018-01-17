@@ -75,5 +75,19 @@
       "nombre":"Eliminado"
     },
     "pk":3
+  },
+  {
+    "model":"tienda.estadosorteo",
+    "fields":{
+      "nombre":"Disponible"
+    },
+    "pk":1
+  },
+  {
+    "model":"tienda.estadosorteo",
+    "fields":{
+      "nombre":"Finalizado"
+    },
+    "pk":2
   }
 ]

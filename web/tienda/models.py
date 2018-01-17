@@ -403,3 +403,65 @@ class PaginaPrincipalImagenes(models.Model):
         self.fotocarrusel2 = PaginaPrincipalImagenes.fotocarrusel2
         self.fotocarrusel3 = PaginaPrincipalImagenes.fotocarrusel3
         self.save()
+
+
+class EstadoSorteo(models.Model):
+    nombre = models.CharField(max_length=256)
+
+    def __str__(self):
+        return self.nombre
+
+    def esta_disponible(self):
+        return self.id==1
+
+class Sorteo(models.Model):
+    nombre = models.CharField(max_length=256)
+    descripcion = models.TextField()
+    foto = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
+    fecha_inicio = models.DateField(auto_now_add=True)
+    fecha_finalizacion = models.DateField(auto_now_add=True)
+    estado = models.ForeignKey(EstadoSorteo)
+
+    def get_nombre(self):
+        return self.nombre
+
+    def get_descripcion(self):
+        return self.descripcion
+
+    def get_foto(self):
+        return self.foto if self.foto else "/static/common/img/component/imgdefectosorteo.jpg"
+
+    def get_fecha_inicio(self):
+        return self.fecha_inicio
+
+    def get_fecha_finalizacion(self):
+        return self.fecha_finalizacion
+
+    def get_estado(self):
+        return self.estado
+
+
+class Participantes(self):
+    nombre = models.CharField(max_length=256)
+    email = models.EmailField()
+    dni = models.CharField(max_length=15)
+    user= models.ForeignKey(MyUser)
+    sorteo= models.ForeignKey(Sorteo)
+    fecha_inscripto= models.DateField(auto_now_add=True)
+    es_ganador=models.BooleanField(default=False)
+
+    def get_nombre(self):
+        return self.nombre if self.nombre else self.user.get_full_name()
+
+    def get_email(self):
+        return self.email if self.email else self.user.get_email()
+
+    def get_dni(self):
+        return self.dni
+
+    def es_ganador(self):
+        return self.es_ganador
+
+    def get_sorteo(self):
+        return self.sorteo
+

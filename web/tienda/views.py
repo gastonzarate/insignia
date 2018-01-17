@@ -261,7 +261,12 @@ def EliminarDetalle(request,detalle_id):
         return HttpResponseRedirect(reverse("catalogo"))
 
 def ListaSorteos(request):
+    template_name = "admin_sorteos.html"  
+    return render(request,template_name=template_name,context={'sorteos':
+        Sorteo.objects.all().order_by("estado_id")})
 
-    template_name = "admin_sorteos.html"
+def ListaParticipantes(request,sorteo_id):
+    template_name = "admin_sorteos_inscriptos.html"
+    return render(request,template_name=template_name,context={'inscriptos':
+        Participante.objects.filter(sorteo_id=sorteo_id).order_by('fecha_resgistro')})
 
-    return render(request,template_name=template_name,context=None)
