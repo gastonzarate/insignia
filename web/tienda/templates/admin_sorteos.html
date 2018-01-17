@@ -154,7 +154,7 @@ active
         function borrarSorteo(id){
                 let request = $.ajax({
                     type: "GET",
-                    url: "{%url 'tienda_admin_eliminar_sorteo' %}",
+                    url: "{% url 'tienda_admin_eliminar_sorteo' %}",
                     data:{
                         "sorteo_id": id
                     },
