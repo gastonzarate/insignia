@@ -46,5 +46,5 @@ class NuevoSorteoForm(forms.ModelForm):
         widgets={
             'nombre':forms.TextInput(attrs={'class':'form-control'}),
             'descripcion':forms.TextInput(attrs={'class':'form-control'}),
-            'fecha_finalizacion':forms.DateInput(attrs={'class':'form-control'}),
+            'fecha_finalizacion':forms.DateInput(attrs={'class':'form-control','placeholder':"dd/mm/aaaa"}),
         }
