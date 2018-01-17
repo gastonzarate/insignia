@@ -227,9 +227,9 @@ def AgregarCarrito(request):
     if request.GET.get("next"):
         next = request.GET.get("next").replace(".-.", "&")
     else:
-        next= reverse('tienda_admin_prenda_ver_mas',kwargs={'prenda_id':ejemplar.get_prenda().id})
+        next= reverse('tienda_catalogo_ver_mas',kwargs={'prenda_id':ejemplar.get_prenda().id})
     if not ejemplar.hay_stock(cantidad):
-        return HttpResponseRedirect(reverse("tienda_admin_prenda_ver_mas",kwargs={"prenda_id":ejemplar.get_prenda().id})+"?sin_stock=True")
+        return HttpResponseRedirect(reverse("tienda_catalogo_ver_mas",kwargs={"prenda_id":ejemplar.get_prenda().id})+"?sin_stock=True")
     user = request.user
     if user.is_authenticated:
         if CarritoCompra.objects.filter(user=user, estado=1).exists():
