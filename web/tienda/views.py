@@ -287,8 +287,9 @@ def EditarSorteo(request):
     if request.method=="POST":
         form = NuevoSorteoForm(request.POST)
         if form.is_valid():
-            soteo.set_datos(form.save(commit=False))
+            sorteo.set_datos(form.save(commit=False))
             return HttpResponseRedirect(reverse('tienda_admin_sorteos'))
     else:
         form = NuevoSorteoForm()
-   return render(request,'admin_sorteos_nuevo.html',{'form':form})
+
+    return render(request,'admin_sorteos_nuevo.html',{'form':form})
