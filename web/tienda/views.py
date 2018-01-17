@@ -268,7 +268,7 @@ def ListaSorteos(request):
 def ListaParticipantes(request,sorteo_id):
     template_name = "admin_sorteos_inscriptos.html"
     return render(request,template_name=template_name,context={'inscriptos':
-        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_registro')})
+        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_inscripto')})
 
 
 def NuevoSorteo(request):
