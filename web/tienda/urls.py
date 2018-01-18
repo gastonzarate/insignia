@@ -1,4 +1,6 @@
 from django.conf.urls import url
+from django.contrib.auth.decorators import login_required
+
 from tienda.ajax import *
 from tienda.views import *
 from django.contrib.admin.views.decorators import staff_member_required
@@ -7,7 +9,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 urlpatterns = [
     url(r'^tienda/catalogo/$', CatalogoView, name='catalogo'),
     url(r'^tienda/carrito/$', CarritoView, name='carrito'),
-    url(r'^tienda/compras/$', Compras, name='compras'),
+    url(r'^tienda/compras/$', login_required(Compras), name='compras'),
     url(r'^tienda/detalle/producto/(?P<prenda_id>(\d*))/$', DetalleProducto, name='detalle_producto'),
     url(r'^tienda/ejemplar/agregar/$', AgregarCarrito, name='agregar_carrito'),
     url(r'^carrito/eliminar/detalle/(?P<detalle_id>(\d*))/$', EliminarDetalle, name='eliminar_detalle'),

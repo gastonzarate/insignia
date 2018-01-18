@@ -45,7 +45,7 @@
                         </div>
                         <div class="logo-element">
                             <a data-toggle="dropdown" class="dropdown-toggle" href="#">
-                                RM
+                                IN
                             </a>
                         </div>
                     </li>
@@ -90,6 +90,14 @@
                         <a  href="{% url 'tienda_admin_sorteos' %}">
                             <i class="fa fa-gift"></i>
                             <span class="nav-label">Sorteo</span>
+                        </a>
+                    </li>
+                    {% endblock %}
+                    {% block pagina_principal%}
+                    <li class="{% block pagina_home %} {% endblock %}">
+                        <a  href="{% url 'index' %}">
+                            <i class="fa fa-home"></i>
+                            <span class="nav-label">Pagina Principal</span>
                         </a>
                     </li>
                     {% endblock %}
