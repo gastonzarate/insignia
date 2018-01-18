@@ -120,7 +120,7 @@
         <div class="inner">
           <!-- Off-Canvas Toggle (#shop-categories)--><a class="offcanvas-toggle cats-toggle" href="#shop-categories" data-toggle="offcanvas"></a>
           <!-- Off-Canvas Toggle (#mobile-menu)--><a class="offcanvas-toggle menu-toggle" href="#mobile-menu" data-toggle="offcanvas"></a>
-          <!-- Site Logo--><a class="site-logo hidden-xs" href="#"><img src="{% static 'common/img/hero/logo-braun3.png' %}" alt="Insignia"></a>
+          <!-- Site Logo--><a class="site-logo hidden-xs" href="{% url 'index' %}"><img src="{% static 'common/img/hero/logo-braun3.png' %}" alt="Insignia"></a>
 
         </div>
       </div>
@@ -307,8 +307,8 @@
               <!-- Contact Info-->
               <section class="widget widget-light-skin ">
                 <h3 class="widget-title">Contactanos</h3>
-                <a href="whatsapp://send?phone=+5493516891787&text=Hola%20,%20quiero%20reservar%20un%20turno" class="hidden-lg-up"><p class="text-white">Tel: +54 9 351 800-0494</p></a>
-                <p class="text-white hidden-xs-down">Tel: +54 9 351 800-0494</p>
+                <a href="whatsapp://send?phone=+5493516891787&text=Hola%20,%20quiero%20reservar%20un%20turno" class="hidden-lg-up "><p class="text-white">Tel: +54 9 351 800-0494</p></a>
+                <p class="text-white hidden-xs-down hidden-md-down">Tel: +54 9 351 800-0494</p>
                 <ul class="list-unstyled text-sm text-white">
                   <li><span class="opacity-50">Lunes a Domingo:</span> 9:00 am -  21:00pm</li>
                 </ul>
@@ -358,7 +358,7 @@
           </div>
           {% endblock %}
           <!-- Copyright-->
-          <p class="footer-copyright">© Todos los derechos reservados. Hecho con &nbsp;<i class="icon-heart text-danger"></i><a href="http://rokaux.com/" target="_blank"> &nbsp;by Insignia</a></p>
+          <p class="footer-copyright">© Todos los derechos reservados. Hecho con &nbsp;<i class="icon-heart text-danger"></i><a href="#"> &nbsp;by Insignia</a></p>
         </div>
       </footer>
       {% endblock %}

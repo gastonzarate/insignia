@@ -98,10 +98,11 @@ class LoginView(FormView):
     def get(self, request,**kwargs):
         user = request.user
         if user.is_authenticated:
-            if user.get_is_staff:
+            if user.get_is_staff():
                 return HttpResponseRedirect(reverse('admin_home'))
             else:
                 return HttpResponseRedirect(reverse('index'))
+
 
         return render(request,self.template_name,{'form':LoginForm()})
 
@@ -125,7 +126,7 @@ class LoginView(FormView):
         return super(LoginView, self).form_valid(form)
 
     def get_success_url(self):
-            return reverse('admin_home')
+            return reverse('index')
 
 class LogoutView(View):
     def get(self, request):
