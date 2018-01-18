@@ -311,5 +311,5 @@ def Sorteos(request,sorteo_id):
     return render(request,'sorteo.html',{'form':form,'sorteo':sorteo})
 
 def Gracias(request,participante_id):
-    participante = Participantes.objects.get(id=request.GET.get("participante_id"))
+    participante = Participantes.objects.get(id=participante_id)
     return render(request,'gracias.html',{'participante':participante})
