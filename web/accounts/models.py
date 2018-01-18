@@ -132,6 +132,8 @@ class MyUser(AbstractBaseUser, PermissionsMixin):
         self.save(force_update=True,update_fields=['verify_email','is_active'])
         return self
 
+    def get_subscribe_email(self):
+        return self.subscribe_email
 
     def set_subscribe_email(self,subscribe_email):
         self.subscribe_email = subscribe_email

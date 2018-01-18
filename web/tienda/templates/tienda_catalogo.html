@@ -54,18 +54,18 @@ active
 
               <div class="grid-item">
                 <div class="product-card">
-                  <div class="product-badge text-danger">{% if ejemplar.get_estado.is_stock %} -{{ejemplar.get_descuento}}% {%else %} Sin stock {% endif %}</div><a class="product-thumb" href="shop-single.html"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}"></a>
+                  {% if ejemplar.get_descuento%}<div class="product-badge text-white">{{ejemplar.get_descuento_bien}}% OFF</div>{%endif%}<a class="product-thumb" href="shop-single.html"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}"></a>
                   <h3 class="product-title"><a href="shop-single.html">{{ejemplar.get_nombre}}</a></h3>
                   <h4 class="product-price">
-                    </del>${{ejemplar.get_subtotal}}
+                    {%if ejemplar.get_prenda.get_descuento%}<del>${{ejemplar.get_precio}}</del>{%endif%}${{ejemplar.get_subtotal}}
                   </h4>
                   <div class="product-buttons">
-                    {% if ejemplar.get_estado.is_stock %}
+                    {% if not ejemplar.get_estado.is_stock %}
                     <a href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">
-                    {%endif%}
-                      <button class="btn btn-outline-primary btn-sm" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%}>Ver más</button>
-                      {% if ejemplar.get_estado.is_stock %}
+                      <button class="btn btn-outline-primary btn-sm">Ver más</button>
                     </a>
+                    {%else%}
+                      <button class="btn btn-outline-danger btn-sm" disabled>Sin Stock</button>
                     {%endif%}
                   </div>
                 </div>
@@ -115,6 +115,7 @@ active
                     </a></b>
                     {%else%}
                     <a href="{% url 'catalogo'%}?categoria_id={{categoria.id}}&orden_id={{orden_id}}&tamaño_id={{tamaño_id}}">{{categoria}}
+                    </a>
                     {%endifequal%}
                   	{% for subcategoria in categoria.get_subcategorias %}
                     <ul>

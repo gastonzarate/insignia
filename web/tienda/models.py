@@ -52,6 +52,9 @@ class Ejemplar(models.Model):
     def get_descuento(self):
         return self.prenda.get_descuento()
 
+    def get_descuento_bien(self):
+        return "%i" %self.get_descuento()
+
     def get_prenda(self):
         return self.prenda
 
@@ -69,6 +72,7 @@ class Ejemplar(models.Model):
 
     def eliminar(self):
         self.set_estado_id(3)
+        self.save()
 
     def hay_stock(self, cantidad):
         return (self.get_cantidad() - cantidad >= 0)
@@ -111,10 +115,7 @@ class EstadoEjemplar(models.Model):
         return self.nombre
 
     def is_stock(self):
-        if self.id == 1:
-            return True
-        else:
-            return False
+        return self.id == 1
 
 
 class Prenda(models.Model):
@@ -231,7 +232,7 @@ class Prenda(models.Model):
         self.foto3=prenda.foto3
         self.foto4=prenda.foto4
         self.foto5=prenda.foto5
-        self.save()
+        fself.save()
 
     def get_random_ejemplar(self):
         if self.estado.is_stock:

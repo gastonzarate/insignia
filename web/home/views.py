@@ -145,6 +145,18 @@ def Unsubscribe(request):
 
     return render(request,'home_unsubscribe.html',{})
 
+def suscribir(email):
+    exito = True 
+    if not SuscriptoNewsletter.objects.filter(email=email).exists():
+        suscripto = SuscriptoNewsletter.objects.create(email=email)
+        exito=True
+    elif MyUser.objects.filter(email=email):
+        user = MyUser.objects.get(email=email)
+        user.set_subscribe_email(True)
+        user.save()
+        exito=True
+    return exito
+
 def HomeView(request):
     context = {}
     form = NewsletterForm
@@ -152,12 +164,7 @@ def HomeView(request):
     if request.method=="POST":
         form_newsletter = form(request.POST)
         if form_newsletter.is_valid():
-            email = form_newsletter.cleaned_data['email']
-            suscripto = SuscriptoNewsletter.objects.filter(email=email)
-            if len(suscripto)==0:
-                suscripto = SuscriptoNewsletter(email=email)
-                suscripto.save()
-            exito=True
+            exito=suscribir(form_newsletter.cleaned_data['email'])
     else:
         form = NewsletterForm()
     context['exito'] = exito
