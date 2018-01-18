@@ -85,7 +85,7 @@ Productos
                             <td>{{producto.get_sexo}}</td>
                             <td>{{producto.get_cantidad_disponible}}</td>
                             <td>{{producto.get_cantidad_vendidas}}</td>
-                            <th>{{producto.get_descuento}}</th>
+                            <th>{{producto.get_descuento}}%</th>
                             <th>{{producto.get_estado}}</th>
                             <th><a href="{% url 'detalle_producto'  prenda_id=producto.id %}"><button class="btn btn-default"><i class="fa fa-link"></i></button></a></th>
                         </tr>

@@ -224,17 +224,13 @@ class Prenda(models.Model):
         self.nombre = prenda.nombre
         self.descripcion=prenda.descripcion
         self.subcategoria = prenda.subcategoria
-        self.precio = prenda.precio
         self.descuento=prenda.descuento
         self.sexo=prenda.sexo
-        self.tamaño=prenda.tamaño
-        self.color=prenda.color
         self.foto1=prenda.foto1
         self.foto2=prenda.foto2
         self.foto3=prenda.foto3
         self.foto4=prenda.foto4
         self.foto5=prenda.foto5
-        self.cantidad=prenda.cantidad
         self.save()
 
     def get_random_ejemplar(self):

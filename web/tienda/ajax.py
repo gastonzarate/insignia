@@ -32,7 +32,7 @@ def AdminNuevaSubcategoria(request):
     return JsonResponse({"creado":creado,"id":subcategoria.id,"nombre":subcategoria.get_nombre()})
 
 def AdminEliminarEjemplar(request):
-    id = request.GET.get("id")
+    id = int(request.GET.get("id"))
     exito=False
     if Ejemplar.objects.filter(id=id).exists():
         ejemplar = Ejemplar.objects.get(id=id)
