@@ -114,7 +114,7 @@ class EstadoEjemplar(models.Model):
     def __str__(self):
         return self.nombre
 
-    def is_stock(self):
+    def es_stock(self):
         return self.id == 1
 
 

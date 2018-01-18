@@ -60,7 +60,7 @@ active
                     {%if ejemplar.get_prenda.get_descuento%}<del>${{ejemplar.get_precio}}</del>{%endif%}${{ejemplar.get_subtotal}}
                   </h4>
                   <div class="product-buttons">
-                    {% if not ejemplar.get_estado.is_stock %}
+                    {% if not ejemplar.get_estado.es_stock %}
                     <a href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">
                       <button class="btn btn-outline-primary btn-sm">Ver más</button>
                     </a>
