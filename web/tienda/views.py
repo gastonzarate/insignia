@@ -171,7 +171,7 @@ def NuevoEjemplar(request,prenda_id):
                 if seguir == "1":
                     return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar", kwargs={"prenda_id": prenda_id}))
                 else:
-                    return HttpResponseRedirect(reverse("tienda_admin_productos"))
+                    return HttpResponseRedirect(reverse("admin_ejemplares"))
     else:
         ejemplar = prenda.get_random_ejemplar()
         if ejemplar:
@@ -180,6 +180,7 @@ def NuevoEjemplar(request,prenda_id):
             form = NuevoEjemplarFormulario()
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
 
+
 def EditarEjemplar(request,prenda_id):
     prenda = Prenda.objects.get(id=prenda_id)
     id=request.GET.get("ejemplar_id","")
@@ -187,19 +188,26 @@ def EditarEjemplar(request,prenda_id):
     if request.method =="POST":
         form = NuevoEjemplarFormulario(request.POST)
         if form.is_valid():
-            ejemplar.set_data(form.save(commit=False))
-            return HttpResponseRedirect(reverse("admin_ejemplares",kwargs={"prenda_id":prenda_id}))
+            aux = form.save(commit=False)
+            if not Ejemplar.objects.exclude(id=id).exclude(estado_id=3).filter(prenda=prenda,color=aux.get_color(),tamaño=aux.get_tamaño()).exists():
+                ejemplar.set_data(aux)
+                return HttpResponseRedirect(reverse("admin_ejemplares",kwargs={"prenda_id":prenda_id}))
+            else:
+                form.add_error("color", "Ya existe un producto con esa combinacion de color y tamaño")
     else:
         form = NuevoEjemplarFormulario(instance=ejemplar)
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
+
 
 def AdminHome(request):
     template_name = 'admin_home.html'
     return render(request,template_name=template_name,context=None)
 
+
 def AdminProductos(request):
     template_name = 'admin_productos.html'
     return render(request,template_name,{'productos':Prenda.objects.all()})
+
 
 def AdminEditarProducto(request):
     prenda = Prenda.objects.get(id=request.GET.get("producto_id"))

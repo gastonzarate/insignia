@@ -69,6 +69,7 @@ class Ejemplar(models.Model):
 
     def eliminar(self):
         self.set_estado_id(3)
+        self.save()
 
     def hay_stock(self, cantidad):
         return (self.get_cantidad() - cantidad >= 0)
@@ -231,7 +232,7 @@ class Prenda(models.Model):
         self.foto3=prenda.foto3
         self.foto4=prenda.foto4
         self.foto5=prenda.foto5
-        self.save()
+        fself.save()
 
     def get_random_ejemplar(self):
         if self.estado.is_stock:

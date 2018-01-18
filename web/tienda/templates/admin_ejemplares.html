@@ -18,7 +18,7 @@ Stock
 {%endblock%}
 
 {%block list_here%}
-<li>Productos</li>
+<li><a href="{%url 'tienda_admin_productos'%}">Productos</a></li>
 <li>{{prenda.nombre}}</li>
 <li class="active">Stock</li>
 {%endblock%}
@@ -85,7 +85,7 @@ Stock
                             <td>{{ejemplar.get_cantidad}}</td>
                             <th>{{ejemplar.get_precio}}</th>
                             <th>{{ejemplar.get_color}}</th>
-                            <th>{{ejemplar.get_estado}}</th>
+                            <th id="estado-{{ejemplar.id}}">{{ejemplar.get_estado}}</th>
                         </tr>
                         {%endfor%}
                         </tbody>
@@ -154,12 +154,13 @@ Stock
                     },
                 });
                 request.done(function(response){
-                    if(response.borrado){
-                        let i = $('#'+id).parent().parent().remove();
+                    console.log(response);
+                    if(response.exito){
+                        $('#estado-'+id).html('Eliminado');
                         swal("Eliminado", "El modelo se ha borrado correctamente", "success");
 
                     }else{
-                        swal("Error", "El modelo no se ha borrado", "error");
+                        swal("Error", "El modelo no se ha borrado0", "error");
                     }
                 })
         }
