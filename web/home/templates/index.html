@@ -18,6 +18,8 @@
     <link rel="apple-touch-icon" sizes="152x152" href="{% static 'common/img/touch-icon-ipad.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'common/img/touch-icon-iphone-retina.png' %}">
     <link rel="apple-touch-icon" sizes="167x167" href="{% static 'common/img/touch-icon-ipad-retina.png' %}">
+    <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+    
     <!-- Vendor Styles including: Bootstrap, Font Icons, Plugins, etc.-->
     <link rel="stylesheet" media="screen" href="{% static 'common/css/vendor.min.css' %}">
     <!-- Main Template Styles-->
@@ -306,7 +308,7 @@
                 <ul class="list-unstyled text-sm text-white">
                   <li><span class="opacity-50">Lunes a Domingo:</span> 9:00 am -  21:00pm</li>
                 </ul>
-                <p><a class="navi-link-light" href="#">soyinsignia@gmail.com</a></p><a class="social-button shape-circle sb-facebook sb-light-skin" href="https://www.facebook.com/insigniacloth"><i class="socicon-facebook"></i></a><a class="social-button shape-circle sb-instagram sb-light-skin" href="https://www.instagram.com/insigniacloth/"><i class="socicon-instagram"></i></a>
+                <p><a class="navi-link-light" href="malito:soyinsignia@gmail.com" target="_blank">soyinsignia@gmail.com</a></p><a class="social-button shape-circle sb-facebook sb-light-skin" target="_blank" href="https://www.facebook.com/insigniacloth"><i class="socicon-facebook"></i></a><a class="social-button shape-circle sb-instagram sb-light-skin" href="https://www.instagram.com/insigniacloth/" target="_blank"><i class="socicon-instagram"></i></a>
               </section>
             </div>
            
@@ -316,8 +318,8 @@
               <section class="widget widget-links widget-light-skin">
                 <h3 class="widget-title">Terminos y condiciones</h3>
                 <ul>
-                  <li><a href="{% url 'info_tyc' %}">Envios</a></li>
-                  <li><a href="{% url 'info_envios' %}">Terminos y condiciones</a></li>
+                  <li><a href="{% url 'info_envios' %}">Envios</a></li>
+                  <li><a href="{% url 'info_tyc' %}">Terminos y condiciones</a></li>
                   <li><a href="{% url 'info_devoluciones' %}">Devoluciones</a></li>
                 </ul>
               </section>
@@ -399,6 +401,7 @@
     <!-- JavaScript (jQuery) libraries, plugins and custom scripts-->
     <script src="{% static 'common/js/vendor.min.js' %}"></script>
     <script src="{% static 'common/js/scripts.min.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
     <style type="text/css">
     @media (max-width: 767px) {
   		

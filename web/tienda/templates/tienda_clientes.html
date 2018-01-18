@@ -14,11 +14,11 @@ active
 {%endblock%}
 
 {%block here%}
-Clientes Suscriptos
+Suscriptos
 {%endblock%}
 
 {%block list_here%}
-<li>Clientes Suscriptos</li>
+<li>Suscriptos</li>
 {%endblock%}
 
 {%block contenido%}
@@ -33,7 +33,7 @@ Clientes Suscriptos
                 </div>
                 <div class="row">
                     <div class="col-xs-3 col-md-1 col-md-offset-11 text-center">
-                        <a href="malito:{%for sus in suscriptos%}{{sus.get_email}},{%endfor%}">
+                        <a href="malito:{%for sus in suscriptos%}{{sus.get_email}},{%endfor%}{%for us in users%}{{us.get_email}},{%endfor%}">
                             <button class="btn btn-success">
                                 <i class="fa fa-plus fa-2x"></i>
                             </button>
@@ -45,35 +45,50 @@ Clientes Suscriptos
                         <table class="table table-striped table-bordered table-hover dataTables-example" >
                        <thead>
                         <tr>
+                            <th>Suscriptos</th>
                             <th>Email</th>
                             <th>Nombre</th>
                             <th>Apellido</th>
                             <th>Celular</th>
+                            <th>Es Usuario</th>
                         </tr>
                         </thead>
                         <tbody>
+                        {%for us in users%}
+                        <tr>
+                            <th>
+                            {%if us.get_subscribe_email%}
+                                <i class="fa fa-check fa-2x"></i>
+                            {%else%}
+                                <i class="fa fa-times fa-2x"></i>
+                            {%endif%}
+                            </th>
+                            <td>{{us.get_email}}</td>
+                            <td>{{us.get_first_name}}</td>
+                            <td>{{us.get_last_name}}</td>
+                            <td>{% if us.get_cel %}{{us.get_cel}}{%else%}S/D{%endif%}</td>
+                            <td><i class="fa fa-check fa-2x"></i></td>
+                        </tr>    
+                        {%endfor%}
                         {%for sus in suscriptos%}
                         <tr>
+                            <td><i class="fa fa-check fa-2x"></i></td>
                             <td>{{sus.get_email}}</td>
-                            {%if producto.get_user %}
-                            <td>{{producto.get_user.get_first_name}}</td>
-                            <td>{{producto.get_user.get_last_name}}</td>
-                            <td>{{producto.get_user.get_cel}}</td>
-                            {%else%}
                             <td>No es usuario</td>
                             <td>No es usuario</td>
                             <td>No es usuario</td>
-                            {%endif%}}
-
+                            <td><i class="fa fa-times fa-2x"></i></td>
                         </tr>
                         {%endfor%}
                         </tbody>
                         <tfoot>
                         <tr>
+                            <th>Suscriptos</th>
                             <th>Email</th>
                             <th>Nombre</th>
                             <th>Apellido</th>
                             <th>Celular</th>
+                            <th>Es Usuario</th>
                         </tr>
                         </tfoot>
                     </table>

@@ -52,6 +52,9 @@ class Ejemplar(models.Model):
     def get_descuento(self):
         return self.prenda.get_descuento()
 
+    def get_descuento_bien(self):
+        return "%i" %self.get_descuento()
+
     def get_prenda(self):
         return self.prenda
 
@@ -112,10 +115,7 @@ class EstadoEjemplar(models.Model):
         return self.nombre
 
     def is_stock(self):
-        if self.id == 1:
-            return True
-        else:
-            return False
+        return self.id == 1
 
 
 class Prenda(models.Model):
