@@ -71,7 +71,7 @@
             <div class="text-center" style="max-width: 500px;">
               <div class="h1 text-normal mb-2">
               {% block titulo_form %} Registrate {% endblock %}</div>
-              {% if not user %}
+              {% if not user.is_authenticated %}
               <h5 class="text-normal text-muted mb-4">{% block titulo_no_user %}¡Completa los siguientes datos y ya estaras participando! {% endblock %}</h5>
               {% else %}
               <h5 class="text-normal text-muted mb-4">{% block titulo_user %}¡Hace click en el boton participar y listo! {% endblock %}</h5>
@@ -79,7 +79,7 @@
               {% block form %}
               <form action="." method="post">
                 {% csrf_token %}
-                {% if not user %}
+                {% if not user.is_authenticated %}
                 <div class="form-group">
                   {{form.nombre}}
                 </div>

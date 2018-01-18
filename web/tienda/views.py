@@ -1,3 +1,5 @@
+from random import shuffle, random, randint
+
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
@@ -277,8 +279,7 @@ def ListaSorteos(request):
 def ListaParticipantes(request,sorteo_id):
     template_name = "admin_sorteos_inscriptos.html"
     return render(request,template_name=template_name,context={'inscriptos':
-        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_inscripto')})
-
+        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_inscripto'),'sorteo':sorteo_id})
 
 def NuevoSorteo(request):
     if request.method=="POST":
@@ -308,15 +309,15 @@ def Sorteos(request,sorteo_id):
     sorteo = Sorteo.objects.get(id=sorteo_id)
     if request.method=="POST":
         form = ParticipanteForm(request.POST)
-        if request.user:
+        if request.user.is_authenticated:
             if not Participantes.objects.filter(sorteo=sorteo,user=request.user).exists():
-                participante = Participantes.objects.create(user=request.user,sorteo=sorteo)
+                participante = Participantes.objects.create(user=request.user,sorteo=sorteo,ganador=False)
             else:
                 participante = Participantes.objects.get(sorteo=sorteo, user=request.user)
         elif form.is_valid():
             participante = form.save(commit=False)
-            participante.set_es_ganador(False)
             participante.set_sorteo(sorteo)
+            participante.set_es_ganador(False)
             if not Participantes.objects.filter(sorteo=sorteo,email=participante.get_email()).exists():
                 participante.save()
             else:
@@ -329,3 +330,20 @@ def Sorteos(request,sorteo_id):
 def Gracias(request,participante_id):
     participante = Participantes.objects.get(id=participante_id)
     return render(request,'gracias.html',{'participante':participante})
+
+def Sortear(request):
+    sorteo = request.GET.get("sorteo_id")
+
+    if (Participantes.objects.filter(sorteo_id=sorteo,ganador=True).exists()):
+        ganador_anterior = Participantes.objects.get(sorteo_id=sorteo,ganador=True)
+        ganador_anterior.set_es_ganador(False)
+        ganador_anterior.save()
+
+    participantes = Participantes.objects.filter(sorteo_id=sorteo)
+    rango = (len(participantes)) -1
+    id_ganador = randint(0,rango)
+    ganador = participantes[id_ganador]
+    ganador.set_es_ganador(True)
+    ganador.save()
+
+    return render(request, template_name='admin_sorteos_inscriptos.html', context={'inscriptos':Participantes.objects.filter(sorteo_id=sorteo).order_by('fecha_inscripto'),'sorteo': sorteo,'ganador':ganador})

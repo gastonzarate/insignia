@@ -44,9 +44,9 @@ class NuevoSorteoForm(forms.ModelForm):
         model=Sorteo
         fields=['nombre','descripcion','foto','fecha_finalizacion']
         widgets={
-            'nombre':forms.TextInput(attrs={'class':'form-control'}),
-            'descripcion':forms.TextInput(attrs={'class':'form-control'}),
-            'fecha_finalizacion':forms.DateInput(attrs={'class':'form-control','placeholder':"dd/mm/aaaa"}),
+            'nombre':forms.TextInput(attrs={'class':'form-control','required':True}),
+            'descripcion':forms.TextInput(attrs={'class':'form-control','required':True}),
+            'fecha_finalizacion':forms.DateInput(attrs={'class':'form-control','placeholder':"dd/mm/aaaa",'required':True}),
         }
 
 class ParticipanteForm(forms.ModelForm):
@@ -54,7 +54,7 @@ class ParticipanteForm(forms.ModelForm):
         model = Participantes
         fields=['nombre','dni','email']
         widgets={
-            'nombre':forms.TextInput(attrs={'class':'form-control'}),
-            'dni':forms.TextInput(attrs={'class':'form-control'}),
-            'email':forms.EmailInput(attrs={'class':'form-control'}),
+            'nombre':forms.TextInput(attrs={'class':'form-control text-center','placeholder':'Nombre','required':True}),
+            'dni':forms.TextInput(attrs={'class':'form-control text-center','placeholder':'DNI','required':True}),
+            'email':forms.EmailInput(attrs={'class':'form-control text-center','placeholder':'Email','required':True})
         }

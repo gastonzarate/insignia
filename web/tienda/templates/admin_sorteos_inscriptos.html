@@ -5,6 +5,10 @@
     {{block.super}}
    <!-- Sweet Alert -->
     <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/chosen/bootstrap-chosen.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/steps/jquery.steps.css' %}" rel="stylesheet">
+    <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
 
 {% endblock%}
 
@@ -27,6 +31,101 @@ active
 
 {%block contenido%}
 <div class="wrapper wrapper-content animated fadeInRight">
+
+    <!-- POPUP NUEVA CATEGORIA-->
+        <div class="">
+             <div id="modal-form-categoria-producto" class="modal fade" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="ibox ">
+                                        <div class="row">
+                                            <br>
+                                            <br>
+                                            <br>
+                                            <br>
+                                        </div>
+                                        <div class="row">
+                                            
+                                        </div>
+                                        <div class="spiner-example">
+                                            <div class="m-lg">
+                                                <h4 class="modal-title text-center">Sorteando</h4>
+                                            </div>
+                                            <div class="sk-spinner sk-spinner-chasing-dots">
+                                                <div class="sk-dot1"></div>
+                                                <div class="sk-dot2"></div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <br>
+                                            <br>
+                                            <br>
+                                            <br>
+                                        </div>
+                                        <div class="row">
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- HASTA ACA -->
+    <!-- POPUP GANADOR-->
+        <div class="">
+             <div id="modal-ganador" class="modal fade" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-body">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="ibox ">
+                                        <div class="row">
+                                            <br>
+                                            <br>
+                                            <br>
+                                            <br>
+                                        </div>
+                                        <div class="row">
+                                            
+                                        </div>
+                                        <div class="spiner-example">
+                                            <div class="m-lg">
+                                                <h2 class="modal-title text-center m-b-lg"> El ganador es: {{ganador.get_nombre}} ¡Felicidades!</h2>
+                                                <h4 class="modal-title text-center"> Informacion del contacto:</h4>
+                                                <h4 class="modal-title text-center"> Email: {{ganador.get_email}}</h4>
+                                                {% if ganador.get_dni %}
+                                                <h4 class="modal-title text-center"> Dni: {{ganador.get_dni}} </h4>
+                                                {% endif %}
+                                                <h4 class="modal-title text-center"> Fecha Inscripcion: {{ganador.fecha_inscripto}} </h4>
+
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <br>
+                                            <br>
+                                            <br>
+                                            <br>
+                                        </div>
+                                        <div class="row">
+                                            
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    <!-- HASTA ACA -->
+
     <div class="row">
         <div class="col-lg-12">
             <div class="ibox float-e-margins">
@@ -34,6 +133,12 @@ active
             <div class="ibox-content">
                 
                 <div class="table-responsive">
+                        
+                    <div class="text-right m-t-xs m-b-xs m-r-xs">
+                        <a id="sortear" data-toggle="modal" class="btn btn-success btn-sm" href="#modal-form-categoria-producto">¡Sortear!</a>
+                        <a id="ganador" data-toggle="modal" class="btn btn-success btn-sm sr-only" href="#modal-ganador">Modal ganador</a>
+                    </div>
+
                     <table class="table table-striped table-bordered table-hover dataTables-example" >
                        <thead>
                         <tr>
@@ -52,10 +157,9 @@ active
                         <tr>
                             <td>{{inscripto.get_nombre}}</td>
                             <td>{{inscripto.get_email}}</td>
-                            <th>{% if inscripto.get_dni %}{% else %}S/D{% endif %}</th>
+                            <th>{% if inscripto.get_dni %} {{inscripto.get_dni}}{% else %}S/D{% endif %}</th>
                             <th>{{inscripto.get_fecha_inscripcion}}</th>
                             <th>{% if inscripto.get_user %} Si {%else %} No {% endif %}</th>
-                            {{inscripto.es_ganador}}
                             {% if inscripto.es_ganador %}
                             <th><i class="fa fa-check fa-2x"></i></th>
                             {% else %}
@@ -80,7 +184,26 @@ active
 
 <script>
     $(document).ready(function(){
+
+        if("{{ganador}}"){
+            $('#ganador').trigger('click');
+            console.log("{{ganador.get_nombre}}") 
+        };
+
         
+        $("#sortear").click(function(){
+        
+           setTimeout(function(){sortear()},3000); // 3000ms = 3s 
+        });
+
+        function sortear(){
+            $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
+            $('body').removeClass('modal-open');    
+
+            location.href = "{% url 'sortear' %}" + "?sorteo_id=" + {{sorteo}};
+
+        }
+
         $("#edit").click(function(){
             id = getId();
             if(id){

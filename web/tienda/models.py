@@ -459,10 +459,10 @@ class Sorteo(models.Model):
         return self.foto if self.foto else "/static/common/img/component/imgdefectosorteo.jpg"
 
     def get_fecha_inicio(self):
-        return self.fecha_inicio
+        return "%i/%i/%i" % (self.fecha_inicio.day, self.fecha_inicio.month, self.fecha_inicio.year)
 
     def get_fecha_finalizacion(self):
-        return self.fecha_finalizacion
+        return "%i/%i/%i" % (self.fecha_finalizacion.day, self.fecha_finalizacion.month, self.fecha_finalizacion.year)
 
     def get_estado(self):
         return self.estado
@@ -493,7 +493,7 @@ class Participantes(models.Model):
     user= models.ForeignKey(MyUser,blank=True,null=True)
     sorteo= models.ForeignKey(Sorteo)
     fecha_inscripto= models.DateField(auto_now_add=True)
-    es_ganador=models.BooleanField()
+    ganador=models.BooleanField(default=False)
 
     def get_nombre(self):
         return self.nombre if self.nombre else self.user.get_full_name()
@@ -505,13 +505,13 @@ class Participantes(models.Model):
         return self.dni
 
     def es_ganador(self):
-        return self.es_ganador
+        return self.ganador
 
     def get_sorteo(self):
         return self.sorteo
 
     def set_es_ganador(self, bool):
-        self.es_ganador = bool
+        self.ganador = bool
 
     def get_user(self):
         return self.user
