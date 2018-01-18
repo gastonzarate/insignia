@@ -161,14 +161,23 @@ def NuevoEjemplar(request,prenda_id):
         form = NuevoEjemplarFormulario(request.POST)
         if form.is_valid():
             ejemplar=form.save(commit=False)
+
             seguir = request.POST.get("seguir")
-            ejemplar.set_prenda(prenda)
-            if seguir == "1":
-                return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar", kwargs={"prenda_id": prenda_id}))
+            if Ejemplar.objects.filter(prenda=prenda,color=ejemplar.get_color(),tamaño=ejemplar.get_tamaño()).exists():
+                form.add_error("color", "Ya existe un producto con esa combinacion de color y tamaño")
             else:
-                return HttpResponseRedirect(reverse("tienda_admin_productos"))
+                ejemplar.set_prenda(prenda)
+                ejemplar.verificar_estado()
+                if seguir == "1":
+                    return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar", kwargs={"prenda_id": prenda_id}))
+                else:
+                    return HttpResponseRedirect(reverse("tienda_admin_productos"))
     else:
-        form = NuevoEjemplarFormulario()
+        ejemplar = prenda.get_random_ejemplar()
+        if ejemplar:
+            form = NuevoEjemplarFormulario(initial={'precio':ejemplar.get_precio()})
+        else:
+            form = NuevoEjemplarFormulario()
     return render(request,"admin_nuevo_ejemplar.html",{"prenda":prenda,"form":form})
 
 def EditarEjemplar(request,prenda_id):
@@ -305,7 +314,7 @@ def Sorteos(request,sorteo_id):
         elif form.is_valid():
             participante = form.save(commit=False)
             participante.set_sorteo(sorteo)
-            if not Participantes.objects.filter(sorteo=sorteo,email=participante.get_email())
+            if not Participantes.objects.filter(sorteo=sorteo,email=participante.get_email()).exists():
                 participante.save()
         return HttpResponseRedirect(reverse('gracias',kwargs={"participante_id":participante.id}))
     else:

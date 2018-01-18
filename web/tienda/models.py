@@ -71,7 +71,7 @@ class Ejemplar(models.Model):
         self.set_estado_id(3)
 
     def hay_stock(self, cantidad):
-        return (self.get_cantidad() - cantidad > 0)
+        return (self.get_cantidad() - cantidad >= 0)
 
     def set_data(self,ejemplar):
         self.precio=ejemplar.precio
@@ -90,6 +90,20 @@ class Ejemplar(models.Model):
     def get_cantidad_range(self):
         return range(self.cantidad)
 
+    def set_estado_stock(self):
+        self.estado_id=1
+    
+    def set_estado_sin_stock(self):
+        self.estado_id=2
+
+    def verificar_estado(self):
+        if self.hay_stock(1):
+            self.set_estado_stock()
+        else:
+            self.set_estado_sin_stock()
+        self.prenda.verificar_stock()
+
+
 class EstadoEjemplar(models.Model):
     nombre = models.CharField(max_length=256)
 
@@ -107,7 +121,7 @@ class Prenda(models.Model):
     nombre = models.CharField(max_length=256)
     descripcion = models.TextField()
     subcategoria = models.ForeignKey('SubcategoriaRopa')
-    descuento = models.FloatField()
+    descuento = models.FloatField(default=0)
     sexo = models.ForeignKey('Sexo')
     cantidad_vendidas = models.IntegerField(null=True,blank=True)
     foto1 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
@@ -115,9 +129,25 @@ class Prenda(models.Model):
     foto3 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto4 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
     foto5 = S3DirectField(dest=os.environ.get('AWS_STORAGE_BUCKET_NAME'), blank=True, null=True)
-    estado = models.ForeignKey('EstadoPrenda',default=1)
-    estrellas = models.FloatField(default=1)
+    estado = models.ForeignKey('EstadoPrenda',default=2)
+    estrellas = models.FloatField(default=5)
 
+
+    def verificar_stock(self):
+        for ejemplar in self.get_ejemplares():
+            if ejemplar.hay_stock(1):
+                self.set_estado_stock()       
+                return self.estado
+            self.set_estado_sin_stock()            
+        return self.estado
+
+    def set_estado_stock(self):
+        self.estado_id=1
+        self.save()
+
+    def set_estado_sin_stock(self):
+        self.estado_id=2
+        self.save()
 
     def __str__(self):
         return self.nombre

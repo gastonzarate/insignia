@@ -20,8 +20,8 @@ Nuevo modelo
 {%endblock%}
 
 {%block list_here%}
-<li>Productos</li>
-<li>{{prenda.nombre}}</li>
+<li><a href="{% url 'tienda_admin_productos' %}">Productos</a></li>
+<li><a href="{% url 'admin_ejemplares' prenda_id=prenda.id%}">{{prenda.nombre}}</a></li>
 <li>Stock</li>
 <li class="active">Nuevo Modelo</li>
 {%endblock%}
