@@ -51,6 +51,12 @@ def CatalogoView(request):
     orden=get_orden(request.GET.get("orden_id")) if request.GET.get("orden_id") else ""
     orden_id = request.GET.get("orden_id") if request.GET.get("orden_id") else ""
 
+    oferta1=""
+    oferta2=""
+    if len(Prenda.objects.all())>=2:
+        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+    
     exito = False
     if request.method=="POST":
         form = NewsletterForm(request.POST)
@@ -109,10 +115,13 @@ def CatalogoView(request):
     except EmptyPage:
         ejemplares = paginator.page(paginator.num_pages)
 
+
     return render(request,template_name='tienda_catalogo.html',context={'categorias':CategoriaRopa.objects.all(),'ejemplares':ejemplares,
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
                                                                         'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id,
-                                                                        'form':form,'exito':exito})
+                                                                        'form':form,'exito':exito,
+                                                                        'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                                        'oferta1':oferta1,'oferta2':oferta2})
 
 def Compras(request):
     template_name = 'tienda_productos_comprados.html'
@@ -150,6 +159,16 @@ def PrendaVerMas(request,prenda_id):
     id_tam = request.GET.get("id_tam")
     id_col = request.GET.get("id_col")
 
+    exito = False
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+    context['exito']=exito
+    context['form']=form
+
     prenda = Prenda.objects.get(id=prenda_id)
     #Obtengo todos los ejemplares
     ejemplares = Ejemplar.objects.filter(prenda=prenda).order_by("precio")
@@ -162,6 +181,13 @@ def PrendaVerMas(request,prenda_id):
     context["ejemplares"]=ejemplares
     context["ejemplar"]=ejemplar
 
+    context['categorias'] = CategoriaRopa.objects.all()
+    context['prendas_mas_vendidas'] = Prenda.objects.all().order_by("-cantidad_vendidas")[:6]
+    if len(Prenda.objects.all())>=2:
+        context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
+        context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
+    
+    
     return render(request,template_name=template_name,context=context)
 
 def ListaEjemplares(request,prenda_id):
@@ -204,6 +230,7 @@ def EditarEjemplar(request,prenda_id):
             aux = form.save(commit=False)
             if not Ejemplar.objects.exclude(id=id).exclude(estado_id=3).filter(prenda=prenda,color=aux.get_color(),tamaño=aux.get_tamaño()).exists():
                 ejemplar.set_data(aux)
+                ejemplar.verificar_estado()
                 return HttpResponseRedirect(reverse("admin_ejemplares",kwargs={"prenda_id":prenda_id}))
             else:
                 form.add_error("color", "Ya existe un producto con esa combinacion de color y tamaño")

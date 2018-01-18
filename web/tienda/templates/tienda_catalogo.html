@@ -54,8 +54,8 @@ active
 
               <div class="grid-item">
                 <div class="product-card">
-                  {% if ejemplar.get_descuento%}<div class="product-badge text-white">{{ejemplar.get_descuento_bien}}% OFF</div>{%endif%}<a class="product-thumb" href="shop-single.html"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}"></a>
-                  <h3 class="product-title"><a href="shop-single.html">{{ejemplar.get_nombre}}</a></h3>
+                  {% if ejemplar.get_descuento%}<div class="product-badge text-white">{{ejemplar.get_descuento_bien}}% OFF</div>{%endif%}<a class="product-thumb" href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}"></a>
+                  <h3 class="product-title"><a href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">{{ejemplar.get_nombre}}</a></h3>
                   <h4 class="product-price">
                     {%if ejemplar.get_prenda.get_descuento%}<del>${{ejemplar.get_precio}}</del>{%endif%}${{ejemplar.get_subtotal}}
                   </h4>
@@ -67,6 +67,8 @@ active
                     {%else%}
                       <button class="btn btn-outline-danger btn-sm" disabled>Sin Stock</button>
                     {%endif%}
+                      <p style="font-size: 10px;">{%for ejem in ejemplar.get_prenda.get_ejemplares%}{%if not forloop.first%}-{%endif%}{{ejem.get_tamaño}} {%endfor%}</p>
+                  
                   </div>
                 </div>
               </div>

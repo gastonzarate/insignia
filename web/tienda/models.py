@@ -105,6 +105,7 @@ class Ejemplar(models.Model):
             self.set_estado_stock()
         else:
             self.set_estado_sin_stock()
+        self.save()
         self.prenda.verificar_stock()
 
 
@@ -133,13 +134,16 @@ class Prenda(models.Model):
     estado = models.ForeignKey('EstadoPrenda',default=2)
     estrellas = models.FloatField(default=5)
 
+    def get_descuento_bien(self):
+        return "%i" %self.get_descuento()
+
 
     def verificar_stock(self):
         for ejemplar in self.get_ejemplares():
-            if ejemplar.hay_stock(1):
+            if ejemplar.get_estado().es_stock():
                 self.set_estado_stock()       
                 return self.estado
-            self.set_estado_sin_stock()            
+        self.set_estado_sin_stock()            
         return self.estado
 
     def set_estado_stock(self):
@@ -151,7 +155,7 @@ class Prenda(models.Model):
         self.save()
 
     def __str__(self):
-        return self.nombre
+        return self.nombre        
 
     def get_foto1(self):
         return self.foto1 if self.foto1 else "/static/common/img/hero/hero-bg.png"
@@ -320,11 +324,8 @@ class EstadoPrenda(models.Model):
     def __str__(self):
         return self.nombre
 
-    def is_stock(self):
-        if self.id == 1:
-            return True
-        else:
-            return False
+    def es_stock(self):
+        return self.id == 1
 
 class DetalleCarrito(models.Model):
     ejemplar = models.ForeignKey('Ejemplar')

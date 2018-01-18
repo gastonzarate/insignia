@@ -145,24 +145,24 @@
               <li><span class="mega-menu-title">Mas vendidos</span>
                 <ul class="sub-menu">
                   {%for prenda in prendas_mas_vendidas%}
-                  <li><a href="{% url 'detalle_producto' prenda_id=prenda.id%}">{{prenda.get_nombre}}</a></li>
+                  <li><a href="{% url 'tienda_catalogo_ver_mas' prenda_id=prenda.id%}">{{prenda.get_nombre}}</a></li>
                   {%endfor%}
                 </ul>
               </li>
               <li>
-                <section class="promo-box" style="background-image: url({{oferta1.get_foto1}};"><span class="overlay-dark" style="opacity: .4;"></span>
+                <section class="promo-box" style="background-image: url({{oferta1.get_foto1}});"><span class="overlay-dark" style="opacity: .4;"></span>
                   <div class="promo-box-content text-center padding-top-2x padding-bottom-2x">
                     <h4 class="text-light text-thin text-shadow">Destacado</h4>
-                    <h3 class="text-bold text-light text-shadow">{{oferta1.get_nombre}}</h3><a class="btn btn-sm btn-primary" href="{% url 'detalle_producto' prenda_id=oferta1.id%}">Comprar ahora</a>
+                    <h3 class="text-bold text-light text-shadow">{{oferta1.get_nombre}}</h3><a class="btn btn-sm btn-primary" href="{% url 'tienda_catalogo_ver_mas' prenda_id=oferta1.id%}">Comprar ahora</a>
                   </div>
                 </section>
               </li>
               <li>
-                <section class="promo-box" style="background-image: url({{oferta1.get_foto1}});">
+                <section class="promo-box" style="background-image: url({{oferta2.get_foto1}});">
                   <!-- Choose between .overlay-dark (#000) or .overlay-light (#fff) with default opacity of 50%. You can overrride default color and opacity values via 'style' attribute.--><span class="overlay-dark" style="opacity: .45;"></span>
                   <div class="promo-box-content text-center padding-top-2x padding-bottom-2x">
                     <h3 class="text-bold text-light text-shadow">{{oferta2.get_nombre}}</h3>
-                    <h4 class="text-light text-thin text-shadow">Destacado</h4><a class="btn btn-sm btn-primary" href="{% url 'detalle_producto' prenda_id=oferta2.id%}">Ver mas</a>
+                    <h4 class="text-light text-thin text-shadow">Destacado</h4><a class="btn btn-sm btn-primary" href="{% url 'tienda_catalogo_ver_mas' prenda_id=oferta2.id%}">Ver mas</a>
                   </div>
                 </section>
               </li>

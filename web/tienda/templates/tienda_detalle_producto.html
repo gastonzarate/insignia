@@ -11,10 +11,10 @@
           </div>
           <div class="column">
             <ul class="breadcrumbs">
-              <li><a href="index.html">Inicio</a>
+              <li><a href="{% url 'index' %}">Inicio</a>
               </li>
               <li class="separator">&nbsp;</li>
-              <li><a href="shop-grid-ls.html">Catalogo</a>
+              <li><a href="{% url 'catalogo' %}">Catalogo</a>
               </li>
               <li class="separator">&nbsp;</li>
               <li>Ver más</li>
@@ -27,7 +27,7 @@
         <div class="row">
           <!-- Poduct Gallery-->
           <div class="col-md-6">
-            <div class="product-gallery"><span class="product-badge text-danger">-%{{prenda.get_descuento}}</span>
+            <div class="product-gallery"><span class="product-badge text-danger">{%if prenda.get_descuento%} {{prenda.get_descuento_bien}}% OFF{%endif%}</span>
               <div class="gallery-wrapper">
                 <div class="gallery-item active"><a href="{{prenda.get_foto1}}" data-hash="one" data-size="1000x667"></a></div>
                 <div class="gallery-item"><a href="{{prenda.get_foto2}}" data-hash="two" data-size="1000x667"></a></div>
@@ -62,7 +62,7 @@
                 <div class="form-group">
                   <label for="size">Tamaños</label>
                   <select class="form-control" id="size" name="select-tamaño">
-                    <option>Elegir tamaño</option>
+                    <option value="">Elegir tamaño</option>
                     {% for ejemplar in ejemplares %}
                     <option value="{{ejemplar.get_tamaño.id}}">{{ejemplar.get_tamaño}}</option>
                     {% endfor %}
@@ -73,7 +73,7 @@
                 <div class="form-group">
                   <label for="color">Color</label>
                   <select class="form-control" id="color" name="select-color">
-                    <option>Elegir Color</option>
+                    <option value="">Elegir Color</option>
                     {% for ejemplar in ejemplares %}
                     <option value="{{ejemplar.get_color.id}}">{{ejemplar.get_color}}</option>
                     {% endfor %}
@@ -96,13 +96,22 @@
             <div class="d-flex flex-wrap justify-content-between">
               
               <div class="sp-buttons mt-2 mb-2">
-                {% if ejemplar.get_estado.is_stock %}<a href="#">{%endif%}<button id="btn-agregar" class="btn btn-outline-primary btn-sm" data-toast data-toast-type="success" data-toast-position="topRight" {% if not ejemplar.get_estado.is_stock %}disabled{%endif%} data-toast-icon="icon-circle-check" data-toast-title="Product" data-toast-message="Se agrego al carrito!">Agregar al carrito</button>{% if ejemplar.get_estado.is_stock %}</a>{%endif%}
+                {% if ejemplar.get_prenda.get_estado.es_stock %}
+                <button id="btn-agregar" class="btn btn-outline-primary btn-sm">Agregar al carrito</button>
+                {%else%}
+                <button id="btn-agregar" class="btn btn-outline-danger btn-sm" disabled>Sin Stock</button>
+                {%endif%}
               </div>
             </div>
-          </div>
-        </div>
-        
+</div>
+</div>
+</div>
+        {%block footer%}
+        {{block.super}}
+      {%endblock%}
+
       {% endblock %}
+
       {% block javascript %}
 
       <script>
@@ -188,9 +197,19 @@
 	      		let id_tam = $("select[name=select-tamaño]").val();
 	      		let id_col = $("select[name=select-color]").val();
 	      		let cantidad = $("select[name=select-cantidades]").val();
-
-	      		location.href = "{% url 'agregar_carrito' %}" + "?tamaño_id=" + id_tam + "&color_id=" + id_col + "&cantidad=" + cantidad + "&prenda_id=" + {{prenda.id}}
-
+            if (id_tam){
+              if (id_col) {
+                if(cantidad){
+                     location.href = "{% url 'agregar_carrito' %}" + "?tamaño_id=" + id_tam + "&color_id=" + id_col + "&cantidad=" + cantidad + "&prenda_id=" + {{prenda.id}};      
+                }else{
+                  alert("Debes seleccionar una cantidad");
+                }
+	      		 }else{
+              alert("Debes seleccionar un color");
+             }
+            }else{
+              alert("Debes seleccionar un tamaño");
+            }
 	      	});
       	});
 
