@@ -300,11 +300,13 @@ def Sorteos(request,sorteo_id):
     if request.method=="POST":
         form = ParticipanteForm(request.POST)
         if request.user:
-            participante = Participantes.objects.create(user=request.user,sorteo=sorteo)
+            if not Participantes.objects.filter(sorteo=sorteo,user=user).exists():
+                participante = Participantes.objects.create(user=request.user,sorteo=sorteo)
         elif form.is_valid():
             participante = form.save(commit=False)
             participante.set_sorteo(sorteo)
-            participante.save()
+            if not Participantes.objects.filter(sorteo=sorteo,email=participante.get_email())
+                participante.save()
         return HttpResponseRedirect(reverse('gracias',kwargs={"participante_id":participante.id}))
     else:
         form = ParticipanteForm()
