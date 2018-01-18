@@ -50,11 +50,12 @@ active
                         <tbody>
                         {% for inscripto in inscriptos %}
                         <tr>
-                            <td><a href="#">{{inscripto.get_nombre}}</a></td>
+                            <td>{{inscripto.get_nombre}}</td>
                             <td>{{inscripto.get_email}}</td>
-                            <th>{{inscripto.get_dni}}</th>
+                            <th>{% if inscripto.get_dni %}{% else %}S/D{% endif %}</th>
                             <th>{{inscripto.get_fecha_inscripcion}}</th>
-                            <th>{{inscripto.get_user}}</th>
+                            <th>{% if inscripto.get_user %} Si {%else %} No {% endif %}</th>
+                            {{inscripto.es_ganador}}
                             {% if inscripto.es_ganador %}
                             <th><i class="fa fa-check fa-2x"></i></th>
                             {% else %}

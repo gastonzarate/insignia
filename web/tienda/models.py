@@ -497,7 +497,7 @@ class Participantes(models.Model):
     user= models.ForeignKey(MyUser,blank=True,null=True)
     sorteo= models.ForeignKey(Sorteo)
     fecha_inscripto= models.DateField(auto_now_add=True)
-    es_ganador=models.BooleanField(default=False)
+    es_ganador=models.BooleanField()
 
     def get_nombre(self):
         return self.nombre if self.nombre else self.user.get_full_name()
@@ -514,9 +514,20 @@ class Participantes(models.Model):
     def get_sorteo(self):
         return self.sorteo
 
+    def set_es_ganador(self, bool):
+        self.es_ganador = bool
+
     def get_user(self):
         return self.user
 
     def set_sorteo(self,sorteo):
         self.sorteo=sorteo
 
+    def get_fecha_inscripcion(self):
+        return "%i/%i/%i" % (self.fecha_inscripto.day, self.fecha_inscripto.month, self.fecha_inscripto.year)
+
+    def get_es_user(self):
+        if self.user:
+            return True
+        else:
+            return False
