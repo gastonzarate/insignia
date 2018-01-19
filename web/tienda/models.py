@@ -412,13 +412,20 @@ class CarritoCompra(models.Model):
     def get_estado(self):
         return self.estado
 
-    def get_total(self):
+    def get_total_con_envio(self):
         detalles = self.get_detalle()
         total = 0
         for detalle in detalles:
             total += detalle.get_subtotal()
         if self.envio:
-            total-=self.get_costo_envio()
+            total+=self.get_costo_envio()
+        return total
+
+    def get_total(self):
+        detalles = self.get_detalle()
+        total = 0
+        for detalle in detalles:
+            total += detalle.get_subtotal()
         return total
 
     def get_fecha_compra(self):
