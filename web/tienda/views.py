@@ -11,6 +11,12 @@ from django.shortcuts import get_object_or_404
 from home.views import suscribir
 import mercadopago
 
+def DetalleVenta(request,venta_id):
+    return render(request,'admin_detalle_venta.html',{"venta":CarritoCompra.objects.get(id=venta_id)})
+
+def Ventas(request):
+    return render(request,'admin_ventas.html',{'compras':CarritoCompra.objects.all().order_by("-fecha_compra")})
+
 
 def CambiarImagenPrincipal(request):
     template_name = 'admin_cambiar_index.html'
@@ -316,6 +322,21 @@ def CheckoutView(request):
 def Direccion(request):
     template_name = 'tienda_checkout_direccion.html'
     user = request.user
+    
+    oferta1=""
+    oferta2=""
+    if len(Prenda.objects.all())>=2:
+        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+    
+    exito = False
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+    
     if request.method=='POST':
         form_envio=EnvioForm(request.POST)
         if form_envio.is_valid():
@@ -332,11 +353,27 @@ def Direccion(request):
         else:
             form_envio = EnvioForm(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
                 'celular':user.get_cel(),'email':user.get_email()})
-    return render(request,template_name=template_name,context={'form_envio':form_envio})
+    return render(request,template_name=template_name,context={'form_envio':form_envio, 'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
 
 
 def Pago(request):
     user = request.user
+    
+    oferta1=""
+    oferta2=""
+    if len(Prenda.objects.all())>=2:
+        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+    
+    exito = False
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+  
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
     compra.verificar_compra()
     code = None
@@ -370,7 +407,9 @@ def Pago(request):
             description = notificacion_pago(code)
 
     return render(request,'tienda_checkout_pago.html',{'code':code,'description':description,
-                                            'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP')})
+                                            'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP'),
+                                            'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
 
 def notificacion_pago(id):
     opciones ={
@@ -416,7 +455,23 @@ def notificacion_pago(id):
 
 def Listo(request,compra_id):
     compra = CarritoCompra.objects.get(id=compra_id)
-    return render(request,'tienda_checkout_listo.html',{'compra':compra})
+    oferta1=""
+    oferta2=""
+    if len(Prenda.objects.all())>=2:
+        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+    
+    exito = False
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+  
+    return render(request,'tienda_checkout_listo.html',{'compra':compra,
+                                            'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
 
 
 def AgregarCarrito(request):

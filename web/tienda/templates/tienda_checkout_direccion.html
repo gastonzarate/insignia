@@ -101,14 +101,18 @@
               <section class="widget widget-order-summary">
                 <h3 class="widget-title">Resumen de compra</h3>
                 <table class="table">
+                  {% for detalle in carritocompra.get_detalle %}
                   <tr>
-                    <td>Subtotal</td>
-                    <td class="text-medium">$289.68</td>
+                    <td>{{detalle.get_ejemplar.get_nombre}} <small>({{detalle.get_cantidad}})</small></td>
+                    <td class="text-medium">${{detalle.get_subtotal}}</td>
                   </tr>
+                  {%endfor%}
+                  {% if carritocompra.get_envio%}
                   <tr>
-                    <td>Envio:</td>
-                    <td class="text-medium">$22.50</td>
+                    <td>Envio</td>
+                    <td class="text-medium">$270</td>
                   </tr>
+                  {%endif%}
                   <tr>
                     <td></td>
                     <td class="text-lg text-medium">$315.60</td>

@@ -58,6 +58,15 @@
                     </li>
                     {% endblock %}
                     {% block menu_productos %}
+                    <li class="{% block ventas %} {% endblock %}">
+                        <a  href="{% url 'tienda_admin_ventas' %}">
+                            <i class="fa fa-doc"></i>
+                            <span class="nav-label">Ventas</span>
+                        </a>
+                    </li>
+                    {% endblock %}
+                    
+                    {% block menu_productos %}
                     <li class="{% block productos %} {% endblock %}">
                         <a  href="{% url 'tienda_admin_productos' %}">
                             <i class="fa fa-shopping-cart"></i>
