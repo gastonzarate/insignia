@@ -364,6 +364,9 @@ class DetalleCarrito(models.Model):
     def get_precio(self):
         return self.precio if self.precio else self.get_ejemplar().get_precio()
 
+    def comprobar_stock(self):
+        pass
+
 
 class Provincia(models.Model):
     nombre = models.CharField(max_length=50)
