@@ -30,7 +30,7 @@
             		4. Listo
             	</a>
 
-            	<a href="#">
+            	<a href="{% if carritocompra.get_envio%}{%url 'checkout_pago'%}{%else%}#{%endif%}">
             		<span class="angle"></span>
             		3. Pago
             	</a>
