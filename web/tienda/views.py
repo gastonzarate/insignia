@@ -1,5 +1,6 @@
 from random import shuffle, random, randint
 
+from django.core.serializers import json
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
@@ -276,6 +277,7 @@ def AdminNuevoProducto(request):
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
 
 def CheckoutView(request):
+    user = request.user
     template_name = 'tienda_checkout_envio.html'
     tipo_envio = request.GET.get('tipo_envio','')
     #1 Paga el envio
@@ -293,7 +295,7 @@ def Direccion(request):
     template_name = 'tienda_checkout_direccion.html'
     user = request.user
     if request.method=='POST':
-        form_envio=FormEnvio(request.POST)
+        form_envio=EnvioForm(request.POST)
         if form_envio.is_valid():
             compra = CarritoCompra.objects.get(user=user,estado_id=1)
             compra.set_envio(form_envio.save())
@@ -301,14 +303,15 @@ def Direccion(request):
     else:
         if CarritoCompra.objects.filter(user=user,estado_id=2).exists():
             compra = CarritoCompra.objects.filter(user=user,estado_id=2).order_by("-fecha_compra").first()    
-            form_envio = FormEnvio(instance=compra.get_envio())
+            form_envio = EnvioForm(instance=compra.get_envio())
         else:
-            form_envio = FormEnvio(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
+            form_envio = EnvioForm(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
                 'celular':user.get_cel(),'email':user.get_email()})
     return render(request,template_name=template_name,context={'form_envio':form_envio})
 
 
 def Pago(request):
+    user = request.user
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
     compra.verficar_compra()    
     if request.POST.get('token',''):
@@ -386,7 +389,7 @@ def notificacion_pago(id):
 
 def Listo(request,compra_id):
     compra = CarritoCompra.objects.get(id=compra_id)
-    return render(request,tienda_checkout_listo.html,{'compra':compra})
+    return render(request,'tienda_checkout_listo.html',{'compra':compra})
 
 
 def AgregarCarrito(request):
