@@ -286,6 +286,20 @@ def CheckoutView(request):
     user = request.user
     template_name = 'tienda_checkout_envio.html'
     tipo_envio = request.GET.get('tipo_envio','')
+    oferta1=""
+    oferta2=""
+    if len(Prenda.objects.all())>=2:
+        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+    
+    exito = False
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+    
     #1 Paga el envio
     #2 Retira en sucursal
     if tipo_envio=="1":
@@ -295,7 +309,8 @@ def CheckoutView(request):
         compra.eliminar_envio()
         return HttpResponseRedirect(reverse('checkout_pago'))
 
-    return render(request,template_name=template_name,context=None)
+    return render(request,template_name,{'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
 
 
 def Direccion(request):

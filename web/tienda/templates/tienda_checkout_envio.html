@@ -93,9 +93,15 @@
               <section class="widget widget-order-summary">
                 <h3 class="widget-title">Resumen de compra</h3>
                 <table class="table">
+                  {% for detalle in carritocompra.get_detalle %}
                   <tr>
-                    <td>Subtotal</td>
-                    <td class="text-medium">${{carritocompra.get_total}}</td>
+                    <td>{{detalle.get_ejemplar.get_nombre}} <small>({{detalle.get_cantidad}})</small></td>
+                    <td class="text-medium">${{detalle.get_subtotal}}</td>
+                  </tr>
+                  {%endfor%}
+                  <tr id="fila-envio" class="{% if not carritocompra.get_envio%} sr-only{%endif%}">
+                    <td>Envio</td>
+                    <td class="text-medium">$270</td>
                   </tr>
                   <tr>
                     <td></td>
@@ -108,6 +114,9 @@
           </div>
         </div>
       </div>
+      {% block footer %}
+          {{block.super}}
+        {% endblock %}
 
     {% endblock %}  
     {% block javascript %}
@@ -118,18 +127,25 @@
         let tipo_envio = "";
 
     		$("input[name=metodo-envio]").click(function(){
-    		//Sumo al total el costo del envio cuando selecciona la opcion envio a casa
-				if(this.id==="1"){
-					let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}};
-					tipo_envio = 1;					
-					$(".total").html("$" + total);
-				}else{
+            envio(this.id);
+        });
 
-					let total= {{carritocompra.get_total}};
-					tipo_envio = 2;					
-					$(".total").html("$" + total);
-				}
-    		});
+        function envio(id){
+          //Sumo al total el costo del envio cuando selecciona la opcion envio a casa
+        if(id==="1"){
+          let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}};
+          tipo_envio = 1;         
+          $(".total").html("$" + total);
+          $("#fila-envio").removeClass("sr-only");
+        }else{
+
+          let total= {{carritocompra.get_total}};
+          tipo_envio = 2;         
+          $(".total").html("$" + total);
+          $("#fila-envio").addClass("sr-only");      
+        }
+
+        }
 
     		$("#btn-siguiente").click(function(){
     			siguiente_pagina();
@@ -140,7 +156,10 @@
     		});
 
     		function siguiente_pagina(){
-
+          {% if carritocompra.get_envio %}
+            location.href = "{% url 'checkout_pago' %}";
+                    
+          {%else%}
 	    			if(tipo_envio){
 
 	    			location.href = "{% url 'checkout_envio' %}" + "?tipo_envio=" + tipo_envio;
@@ -149,7 +168,7 @@
 	    				swal("Metodo de envio","Debe seleccionar un metodo de envio","warning");
 	    			}
     			};
-
+          {%endif%}
     	});
     	</script>
     {% endblock %}
