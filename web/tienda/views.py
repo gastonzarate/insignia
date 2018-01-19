@@ -274,8 +274,22 @@ def AdminNuevoProducto(request):
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
 
 def CheckoutView(request):
-    template_name = 'tienda_checkout.html'
+    template_name = 'tienda_checkout_envio.html'
     return render(request,template_name=template_name,context=None)
+
+
+def Direccion(request):
+    template_name = 'tienda_checkout_direccion.html'
+    return render(request,template_name=template_name,context=None)
+
+def Pago(request):
+    template_name = 'tienda_checkout_pago.html'
+    return render(request,template_name=template_name,context=None)
+
+def Listo(request):
+    template_name = 'tienda_checkout_listo.html'
+    return render(request,template_name=template_name,context=None)
+
 
 
 def AgregarCarrito(request):

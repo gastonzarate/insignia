@@ -89,5 +89,166 @@
       "nombre":"Finalizado"
     },
     "pk":2
-  }
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Cordoba"
+    },
+    "pk":1
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Buenos Aires"
+    },
+    "pk":2
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Catamarca"
+    },
+    "pk":3
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Chaco"
+    },
+    "pk":4
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Chubut"
+    },
+    "pk":5
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Corrientes"
+    },
+    "pk":6
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Entre Ríos"
+    },
+    "pk":7
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Jujuy"
+    },
+    "pk":8
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"La Pampa"
+    },
+    "pk":9
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"La Rioja"
+    },
+    "pk":10
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Mendoza"
+    },
+    "pk":11
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Misiones"
+    },
+    "pk":12
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Neuquén"
+    },
+    "pk":13
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Río Negro"
+    },
+    "pk":14
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Salta"
+    },
+    "pk":15
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"San Juan"
+    },
+    "pk":16
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"San Luis"
+    },
+    "pk":17
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Santa Cruz"
+    },
+    "pk":18
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Santa Fe"
+    },
+    "pk":19
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Santiago del Estero"
+    },
+    "pk":20
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Tierra del Fuego"
+    },
+    "pk":21
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Tucumán"
+    },
+    "pk":22
+  },
+  {
+    "model":"tienda.provincia",
+    "fields":{
+      "nombre":"Formosa"
+    },
+    "pk":23
+  },
 ]

@@ -352,11 +352,27 @@ class DetalleCarrito(models.Model):
     def get_precio(self):
         return self.precio if self.precio else self.get_ejemplar().get_precio()
 
+
+class Provincia(models.Model):
+    nombre = models.CharField(max_length=50)
+
+
+class Envio(models.Model):
+    nombre = models.CharField(max_length=256)
+    apellido = models.CharField(max_length=256)
+    email = models.EmailField(max_length=256)
+    celular = models.CharField(max_length=20)
+    provincia = models.ForeignKey(Provincia)
+    localidad = models.CharField(max_length=256)
+    direccion = models.CharField(max_length=256)
+    codigo_postal = models.CharField(max_length=10)
+
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
     estado = models.ForeignKey('EstadoCarrito',default=1)
     fecha_compra = models.DateField(null=True,blank=True)
     fecha_creacion= models.DateField(auto_now_add=True)
+    envio = models.ForeignKey(Envio, blank=True,null=True)
 
     def get_detalle(self):
         return DetalleCarrito.objects.filter(carrito_compra=self)
