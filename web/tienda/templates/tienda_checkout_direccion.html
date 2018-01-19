@@ -129,6 +129,10 @@
       <script>
         $(document).ready(function(){
 
+          {% if provincia %}
+          $("#id_provincia").val({{provincia.id}});
+          {% endif %}
+          
         $("#pago").click(function(){
           siguiente_pagina();
         });
@@ -136,6 +140,8 @@
         function siguiente_pagina(){
           $('#btn-siguiente').trigger('click');
           };
+
+
 
       });
       </script>

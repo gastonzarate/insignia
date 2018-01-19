@@ -390,6 +390,9 @@ class Envio(models.Model):
     direccion = models.CharField(max_length=256)
     codigo_postal = models.CharField(max_length=10)
 
+    def get_provincia(self):
+        return self.provincia
+
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
     estado = models.ForeignKey('EstadoCarrito',default=1)
