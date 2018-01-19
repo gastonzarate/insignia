@@ -88,6 +88,11 @@ class Ejemplar(models.Model):
             self.estado_id=2
         self.save()
 
+    def vender(self,cantidad):
+        self.cantidad-= cantidad
+        self.save()
+        self.verificar_estado()
+
     def get_prenda(self):
         return self.prenda
 
@@ -337,6 +342,13 @@ class DetalleCarrito(models.Model):
     def get_ejemplar(self):
         return self.ejemplar
 
+    def vender(self):
+        self.precio = self.ejemplar.get_precio()
+        self.decuento = self.ejemplar.get_descuento()
+        self.save()
+        self.ejemplar.vender(self.cantidad)
+
+
     def get_carrito_compra(self):
         return self.carrito_compra
 
@@ -391,12 +403,35 @@ class CarritoCompra(models.Model):
         total = 0
         for detalle in detalles:
             total += detalle.get_subtotal()
+        if self.envio:
+            total-=self.get_costo_envio()
         return total
 
     def get_fecha_compra(self):
         return self.fecha_compra
 
+    def set_envio(self,envio):
+        if self.envio:
+            self.envio.delete()
+        self.envio = envio
+        self.save()
 
+    def get_envio(self):
+        return self.envio 
+
+    def eliminar_envio(self):
+        if self.envio:
+            self.envio.delete()
+            self.save()   
+
+    def get_costo_envio(self):
+        return 270
+
+    def compra(self):
+        for detalle in self.get_detalle():
+            ejemplar.vender()
+        self.estado_id=2
+        self.save()
 
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
