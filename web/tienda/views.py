@@ -283,7 +283,8 @@ def CheckoutView(request):
     if tipo_envio=="1":
         return HttpResponseRedirect(reverse('checkout_direccion'))
     else:
-        request.user.get_carrito_compra().eliminar_envio()
+        compra =CarritoCompra.objects.get(user=user,estado_id=1)
+        compra.eliminar_envio()
         return HttpResponseRedirect(reverse('checkout_pago'))
     return render(request,template_name=template_name,context=None)
 

@@ -433,6 +433,12 @@ class CarritoCompra(models.Model):
         self.estado_id=2
         self.save()
 
+    def verificar_compra(self):
+        for detalle in self.get_detalle():
+            if detalle.comprobar_stock():
+                pass
+
+
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
 
