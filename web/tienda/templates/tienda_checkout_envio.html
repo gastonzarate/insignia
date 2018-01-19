@@ -102,7 +102,7 @@
     		$("input[name=metodo-envio]").click(function(){
     		//Sumo al total el costo del envio cuando selecciona la opcion envio a casa
 				if(this.id==="1"){
-					let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}};
+					let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}}	;
 					tipo_envio = 1;					
 					$(".total").html("$" + total);
 				}else{
