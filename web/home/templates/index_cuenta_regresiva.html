@@ -1,0 +1,100 @@
+{% load staticfiles %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Insignia | Cuenta regresiva
+    </title>
+    <!-- SEO Meta Tags-->
+    <meta name="description" content="Insignia">
+    <meta name="keywords" content="shop, e-commerce, modern, flat style, responsive, online store, business, mobile, blog, bootstrap 4, html5, css3, jquery, js, gallery, slider, touch, creative, clean">
+    <meta name="author" content="Rokaux">
+    <!-- Mobile Specific Meta Tag-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Favicon and Apple Icons-->
+    <link rel="icon" type="image/x-icon" href="{% static 'common/img/favicon.ico' %}">
+    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}">
+    <link rel="apple-touch-icon" href="{% static 'common/img/touch-icon-iphone.png' %}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static 'common/img/touch-icon-ipad.png' %}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'common/img/touch-icon-iphone-retina.png' %}">
+    <link rel="apple-touch-icon" sizes="167x167" href="{% static 'common/img/touch-icon-ipad-retina.png' %}">
+    <!-- Vendor Styles including: Bootstrap, Font Icons, Plugins, etc.-->
+    <link rel="stylesheet" media="screen" href="{% static 'common/css/vendor.min.css' %}">
+    <!-- Main Template Styles-->
+    <link id="mainStyles" rel="stylesheet" media="screen" href="{% static 'common/css/styles.css' %}">
+    <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+
+    <!-- Modernizr-->
+    <script src="{% static 'common/js/modernizr.min.js' %}"></script>
+  </head>
+  <!-- Body-->
+  <body>
+  
+    
+    <!-- Off-Canvas Wrapper-->
+    <div class="offcanvas-wrapper">
+      <!-- Page Content-->
+      <div class="row no-gutters">
+        <div class="col-md-6 fh-section" style="background-image: url({{sorteo.get_foto}});"><span class="overlay" style="background-color: #374250; opacity: .85;"></span>
+          <div class="d-flex flex-column fh-section py-5 px-3 justify-content-between">
+            <div class="w-100 text-center">
+              <div class="d-inline-block mb-5" style="width: 129px;"><img class="d-block" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Insignia"></div>
+              <h1 class="text-white text-normal mb-2">¡Falta poco!</h1>
+              <h5 class="text-white text-normal opacity-80 mb-4">Suscribite y recibí increibles promos de inauguración</h5>
+              <div class="countdown countdown-inverse" data-date-time="01/22/2018 12:00:00">
+                <div class="item">
+                  <div class="days">00</div><span class="days_ref">Dias</span>
+                </div>
+                <div class="item">
+                  <div class="hours">00</div><span class="hours_ref">Horas</span>
+                </div>
+                <div class="item">
+                  <div class="minutes">00</div><span class="minutes_ref">Minutos</span>
+                </div>
+                <div class="item">
+                  <div class="seconds">00</div><span class="seconds_ref">Segundos</span>
+                </div>
+              </div>
+              <div class="pt-3 hidden-md-up"><a class="btn btn-primary scroll-to" href="#notify"><i class="icon-bell"></i>&nbsp;Suscribirse!</a></div>
+            </div>
+            <div class="w-100 text-center">
+              <p class="text-white mb-2"><a href="whatsapp://send?phone=+5493518000494&text=Hola%20,%20quiero%20hacer%20una%20consulta" class="navi-link-light">+54 9 351 800-0494</a></p><a class="navi-link-light" href="mailto:soyinsginia@gmail.com">soyinsiginia@gmail.com</a>
+              <div class="pt-3"><a class="social-button shape-circle sb-facebook sb-light-skin" href="https://www.facebook.com/insigniacloth"><i class="socicon-facebook"></i></a><a class="social-button shape-circle sb-instagram sb-light-skin" href="https://www.instagram.com/insigniacloth/"><i class="socicon-instagram"></i></a></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 fh-section" id="notify" data-offset-top="-1">
+          <div class="d-flex flex-column fh-section py-5 px-3 justify-content-center align-items-center">
+            <div class="text-center" style="max-width: 500px;">
+              <div class="h1 text-normal mb-2">
+              <h5 class="text-normal text-muted mb-4">¡Ingresa tu email y recibí las promociones exclusivas!</h5>
+              <form action="." method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                  {{form.email}}
+                </div>
+                <button class="btn btn-primary" type="submit"></i>&nbsp;¡Listo!</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Back To Top Button--><a class="scroll-to-top-btn" href="#"><i class="icon-arrow-up"></i></a>
+    <!-- Backdrop-->
+    <div class="site-backdrop"></div>
+    <!-- JavaScript (jQuery) libraries, plugins and custom scripts-->
+    <script src="{% static 'common/js/vendor.min.js' %}"></script>
+    <script src="{% static 'common/js/scripts.min.js' %}"></script>
+    <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+
+    <script>
+        $(document).ready(function(){
+              {% if exito %}
+                  swal("Suscripcion inauguracion","Felicidades, te has registrado exitosamente.","success");
+              {% endif %}
+        });
+   
+    </script>
+  </body>
+</html>
