@@ -314,6 +314,8 @@ def Pago(request):
     user = request.user
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
     compra.verificar_compra()
+    code = None
+    description = None
     if request.POST.get('token',''):
         mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
         dic = {
