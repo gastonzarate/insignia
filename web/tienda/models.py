@@ -434,6 +434,7 @@ class CarritoCompra(models.Model):
         self.save()
 
     def verificar_compra(self):
+        error = False
         for detalle in self.get_detalle():
             if detalle.comprobar_stock():
                 pass
