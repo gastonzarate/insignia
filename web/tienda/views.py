@@ -322,7 +322,7 @@ def CheckoutView(request):
 def Direccion(request):
     template_name = 'tienda_checkout_direccion.html'
     user = request.user
-    
+
     oferta1=""
     oferta2=""
     if len(Prenda.objects.all())>=2:
@@ -337,6 +337,7 @@ def Direccion(request):
     else:
         form = NewsletterForm()
     
+    provincia = None
     if request.method=='POST':
         form_envio=EnvioForm(request.POST)
         if form_envio.is_valid():
@@ -347,14 +348,19 @@ def Direccion(request):
         if CarritoCompra.objects.filter(user=user,estado_id=1).exists():
             compra = CarritoCompra.objects.get(user=user,estado_id=1)    
             form_envio = EnvioForm(instance=compra.get_envio())
-        if CarritoCompra.objects.filter(user=user,estado_id=2).exists():
+            provincia = compra.get_envio().get_provincia()
+
+        elif CarritoCompra.objects.filter(user=user,estado_id=2).exists():
             compra = CarritoCompra.objects.filter(user=user,estado_id=2).order_by("-fecha_compra").first()    
             form_envio = EnvioForm(instance=compra.get_envio())
+            provincia = compra.get_envio().get_provincia()
+
         else:
             form_envio = EnvioForm(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
                 'celular':user.get_cel(),'email':user.get_email()})
     return render(request,template_name=template_name,context={'form_envio':form_envio, 'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
+                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form,'provincia':provincia})
+
 
 
 def Pago(request):

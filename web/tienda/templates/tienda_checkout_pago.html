@@ -1,4 +1,5 @@
 {% extends 'index.html' %}
+{% load staticfiles %}
 {% block contenido%}
     <!-- Off-Canvas Wrapper-->
     <div class="offcanvas-wrapper">
@@ -24,81 +25,55 @@
           <!-- Checkout Adress-->
           <div class="col-xl-9 col-lg-8">
             <div class="checkout-steps"><a href="#">4. Listo</a><a href="#" class="active"><span class="angle"></span>3. Pago</a><a id="direccion" class="completed" href="#"><span class="step-indicator icon-circle-check"></span>2. Direccion</a><a class="completed" href="{% url 'checkout_envio' %}"><span class="angle"></span><span class="step-indicator icon-circle-check"></span>1. Envío</a></div>
-            <h4>Choose Payment Method</h4>
+            <h4>Finaliza tu compra</h4>
             <hr class="padding-bottom-1x">
             <div class="accordion" id="accordion" role="tablist">
               <div class="card">
                 <div class="card-header" role="tab">
-                  <h6><a href="#card" data-toggle="collapse" data-parent="#accordion"><i class="icon-columns"></i>Pay with Credit Card</a></h6>
+                  <h6><a href="#card" data-toggle="collapse" data-parent="#accordion"><i class="icon-columns"></i>Pagar con tarjeta de credito o debito</a></h6>
                 </div>
                 <div class="collapse show" id="card" role="tabpanel">
                   <div class="card-body">
-                    <p>We accept following credit cards:&nbsp;<img class="d-inline-block align-middle" src="img/credit-cards.png" style="width: 120px;" alt="Cerdit Cards"></p>
-                    <div class="card-wrapper"></div>
-                    <form class="interactive-credit-card row">
+                    <form role="form" id="pay" name="pay" method="post" action="" class="interactive-credit-card row">
+                      {% csrf_token %}
+                      {% include 'home_form_errors.html' %}
+                      {% if code %}
+                      <div class="alert alert-danger alert-dismissable "><button aria-hidden="true" data-dimiss="alert" class="close" type="button">x</button>{{description}} <a class="alert-link" href="#">{{code}}</a></div>
+                      {% endif %}
                       <div class="form-group col-sm-6">
-                        <input class="form-control" type="text" name="number" placeholder="Card Number" required>
+                        <input id="cardNumber" data-checkout="cardNumber" maxlength="16" class="form-control" type="text" placeholder="Numero de tarjeta" required>
                       </div>
                       <div class="form-group col-sm-6">
-                        <input class="form-control" type="text" name="name" placeholder="Full Name" required>
+                        <input id="cardholderName" data-checkout="cardholderName" maxlength="255" class="form-control" type="text" placeholder="Nombre Completo" required>
                       </div>
-                      <div class="form-group col-sm-3">
-                        <input class="form-control" type="text" name="expiry" placeholder="MM/YY" required>
+                      <div class="form-group col-sm-4">
+                        <input id="cardExpirationMonth" data-checkout="cardExpirationMonth" maxlength="2" class="form-control" type="text" placeholder="Mes de vencimiento" required>
                       </div>
-                      <div class="form-group col-sm-3">
-                        <input class="form-control" type="text" name="cvc" placeholder="CVC" required>
+                      <div class="form-group col-sm-4">
+                        <input id="cardExpirationYear" data-checkout="cardExpirationYear" maxlength="4" class="form-control" type="text" placeholder="Año de vencimiento" required>
                       </div>
-                      <div class="col-sm-6">
-                        <button class="btn btn-outline-primary btn-block margin-top-none" type="submit">Submit</button>
+                      <div class="form-group col-sm-4">
+                        <input id="securityCode" data-checkout="securityCode" maxlength="3" class="form-control" type="text" placeholder="Codigo de seguridad" required>
+                      </div>
+                      <div class="form-group col-sm-4">
+                        <select id="docType" data-checkout="docType" class="form-control" placeholder="Tipo de DNI" required> </select>
+                      </div>
+                      <div class="form-group col-sm-4">
+                        <input id="docNumber" data-checkout="docNumber" maxlength="20" class="form-control" type="text" placeholder="DNI" required>
+                      </div>
+                        <input id="email" type="hidden" value="{{user.get_email}}" class="form-control" name="email" required>
+                      <div class="col-sm-4 ">
+                        <button class="btn btn-outline-primary btn-block margin-top-none" type="submit">Comprar</button>
                       </div>
                     </form>
                   </div>
                 </div>
               </div>
-              <div class="card">
-                <div class="card-header" role="tab">
-                  <h6><a class="collapsed" href="#paypal" data-toggle="collapse" data-parent="#accordion"><i class="socicon-paypal"></i>Pay with PayPal</a></h6>
-                </div>
-                <div class="collapse" id="paypal" role="tabpanel">
-                  <div class="card-body">
-                    <p>PayPal - the safer, easier way to pay</p>
-                    <form class="row" method="post">
-                      <div class="col-sm-6">
-                        <div class="form-group">
-                          <input class="form-control" type="email" placeholder="E-mail" required>
-                        </div>
-                      </div>
-                      <div class="col-sm-6">
-                        <div class="form-group">
-                          <input class="form-control" type="password" placeholder="Password" required>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="d-flex flex-wrap justify-content-between align-items-center"><a class="navi-link" href="#">Forgot password?</a>
-                          <button class="btn btn-outline-primary margin-top-none" type="submit">Log In</button>
-                        </div>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-              </div>
-              <div class="card">
-                <div class="card-header" role="tab">
-                  <h6><a class="collapsed" href="#points" data-toggle="collapse" data-parent="#accordion"><i class="icon-medal"></i>Redeem Reward Points</a></h6>
-                </div>
-                <div class="collapse" id="points" role="tabpanel">
-                  <div class="card-body">
-                    <p>You currently have<span class="text-medium"> 290</span> Reward Points to spend.</p>
-                    <label class="custom-control custom-checkbox d-block">
-                      <input class="custom-control-input" type="checkbox"><span class="custom-control-indicator"></span><span class="custom-control-description">Use my Reward Points to pay for this order.</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
+            
+              
             </div>
             <div class="checkout-footer margin-top-1x">
-              <div class="column"><a class="btn btn-outline-secondary" href="checkout-shipping.html"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Back</span></a></div>
-              <div class="column"><a class="btn btn-primary" href="checkout-review.html"><span class="hidden-xs-down">Continue&nbsp;</span><i class="icon-arrow-right"></i></a></div>
+              <div class="column"><a id="volver" class="btn btn-outline-secondary" href="#"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Volver</span></a></div>
             </div>
           </div>
           <!-- Sidebar          -->
@@ -128,55 +103,118 @@
                 </table>
               </section>
               <!-- Featured Products Widget-->
-              <section class="widget widget-featured-products">
-                <h3 class="widget-title">Recently Viewed</h3>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/01.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Oakley Kickback</a></h4><span class="entry-meta">$155.00</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/02.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Top-Sider Fathom</a></h4><span class="entry-meta">$90.00</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/03.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Vented Straw Fedora</a></h4><span class="entry-meta">$49.50</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/04.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Big Wordmark Tote</a></h4><span class="entry-meta">$29.99</span>
-                  </div>
-                </div>
-              </section>
-              <!-- Promo Banner-->
-              <section class="promo-box" style="background-image: url(img/banners/02.jpg);"><span class="overlay-dark" style="opacity: .4;"></span>
-                <div class="promo-box-content text-center padding-top-2x padding-bottom-2x">
-                  <h4 class="text-light text-thin text-shadow">New Collection of</h4>
-                  <h3 class="text-bold text-light text-shadow">Sunglasses</h3><a class="btn btn-outline-white btn-sm" href="shop-grid-ls.html">Shop Now</a>
-                </div>
-              </section>
+              
+              
             </aside>
           </div>
         </div>
       </div>
+      {% block footer %}
+          {{block.super}}
+        {% endblock %}
 
       {% endblock %}
        {% block javascript %}
+       <!--Mercado Pago-->
+       <script src="https://secure.mlstatic.com/sdk/javascript/v1/mercadopago.js"></script>
+
+       <script>
+         Mercadopago.setPublishableKey("{{PUBLIC_KEY_MP}}");
+         Mercadopago.getIdentificationTypes();
+      </script>
+      <script>
+      function addEvent(el, eventName, handler){
+         if (el.addEventListener) {
+                el.addEventListener(eventName, handler);
+         } else {
+             el.attachEvent('on' + eventName, function(){
+               handler.call(el);
+             });
+         }
+      };
+
+      function getBin() {
+         var ccNumber = document.querySelector('input[data-checkout="cardNumber"]');
+         return ccNumber.value.replace(/[ .-]/g, '').slice(0, 6);
+      };
+
+      function guessingPaymentMethod(event) {
+         var bin = getBin();
+
+         if (event.type == "keyup") {
+             if (bin.length >= 6) {
+                 Mercadopago.getPaymentMethod({
+                     "bin": bin
+                 }, setPaymentMethodInfo);
+             }
+         } else {
+             setTimeout(function() {
+                 if (bin.length >= 6) {
+                     Mercadopago.getPaymentMethod({
+                         "bin": bin
+                     }, setPaymentMethodInfo);
+                 }
+             }, 100);
+         }
+      };
+
+      function setPaymentMethodInfo(status, response) {
+         if (status == 200) {
+             // do somethings ex: show logo of the payment method
+             var form = document.querySelector('#pay');
+
+             if (document.querySelector("input[name=paymentMethodId]") == null) {
+                 var paymentMethod = document.createElement('input');
+                 paymentMethod.setAttribute('name', "paymentMethodId");
+                 paymentMethod.setAttribute('type', "hidden");
+                 paymentMethod.setAttribute('value', response[0].id);
+
+                 form.appendChild(paymentMethod);
+             } else {
+                 document.querySelector("input[name=paymentMethodId]").value = response[0].id;
+             }
+         }
+      };
+
+      addEvent(document.querySelector('input[data-checkout="cardNumber"]'), 'keyup', guessingPaymentMethod);
+      addEvent(document.querySelector('input[data-checkout="cardNumber"]'), 'change', guessingPaymentMethod);
+      </script>
+      <script>
+      doSubmit = false;
+      addEvent(document.querySelector('#pay'),'submit',doPay);
+      function doPay(event){
+         event.preventDefault();
+         if(!doSubmit){
+             var $form = document.querySelector('#pay');
+
+             Mercadopago.createToken($form, sdkResponseHandler); // The function "sdkResponseHandler" is defined below
+
+             return false;
+         }
+      };
+      </script>
+      <script>
+      function sdkResponseHandler(status, response) {
+         if (status != 200 && status != 201) {
+             alert("Verifique la informacion ingresada");
+         }else{
+
+             var form = document.querySelector('#pay');
+
+             var card = document.createElement('input');
+             card.setAttribute('name',"token");
+             card.setAttribute('type',"hidden");
+             card.setAttribute('value',response.id);
+             form.appendChild(card);
+             doSubmit=true;
+             form.submit();
+         }
+      };
+      </script>
       <script>
         $(document).ready(function(){
 
-        $("#direccion").click(function(){
+        $("#volver").click(function(){
           volver();
         });
 

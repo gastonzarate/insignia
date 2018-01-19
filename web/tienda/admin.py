@@ -2,7 +2,7 @@ from django.contrib import admin
 
 # Register your models here.
 from tienda.models import SuscriptoNewsletter, SubcategoriaRopa, CategoriaRopa, Tamaño, Color, Prenda, CarritoCompra, \
-    DetalleCarrito, Sorteo, Participantes, Ejemplar
+    DetalleCarrito, Sorteo, Participantes, Ejemplar, Envio
 
 admin.site.register(SuscriptoNewsletter)
 admin.site.register(CategoriaRopa)
@@ -15,3 +15,4 @@ admin.site.register(DetalleCarrito)
 admin.site.register(Sorteo)
 admin.site.register(Participantes)
 admin.site.register(Ejemplar)
+admin.site.register(Envio)

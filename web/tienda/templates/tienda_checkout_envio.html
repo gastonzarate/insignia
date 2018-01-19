@@ -156,19 +156,22 @@
     		});
 
     		function siguiente_pagina(){
-          {% if carritocompra.get_envio %}
-            location.href = "{% url 'checkout_pago' %}";
-                    
-          {%else%}
+          
 	    			if(tipo_envio){
 
 	    			location.href = "{% url 'checkout_envio' %}" + "?tipo_envio=" + tipo_envio;
 	    			
 	    			}else{
+	    				{% if carritocompra.get_envio %}
+            				location.href = "{% url 'checkout_direccion' %}";
+                    
+          				{%else%}
+          				
 	    				swal("Metodo de envio","Debe seleccionar un metodo de envio","warning");
+
+          				{%endif%}
 	    			}
     			};
-          {%endif%}
     	});
     	</script>
     {% endblock %}
