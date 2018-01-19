@@ -8,6 +8,8 @@ from tienda.models import *
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import get_object_or_404
 from home.views import suscribir
+import mercadopago
+
 
 def CambiarImagenPrincipal(request):
     template_name = 'admin_cambiar_index.html'
@@ -275,21 +277,115 @@ def AdminNuevoProducto(request):
 
 def CheckoutView(request):
     template_name = 'tienda_checkout_envio.html'
+    tipo_envio = request.GET.get('tipo_envio','')
+    #1 Paga el envio
+    #2 Retira en sucursal
+    if tipo_envio=="1":
+        return HttpResponseRedirect(reverse('checkout_direccion'))
+    else:
+        request.user.get_carrito_compra().eliminar_envio()
+        return HttpResponseRedirect(reverse('checkout_pago'))
     return render(request,template_name=template_name,context=None)
 
 
 def Direccion(request):
     template_name = 'tienda_checkout_direccion.html'
-    return render(request,template_name=template_name,context=None)
+    user = request.user
+    if request.method=='POST':
+        form_envio=FormEnvio(request.POST)
+        if form_envio.is_valid():
+            compra = CarritoCompra.objects.get(user=user,estado_id=1)
+            compra.set_envio(form_envio.save())
+            return HttpResponseRedirect(reverse('checkout_pago'))
+    else:
+        if CarritoCompra.objects.filter(user=user,estado_id=2).exists():
+            compra = CarritoCompra.objects.filter(user=user,estado_id=2).order_by("-fecha_compra").first()    
+            form_envio = FormEnvio(instance=compra.get_envio())
+        else:
+            form_envio = FormEnvio(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
+                'celular':user.get_cel(),'email':user.get_email()})
+    return render(request,template_name=template_name,context={'form_envio':form_envio})
+
 
 def Pago(request):
-    template_name = 'tienda_checkout_pago.html'
-    return render(request,template_name=template_name,context=None)
+    compra = CarritoCompra.objects.get(user=user,estado_id=1)
+    compra.verficar_compra()    
+    if request.POST.get('token',''):
+        mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
+        dic = {
+            "transaction_amount": compra.get_total(),
+            "token": "%s" %request.POST.get('token',''),
+            "installments": 1,
+            "description": "Compra de indumentaria Insignia",
+            "payment_method_id": request.POST.get('paymentMethodId',''),
+            "payer": {
+                "email": request.POST.get("email")
+            },
+            "external_reference": compra.id,
+            "statement_descriptor": "Compra de productos Insignia",
+        }
+        payment = mp.post("/v1/payments", dic )
+        json.dumps(payment, indent=4)
 
-def Listo(request):
-    template_name = 'tienda_checkout_listo.html'
-    return render(request,template_name=template_name,context=None)
+        if payment['status'] == 201:
+            if payment['response']['status'] == 'approved':
+                compra.pagar()
+                return HttpResponseRedirect(reverse('checkout_listo',kwargs={"compra_id":compra.id}))
+            else:
+                description = payment['response']['status']
+                code = 201
+        else:
+            code = payment['response']['cause'][0]['code']
+            description = notificacion_pago(code)
 
+    return render(request,'tienda_checkout_pago.html',{'code':code,'description':description,
+                                            'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP')})
+
+def notificacion_pago(id):
+    opciones ={
+        1:"Campos incorrectos.",
+        2001:"Ya se publicó la misma solicitud en el último minuto.",
+        2004:"Mercado Pago no se encuentra disponible.",
+        2010:"Tarjeta no encontrada.",
+        2017:"Cantidad de transaccion no valida.",
+        2018:"La acción solicitada no es válida para el estado de pago actual.",
+        2022:"Ha excedido el número máximo de reembolsos por este pago.",
+        2024:"Pago demasiado viejo para ser reembolsado.",
+        2025:"Tipo de operación no permitida ser reembolsada.",
+        2027:"La acción solicitada no es válida para el tipo de método de pago actual.",
+        2029:"Pago sin movimientos.",
+        2030:"No dispone de suficiente dinero.",
+        2031:"No dispone de suficiente dinero disponible.",
+        2035:"Campos no validos.",
+        2040:"El correo electrónico no existe.",
+        3000:"Debe proporcionar el nombre que figura en la tarjeta.",
+        3006:"Numero de tarjeta invalido.",
+        3009:"Pago no autorizado.",
+        3010:"Tarjeta no encontrada en la lista blanca.",
+        3012:"Codigo de seguridad invalido.",
+        3013:"Debe ingresar un codigo de seguridad.",
+        3015:"Numero de tarjeta invalido, demasiado corto.",
+        3016:"Numero de tarjeta invalido.",
+        3018:"Debe ingresar un mes de vencimiento.",
+        3019:"Debe ingresar un año de vencimiento valido.",
+        3020:"Debe ingresar el nombre que figura en la tarjeta.",
+        3021:"Debe ingresar un numero de documento.",
+        3022:"Debe ingresar un numero de documento.",
+        3029:"Mes de vencimiento no valido.",
+        3030:"Año de vencimiento no valido.",
+        4002:"Monto no valido.",
+        4023:"Monto no valido.",
+        4037:"Monto no valido.",
+        4050:"Debe ingresar un email valido.",
+        4051:"El email no puede superar los 254 caracteres."
+    }
+    return opciones.get(id,"No se pudo realizar el pago, tarjeta no valida.")
+
+
+
+def Listo(request,compra_id):
+    compra = CarritoCompra.objects.get(id=compra_id)
+    return render(request,tienda_checkout_listo.html,{'compra':compra})
 
 
 def AgregarCarrito(request):
