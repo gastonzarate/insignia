@@ -23,20 +23,22 @@
         <div class="row">
           <!-- Checkout Adress-->
           <div class="col-xl-9 col-lg-8">
-            <div class="checkout-steps"><a href="#">4. Listo</a><a href="{% url 'checkout_pago' %}"><span class="angle"></span>3. Pago</a><a class="active" href="#"><span class="angle"></span>2. Direccion</a><a class="completed" href="{% url 'checkout_envio' %}"><span class="angle"></span><span class="step-indicator icon-circle-check"></span>1. Envío</a></div>
+            <div class="checkout-steps"><a href="#">4. Listo</a><a id="pago" href="#"><span class="angle"></span>3. Pago</a><a class="active" href="#"><span class="angle"></span>2. Direccion</a><a class="completed" href="{% url 'checkout_envio' %}"><span class="angle"></span><span class="step-indicator icon-circle-check"></span>1. Envío</a></div>
             <h4>Direccion de envio</h4>
             <hr class="padding-bottom-1x">
+            <form id="form-direccion" method="post" action=".">
+              {% csrf_token %}
             <div class="row">
               <div class="col-sm-6">
                 <div class="form-group">
                   <label for="checkout-fn">Nombre</label>
-                  <input class="form-control" type="text" id="checkout-fn">
+                  {{form_envio.nombre}}
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="form-group">
                   <label for="checkout-ln">Apellido</label>
-                  <input class="form-control" type="text" id="checkout-ln">
+                  {{form_envio.apellido}}
                 </div>
               </div>
             </div>
@@ -44,13 +46,13 @@
               <div class="col-sm-6">
                 <div class="form-group">
                   <label for="checkout-email">E-mail</label>
-                  <input class="form-control" type="email" id="checkout-email">
+                  {{form_envio.email}}
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="form-group">
                   <label for="checkout-phone">Celular</label>
-                  <input class="form-control" type="text" id="checkout-phone">
+                  {{form_envio.celular}}
                 </div>
               </div>
             </div>
@@ -58,41 +60,38 @@
               <div class="col-sm-6">
                 <div class="form-group">
                   <label for="checkout-city">Provincia</label>
-                  <select class="form-control" id="checkout-city">
-                    <option>Elige la provincia</option>
-                    <option>Amsterdam</option>
-                    <option>Berlin</option>
-                    <option>Geneve</option>
-                    <option>New York</option>
-                    <option>Paris</option>
-                  </select>
+                  {{form_envio.provincia}}
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="form-group">
-                  <label for="checkout-zip">Codigo postal</label>
-                  <input class="form-control" type="text" id="checkout-zip">
+                  <label for="checkout-zip">Localidad</label>
+                  {{form_envio.localidad}}
                 </div>
               </div>
             </div>
             <div class="row padding-bottom-1x">
               <div class="col-sm-6">
                 <div class="form-group">
-                  <label for="checkout-address1">Calle</label>
-                  <input class="form-control" type="text" id="checkout-address1">
+                  <label for="checkout-address1">Direccion Completa (Calle, Nro, Piso, etc)</label>
+                  {{form_envio.direccion}}
                 </div>
               </div>
               <div class="col-sm-6">
                 <div class="form-group">
-                  <label for="checkout-address2">Nro</label>
-                  <input class="form-control" type="text" id="checkout-address2">
+                  <label for="checkout-address2">Codigo Postal</label>
+                  {{form_envio.codigo_postal}}
                 </div>
               </div>
             </div>
+            
             <div class="checkout-footer">
-              <div class="column"><a class="btn btn-outline-secondary" href="{% url 'carrito' %}"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Volver al carrito</span></a></div>
-              <div class="column"><a class="btn btn-primary" href="checkout-shipping.html"><span class="hidden-xs-down">Continuar&nbsp;</span><i class="icon-arrow-right"></i></a></div>
+              <div class="column"><a class="btn btn-outline-secondary" href="{% url 'checkout_envio' %}"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Atras</span></a></div>
+              <div class="column"><button id="btn-siguiente" class="btn btn-primary" type="submit"><span class="hidden-xs-down">Continuar&nbsp;</span><i class="icon-arrow-right"></i></button></div>
             </div>
+
+            </form>
+
           </div>
           <!-- Sidebar          -->
           <div class="col-xl-3 col-lg-4">
@@ -125,5 +124,21 @@
       {{block.super}}
       {% endblock %}
      {% endblock %}
+
+       {% block javascript %}
+      <script>
+        $(document).ready(function(){
+
+        $("#pago").click(function(){
+          siguiente_pagina();
+        });
+
+        function siguiente_pagina(){
+          $('#btn-siguiente').trigger('click');
+          };
+
+      });
+      </script>
+    {% endblock %}
   </body>
 </html>

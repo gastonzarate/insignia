@@ -93,7 +93,7 @@
   {
     "model":"tienda.provincia",
     "fields":{
-      "nombre":"Cordoba"
+      "nombre":"Córdoba"
     },
     "pk":1
   },
@@ -250,5 +250,5 @@
       "nombre":"Formosa"
     },
     "pk":23
-  },
+  }
 ]
