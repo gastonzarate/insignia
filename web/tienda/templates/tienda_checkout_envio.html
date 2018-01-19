@@ -101,7 +101,7 @@
                   {%endfor%}
                   <tr id="fila-envio" class="{% if not carritocompra.get_envio%} sr-only{%endif%}">
                     <td>Envio</td>
-                    <td class="text-medium">$270</td>
+                    <td class="text-medium">${{carritocompra.get_costo_envio}}</td>
                   </tr>
                   <tr>
                     <td></td>

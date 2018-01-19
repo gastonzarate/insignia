@@ -110,12 +110,12 @@
                   {% if carritocompra.get_envio%}
                   <tr>
                     <td>Envio</td>
-                    <td class="text-medium">$270</td>
+                    <td class="text-medium">${{carritocompra.get_costo_envio}}</td>
                   </tr>
                   {%endif%}
                   <tr>
                     <td></td>
-                    <td class="text-lg text-medium">$315.60</td>
+                    <td class="text-lg text-medium">${{carritocompra.get_total_con_envio}}</td>
                   </tr>
                 </table>
               </section>

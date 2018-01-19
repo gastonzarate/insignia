@@ -76,38 +76,39 @@
               <div class="column"><a id="volver" class="btn btn-outline-secondary" href="#"><i class="icon-arrow-left"></i><span class="hidden-xs-down">&nbsp;Volver</span></a></div>
             </div>
           </div>
-          <!-- Sidebar          -->
+          
           <div class="col-xl-3 col-lg-4">
             <aside class="sidebar">
               <div class="padding-top-2x hidden-lg-up"></div>
               <!-- Order Summary Widget-->
               <section class="widget widget-order-summary">
-                <h3 class="widget-title">Order Summary</h3>
+                <h3 class="widget-title">Resumen de compra</h3>
                 <table class="table">
+                  {% for detalle in carritocompra.get_detalle %}
                   <tr>
-                    <td>Cart Subtotal:</td>
-                    <td class="text-medium">$289.68</td>
+                    <td>{{detalle.get_ejemplar.get_nombre}} <small>({{detalle.get_cantidad}})</small></td>
+                    <td class="text-medium">${{detalle.get_subtotal}}</td>
                   </tr>
+                  {%endfor%}
+                  {% if carritocompra.get_envio%}
                   <tr>
-                    <td>Shipping:</td>
-                    <td class="text-medium">$22.50</td>
+                    <td>Envio</td>
+                    <td class="text-medium">${{carritocompra.get_costo_envio}}</td>
                   </tr>
-                  <tr>
-                    <td>Estimated tax:</td>
-                    <td class="text-medium">$3.42</td>
-                  </tr>
+                  {%endif%}
                   <tr>
                     <td></td>
-                    <td class="text-lg text-medium">$315.60</td>
+                    <td class="text-lg text-medium">${{carritocompra.get_total}}</td>
                   </tr>
                 </table>
               </section>
-              <!-- Featured Products Widget-->
-              
-              
+           
             </aside>
           </div>
+          
+
         </div>
+
       </div>
       {% block footer %}
           {{block.super}}
