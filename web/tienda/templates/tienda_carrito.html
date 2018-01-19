@@ -52,12 +52,8 @@
                 </td>
                 <td class="text-center">
                   <div class="count-input">
-                    <select id="{{detalle.id}}" class="form-control select-cantidad" name="select-cantidad">
-                      {% for nro in detalle.get_ejemplar.get_cantidad_range %}
-                      <option>{{forloop.counter}}</option>
-                      {% endfor %}
-                    </select>
-                  </div>
+                  {{detalle.get_cantidad}}
+                   </div>
                 </td>
                 
                 <td class="text-center text-lg text-medium">${{detalle.get_ejemplar.get_precio}}</td>
