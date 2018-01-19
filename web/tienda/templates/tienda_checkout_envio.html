@@ -25,7 +25,25 @@
         <div class="row">
           <!-- Checkout Adress-->
           <div class="col-xl-9 col-lg-8">
-            <div class="checkout-steps"><a href="#">4. Listo</a><a href="#"><span class="angle"></span>3. Pago</a><a id="#direccion" class="checkout-steps" href="{% url 'checkout_direccion' %}"><span class="angle"></span>2. Direccion</a><a class="active" href="{% url 'checkout_envio' %}"><span class="angle"></span><span class="active"></span>1. Envío</a></div>
+            <div class="checkout-steps">
+            	<a href="#">
+            		4. Listo
+            	</a>
+
+            	<a href="#">
+            		<span class="angle"></span>
+            		3. Pago
+            	</a>
+            		<a id="direccion" class="checkout-steps" href="#">
+            			<span class="angle"></span>
+            			2. Direccion
+            		</a>
+            	<a class="active" href="#">
+            		<span class="angle"></span>
+            		<span class="active"></span>
+            		1. Envío
+            	</a>
+            </div>
             <h4>Elegir metodo de envío</h4>
             <hr class="padding-bottom-1x">
             <div class="table-responsive">
@@ -64,7 +82,7 @@
               </table>
             </div>
             <div class="checkout-footer margin-top-1x">
-              <div class="column text-right"><a  class="btn btn-primary" href="#"><span id="btn-siguiente" class="hidden-xs-down">Siguiente&nbsp;</span><i class="icon-arrow-right"></i></a></div>
+              <div class="column text-right"><a  id="btn-siguiente" class="btn btn-primary" href="#"><span class="hidden-xs-down">Siguiente&nbsp;</span><i class="icon-arrow-right"></i></a></div>
             </div>
           </div>
           <!-- Sidebar          -->
@@ -102,19 +120,18 @@
     		$("input[name=metodo-envio]").click(function(){
     		//Sumo al total el costo del envio cuando selecciona la opcion envio a casa
 				if(this.id==="1"){
-					let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}}	;
+					let total = {{carritocompra.get_total}} + {{carritocompra.get_costo_envio}};
 					tipo_envio = 1;					
 					$(".total").html("$" + total);
 				}else{
 
-					let total={{carritocompra.get_total}} - {{carritocompra.get_costo_envio}};
+					let total= {{carritocompra.get_total}};
 					tipo_envio = 2;					
 					$(".total").html("$" + total);
 				}
     		});
 
     		$("#btn-siguiente").click(function(){
-    			alert("Hola");
     			siguiente_pagina();
     		});
 
@@ -129,8 +146,7 @@
 	    			location.href = "{% url 'checkout_envio' %}" + "?tipo_envio=" + tipo_envio;
 	    			
 	    			}else{
-	    				alert("Hola");
-	    				swal("Metodo de envio","Debe seleccionar un metodo de envio","success");
+	    				swal("Metodo de envio","Debe seleccionar un metodo de envio","warning");
 	    			}
     			};
 
