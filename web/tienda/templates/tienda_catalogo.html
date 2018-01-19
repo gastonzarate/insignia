@@ -42,7 +42,7 @@ active
                 </div>
               </div>
               <div class="column sr-only">
-                <div class="shop-view"><a class="grid-view active" href="shop-grid-ls.html"><span></span><span></span><span></span></a><a class="list-view" href="shop-list-ls.html"><span></span><span></span><span></span></a></div>
+                <div class="shop-view"><a class="grid-view active" href="#"><span></span><span></span><span></span></a><a class="list-view" href="#"><span></span><span></span><span></span></a></div>
               </div>
             </div>
             <!-- Products Grid-->
@@ -60,10 +60,8 @@ active
                     {%if ejemplar.get_prenda.get_descuento%}<del>${{ejemplar.get_precio}}</del>{%endif%}${{ejemplar.get_subtotal}}
                   </h4>
                   <div class="product-buttons">
-                    {% if not ejemplar.get_estado.es_stock %}
-                    <a href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">
-                      <button class="btn btn-outline-primary btn-sm">Ver más</button>
-                    </a>
+                    {% if ejemplar.get_estado.es_stock %}
+                    <a  class="btn btn-outline-primary btn-sm" href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">Ver más</a>
                     {%else%}
                       <button class="btn btn-outline-danger btn-sm" disabled>Sin Stock</button>
                     {%endif%}

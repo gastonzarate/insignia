@@ -8,6 +8,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 
 urlpatterns = [
     url(r'^tienda/catalogo/$', CatalogoView, name='catalogo'),
+    url(r'^tienda/vaciar/carrito/$', VaciarCarrito, name='vaciar_carrito'),
     url(r'^tienda/carrito/$', CarritoView, name='carrito'),
     url(r'^tienda/compras/$', login_required(Compras), name='compras'),
     url(r'^tienda/detalle/producto/(?P<prenda_id>(\d*))/$', DetalleProducto, name='detalle_producto'),

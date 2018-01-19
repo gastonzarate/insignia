@@ -34,18 +34,19 @@
               <tr>
                 <th>Producto</th>
                 <th class="text-center">Cantidad</th>
-                <th class="text-center">Subtotal</th>
+                <th class="text-center">Precio</th>
                 <th class="text-center">Descuento</th>
-                <th class="text-center"><a class="btn btn-sm btn-outline-danger" href="#">Vaciar Carrito</a></th>
+                <th class="text-center">Subtotal</th>
+                <th class="text-center"><a class="btn btn-sm btn-outline-danger" href="{%url 'vaciar_carrito'%}">Vaciar Carrito</a></th>
               </tr>
             </thead>
             <tbody>
               {% for detalle in carritocompra.get_detalle %}
               <tr class="prenda{{detalle.get_ejemplar.id}}">
                 <td>
-                  <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="{{detalle.get_ejemplar.get_foto1}}" alt="{{detalle.get_ejemplar.get_nombre}}"></a>
+                  <div class="product-item"><a class="product-thumb" href="{% url 'tienda_catalogo_ver_mas' prenda_id=detalle.get_ejemplar.get_prenda.id %}"><img src="{{detalle.get_ejemplar.get_foto1}}" alt="{{detalle.get_ejemplar.get_nombre}}"></a>
                     <div class="product-info">
-                      <h4 class="product-title"><a href="shop-single.html">{{detalle.get_ejemplar.get_nombre}}</a></h4><span><em>Talle:</em> {{detalle.get_ejemplar.get_tamaño}}</span><span><em>Color:</em>{{detalle.get_ejemplar.get_color}}</span>
+                      <h4 class="product-title"><a href="{% url 'tienda_catalogo_ver_mas' prenda_id=detalle.get_ejemplar.get_prenda.id %}">{{detalle.get_ejemplar.get_nombre}}</a></h4><span><em>Talle:</em> {{detalle.get_ejemplar.get_tamaño}}</span><span><em>Color:</em>{{detalle.get_ejemplar.get_color}}</span>
                     </div>
                   </div>
                 </td>
@@ -58,8 +59,10 @@
                     </select>
                   </div>
                 </td>
-                <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_precio}}</td>
+                
+                <td class="text-center text-lg text-medium">${{detalle.get_ejemplar.get_precio}}</td>
                 <td class="text-center text-lg text-medium">{{detalle.get_ejemplar.get_descuento}}%</td>
+                <td class="text-center text-lg text-medium">${{detalle.get_ejemplar.get_subtotal}}</td>
                 <td class="text-center"><a class="remove" name="{{detalle.get_ejemplar.id}}" href="{% url 'eliminar_detalle' detalle_id=detalle.id %}" data-toggle="tooltip" title="Eliminar"><i class="icon-cross"></i></a></td>
               </tr>
               {% endfor %}
@@ -71,11 +74,11 @@
             <form class="coupon-form" method="post">
             </form>
           </div>
-          <div class="column text-lg">Subtotal: <span class="text-medium">$289.68</span></div>
+          <div class="column text-lg">Subtotal: <span class="text-medium">${{carritocompra.get_total}}</span></div>
         </div>
         <div class="shopping-cart-footer">
           <div class="column"><a class="btn btn-outline-secondary" href="{% url 'catalogo' %}"><i class="icon-arrow-left"></i>&nbsp;Ir al catalogo</a></div>
-          <div class="column"><a class="btn btn-primary" href="{% url 'carrito' %}" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Your cart" data-toast-message="Se ha actualizado!">Actualizar Carrito</a><a class="btn btn-success" href="checkout-address.html">Finalizar</a></div>
+          <div class="column"><a class="btn btn-primary" href="{% url 'carrito' %}" data-toast data-toast-type="success" data-toast-position="topRight" data-toast-icon="icon-circle-check" data-toast-title="Your cart" data-toast-message="Se ha actualizado!">Actualizar Carrito</a><a class="btn btn-success" href="{% url 'checkout_envio' %}">Finalizar</a></div>
         </div>
         
         </div>

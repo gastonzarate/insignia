@@ -365,7 +365,12 @@ class DetalleCarrito(models.Model):
         return self.precio if self.precio else self.get_ejemplar().get_precio()
 
     def comprobar_stock(self):
-        pass
+        if self.ejemplar.get_estado().id ==3 or self.ejemplar.get_prenda().get_estado().id==3:
+            return True
+        elif not self.ejemplar.hay_stock(self.cantidad): 
+            return True
+        else:
+            return False
 
 
 class Provincia(models.Model):
@@ -441,6 +446,10 @@ class CarritoCompra(models.Model):
         for detalle in self.get_detalle():
             if detalle.comprobar_stock():
                 pass
+
+    def vaciar_carrito(self):
+        for detalle in self.get_detalle():
+            detalle.delete()
 
 
 class EstadoCarrito(models.Model):

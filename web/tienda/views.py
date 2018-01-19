@@ -276,6 +276,12 @@ def AdminNuevoProducto(request):
         form = FormNuevoProducto()
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
 
+
+def VaciarCarrito(request):
+    compra = CarritoCompra.objects.get(user=request.user,estado_id=1)
+    compra.vaciar_carrito()
+    return HttpResponseRedirect(reverse('catalogo'))
+
 def CheckoutView(request):
     user = request.user
     template_name = 'tienda_checkout_envio.html'
@@ -301,6 +307,9 @@ def Direccion(request):
             compra.set_envio(form_envio.save())
             return HttpResponseRedirect(reverse('checkout_pago'))
     else:
+        if CarritoCompra.objects.filter(user=user,estado_id=1).exists():
+            compra = CarritoCompra.objects.get(user=user,estado_id=1)    
+            form_envio = EnvioForm(instance=compra.get_envio())
         if CarritoCompra.objects.filter(user=user,estado_id=2).exists():
             compra = CarritoCompra.objects.filter(user=user,estado_id=2).order_by("-fecha_compra").first()    
             form_envio = EnvioForm(instance=compra.get_envio())
@@ -417,7 +426,22 @@ def AgregarCarrito(request):
 
 def CarritoView(request):
     if CarritoCompra.objects.filter(user=request.user,estado=1).exists():
-        return render(request, "tienda_carrito.html")
+
+        oferta1=""
+        oferta2=""
+        if len(Prenda.objects.all())>=2:
+            oferta1 = Prenda.objects.all().order_by("-descuento")[0]
+            oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+        
+        exito = False
+        if request.method=="POST":
+            form = NewsletterForm(request.POST)
+            if form.is_valid():
+                exito=suscribir(form.cleaned_data['email'])
+        else:
+            form = NewsletterForm()
+        return render(request, "tienda_carrito.html",{'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
+                                                                        'oferta1':oferta1,'oferta2':oferta2,'form':form})
     else:
         return HttpResponseRedirect(reverse('catalogo'))
 
