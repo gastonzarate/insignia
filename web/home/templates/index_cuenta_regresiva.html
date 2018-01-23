@@ -68,13 +68,10 @@
             <div class="text-center" style="max-width: 500px;">
               <div class="h1 text-normal mb-2">
               <h5 class="text-normal text-muted mb-4">¡Ingresa tu email y recibí las promociones exclusivas!</h5>
-              <form action="." method="post">
-                {% csrf_token %}
                 <div class="form-group">
-                  {{form.email}}
+                  <input id="email-user" type="email" name="" class="form-control" placeholder="Tu email" required>
                 </div>
-                <button class="btn btn-primary" type="submit"></i>&nbsp;¡Listo!</button>
-              </form>
+                <button id="btn-listo" class="btn btn-primary"></i>&nbsp;¡Listo!</button>
             </div>
           </div>
         </div>
@@ -93,6 +90,13 @@
               {% if exito %}
                   swal("Suscripcion inauguracion","Felicidades, te has registrado exitosamente.","success");
               {% endif %}
+
+               $("#btn-listo").click(function(){
+
+                  let email = $("#email-user").val();
+                  location.href = "{% url 'index' %}" + "?email=" + email;
+
+              });
         });
    
     </script>

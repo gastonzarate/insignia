@@ -159,9 +159,17 @@ def suscribir(email):
     return exito
 
 def HomeView(request):
+
+    exito = False
+
+    email_user = request.GET.get("email")
+    if email_user:
+        suscripto = SuscriptoNewsletter(email=email_user)
+        suscripto.save()
+        exito = True
+
     context = {}
     form = NewsletterForm
-    exito = False
     if request.method=="POST":
         form_newsletter = form(request.POST)
         if form_newsletter.is_valid():
