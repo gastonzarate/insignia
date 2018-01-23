@@ -40,11 +40,11 @@ Ventas
                         </tr>
                         </thead>
                         <tbody>
-                        {%for venta in compras%}
+                        {%for detalle in venta.get_detalle%}
                         <tr>
-                            <td>{{venta.get_user.get_full_name}}</td>
-                            <td>{{venta.get_user.get_email}}</td>
-                            <td>{{venta.get_user.get_cel}}</td>
+                            <td>{{detalle.get_ejemplar.get_nombre}}</td>
+                            <td>{{detalle.get_ejemplar.get_color}}</td>
+                            <td>{{detalle.get_ejemplar.get_nombre}}</td>
                             <td>{{venta.get_productos_comprados}}</td>
                             <td>{{venta.get_fecha_compra}}</td>
                             <td>{{venta.get_estado}}</td>
