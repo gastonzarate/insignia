@@ -366,8 +366,10 @@ class DetalleCarrito(models.Model):
 
     def comprobar_stock(self):
         if self.ejemplar.get_estado().id ==3 or self.ejemplar.get_prenda().get_estado().id==3:
+            self.delete()
             return True
-        elif not self.ejemplar.hay_stock(self.cantidad): 
+        elif not self.ejemplar.hay_stock(self.cantidad):
+            self.cantidad = self.ejemplar.get_cantidad_disponible() 
             return True
         else:
             return False
@@ -412,6 +414,9 @@ class CarritoCompra(models.Model):
     def get_estado(self):
         return self.estado
 
+    def get_provincia(self):
+        return self.envio.get_provincia() if self.envio else ""
+
     def get_total_con_envio(self):
         detalles = self.get_detalle()
         total = 0
@@ -432,8 +437,6 @@ class CarritoCompra(models.Model):
         return self.fecha_compra
 
     def set_envio(self,envio):
-        if self.envio:
-            self.envio.delete()
         self.envio = envio
         self.save()
 
@@ -458,7 +461,8 @@ class CarritoCompra(models.Model):
         error = False
         for detalle in self.get_detalle():
             if detalle.comprobar_stock():
-                pass
+                error=True
+        return error
 
     def vaciar_carrito(self):
         for detalle in self.get_detalle():

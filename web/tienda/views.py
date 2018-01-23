@@ -60,12 +60,6 @@ def CatalogoView(request):
     orden=get_orden(request.GET.get("orden_id")) if request.GET.get("orden_id") else ""
     orden_id = request.GET.get("orden_id") if request.GET.get("orden_id") else ""
 
-    oferta1=""
-    oferta2=""
-    if len(Prenda.objects.all())>=2:
-        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
-    
     exito = False
     if request.method=="POST":
         form = NewsletterForm(request.POST)
@@ -125,12 +119,12 @@ def CatalogoView(request):
         ejemplares = paginator.page(paginator.num_pages)
 
 
-    return render(request,template_name='tienda_catalogo.html',context={'categorias':CategoriaRopa.objects.all(),'ejemplares':ejemplares,
+    return render(request,template_name='tienda_catalogo.html',context={'ejemplares':ejemplares,
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
                                                                         'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id,
                                                                         'form':form,'exito':exito,
-                                                                        'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                                        'oferta1':oferta1,'oferta2':oferta2})
+                                                                        'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2()})
 
 def Compras(request):
     template_name = 'tienda_productos_comprados.html'
@@ -185,16 +179,15 @@ def PrendaVerMas(request,prenda_id):
     if id_tam or id_col:
         ejemplar = Ejemplar.objects.get(prenda=prenda,tamaño_id=id_tam,color_id=id_col)
     else:
-        ejemplar = ejemplares[0]
+        ejemplar = ejemplares.first()
     context["prenda"]=prenda
     context["ejemplares"]=ejemplares
     context["ejemplar"]=ejemplar
 
-    context['categorias'] = CategoriaRopa.objects.all()
-    context['prendas_mas_vendidas'] = Prenda.objects.all().order_by("-cantidad_vendidas")[:6]
-    if len(Prenda.objects.all())>=2:
-        context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
-        context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
+    context['categorias'] = categorias()
+    context['prendas_mas_vendidas'] = mas_vendidas()
+    context["oferta1"] = oferta1()
+    context["oferta2"] = oferta2()
     
     
     return render(request,template_name=template_name,context=context)
@@ -292,12 +285,6 @@ def CheckoutView(request):
     user = request.user
     template_name = 'tienda_checkout_envio.html'
     tipo_envio = request.GET.get('tipo_envio','')
-    oferta1=""
-    oferta2=""
-    if len(Prenda.objects.all())>=2:
-        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
-    
     exito = False
     if request.method=="POST":
         form = NewsletterForm(request.POST)
@@ -315,20 +302,14 @@ def CheckoutView(request):
         compra.eliminar_envio()
         return HttpResponseRedirect(reverse('checkout_pago'))
 
-    return render(request,template_name,{'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
+    return render(request,template_name,{'categorias':CategoriaRopa.objects.all(),'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
 
 
 def Direccion(request):
     template_name = 'tienda_checkout_direccion.html'
     user = request.user
-
-    oferta1=""
-    oferta2=""
-    if len(Prenda.objects.all())>=2:
-        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
-    
+ 
     exito = False
     if request.method=="POST":
         form = NewsletterForm(request.POST)
@@ -348,29 +329,23 @@ def Direccion(request):
         if CarritoCompra.objects.filter(user=user,estado_id=1).exists():
             compra = CarritoCompra.objects.get(user=user,estado_id=1)    
             form_envio = EnvioForm(instance=compra.get_envio())
-            provincia = compra.get_envio().get_provincia()
+            provincia = compra.get_provincia()
 
         elif CarritoCompra.objects.filter(user=user,estado_id=2).exists():
             compra = CarritoCompra.objects.filter(user=user,estado_id=2).order_by("-fecha_compra").first()    
             form_envio = EnvioForm(instance=compra.get_envio())
-            provincia = compra.get_envio().get_provincia()
+            provincia = compra.get_provincia()
 
         else:
             form_envio = EnvioForm(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
                 'celular':user.get_cel(),'email':user.get_email()})
-    return render(request,template_name=template_name,context={'form_envio':form_envio, 'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form,'provincia':provincia})
+    return render(request,template_name=template_name,context={'form_envio':form_envio,'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form,'provincia':provincia})
 
 
 
 def Pago(request):
     user = request.user
-    
-    oferta1=""
-    oferta2=""
-    if len(Prenda.objects.all())>=2:
-        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
     
     exito = False
     if request.method=="POST":
@@ -381,7 +356,8 @@ def Pago(request):
         form = NewsletterForm()
   
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
-    compra.verificar_compra()
+    if compra.verificar_compra():
+        return HttpResponseRedirect(reverse('carrito'))
     code = None
     description = None
     if request.POST.get('token',''):
@@ -414,8 +390,8 @@ def Pago(request):
 
     return render(request,'tienda_checkout_pago.html',{'code':code,'description':description,
                                             'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP'),
-                                            'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
+                                            'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
 
 def notificacion_pago(id):
     opciones ={
@@ -461,12 +437,6 @@ def notificacion_pago(id):
 
 def Listo(request,compra_id):
     compra = CarritoCompra.objects.get(id=compra_id)
-    oferta1=""
-    oferta2=""
-    if len(Prenda.objects.all())>=2:
-        oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-        oferta2 = Prenda.objects.all().order_by("-descuento")[1]
-    
     exito = False
     if request.method=="POST":
         form = NewsletterForm(request.POST)
@@ -476,8 +446,8 @@ def Listo(request,compra_id):
         form = NewsletterForm()
   
     return render(request,'tienda_checkout_listo.html',{'compra':compra,
-                                            'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                    'oferta1':oferta1,'oferta2':oferta2,'form':form})
+                                            'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
 
 
 def AgregarCarrito(request):
@@ -502,15 +472,22 @@ def AgregarCarrito(request):
     else:
         return HttpResponseRedirect(reverse('login_page',kwargs={"prenda_id":ejemplar.get_prenda().id}))
 
+def oferta1():
+    return Prenda.objects.all().exclude(estado_id=3).order_by("-descuento").first()
+
+def oferta2():
+   return Prenda.objects.all().exclude(estado_id=3).order_by("?").first()
+
+def mas_vendidas():
+    return Prenda.objects.exclude(estado_id=3).all().order_by("-cantidad_vendidas")[:6]
+
+def categorias():
+    return CategoriaRopa.objects.all()
 
 def CarritoView(request):
     if CarritoCompra.objects.filter(user=request.user,estado=1).exists():
-
-        oferta1=""
-        oferta2=""
-        if len(Prenda.objects.all())>=2:
-            oferta1 = Prenda.objects.all().order_by("-descuento")[0]
-            oferta2 = Prenda.objects.all().order_by("-descuento")[1]
+        compra = CarritoCompra.objects.get(user=request.user,estado=1)
+        compra.verificar_compra()
         
         exito = False
         if request.method=="POST":
@@ -519,8 +496,8 @@ def CarritoView(request):
                 exito=suscribir(form.cleaned_data['email'])
         else:
             form = NewsletterForm()
-        return render(request, "tienda_carrito.html",{'categorias':CategoriaRopa.objects.all(),'prendas_mas_vendidas':Prenda.objects.all().order_by("-cantidad_vendidas")[:6],
-                                                                        'oferta1':oferta1,'oferta2':oferta2,'form':form})
+        return render(request, "tienda_carrito.html",{'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
     else:
         return HttpResponseRedirect(reverse('catalogo'))
 
