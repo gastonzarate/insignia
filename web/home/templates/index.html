@@ -200,7 +200,7 @@
                   <span class="dropdown-product-remove"><a href="{% url 'eliminar_detalle' detalle_id=detalle.id %}"><i class="icon-cross"></i></a></span>
                   <a class="dropdown-product-thumb" href="{% url 'detalle_producto' prenda_id=detalle.get_ejemplar.get_prenda.id%}"><img src="{{detalle.get_ejemplar.get_prenda.get_foto1}}" alt="{{detalle.get_ejemplar.get_prenda.get_nombre}}"></a>
                   <div class="dropdown-product-info">
-                    <a class="dropdown-product-title" href="{% url 'detalle_producto' prenda_id=detalle.get_ejemplar.get_prenda.id%}">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a><span class="dropdown-product-details"> ${{detalle.get_subtotal}}</span></div>
+                    <a class="dropdown-product-title" href="{% url 'detalle_producto' prenda_id=detalle.get_ejemplar.get_prenda.id%}">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a><span class="dropdown-product-details">{{detalle.get_cantidad}} x ${{detalle.get_ejemplar.get_subtotal}}</span></div>
                 </div>
                 {% endfor %}
                 <div class="toolbar-dropdown-group">

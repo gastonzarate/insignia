@@ -10,6 +10,8 @@ from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import get_object_or_404
 from home.views import suscribir
 import mercadopago
+from django.db import transaction
+
 
 def DetalleVenta(request,venta_id):
     return render(request,'admin_detalle_venta.html',{"venta":CarritoCompra.objects.get(id=venta_id)})
@@ -275,7 +277,7 @@ def AdminNuevoProducto(request):
         form = FormNuevoProducto()
     return render(request,template_name,{'form':form,'categorias':CategoriaRopa.objects.all()})
 
-
+@transaction.non_atomic_requests
 def VaciarCarrito(request):
     compra = CarritoCompra.objects.get(user=request.user,estado_id=1)
     compra.vaciar_carrito()
@@ -343,7 +345,7 @@ def Direccion(request):
                                                                         'oferta1':oferta1(),'oferta2':oferta2(),'form':form,'provincia':provincia})
 
 
-
+@transaction.non_atomic_requests
 def Pago(request):
     user = request.user
     
@@ -358,6 +360,9 @@ def Pago(request):
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
     if compra.verificar_compra():
         return HttpResponseRedirect(reverse('carrito'))
+    compra.pagar()
+    return HttpResponseRedirect(reverse('checkout_listo',kwargs={"compra_id":compra.id}))
+    
     code = None
     description = None
     if request.POST.get('token',''):
@@ -447,9 +452,10 @@ def Listo(request,compra_id):
   
     return render(request,'tienda_checkout_listo.html',{'compra':compra,
                                             'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
 
 
+@transaction.non_atomic_requests
 def AgregarCarrito(request):
     ejemplar = get_object_or_404(Ejemplar,prenda_id=request.GET.get("prenda_id"), color_id=request.GET.get("color_id"),tamaño_id=request.GET.get("tamaño_id"))
     cantidad = int(request.GET.get("cantidad","1"))
@@ -501,6 +507,7 @@ def CarritoView(request):
     else:
         return HttpResponseRedirect(reverse('catalogo'))
 
+@transaction.non_atomic_requests
 def EliminarDetalle(request,detalle_id):
     detalle = DetalleCarrito.objects.get(id=detalle_id)
     carrito = detalle.get_carrito_compra()
@@ -571,6 +578,7 @@ def Gracias(request,participante_id):
     participante = Participantes.objects.get(id=participante_id)
     return render(request,'gracias.html',{'participante':participante})
 
+@transaction.non_atomic_requests
 def Sortear(request):
     sorteo = request.GET.get("sorteo_id")
 

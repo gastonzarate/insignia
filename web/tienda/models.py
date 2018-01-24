@@ -348,6 +348,8 @@ class DetalleCarrito(models.Model):
         self.save()
         self.ejemplar.vender(self.cantidad)
 
+    def set_cantidad(self,cantidad):
+        self.cantidad=cantidad
 
     def get_carrito_compra(self):
         return self.carrito_compra
@@ -369,7 +371,7 @@ class DetalleCarrito(models.Model):
             self.delete()
             return True
         elif not self.ejemplar.hay_stock(self.cantidad):
-            self.cantidad = self.ejemplar.get_cantidad_disponible() 
+            self.cantidad = self.ejemplar.get_cantidad() 
             return True
         else:
             return False
@@ -402,14 +404,27 @@ class CarritoCompra(models.Model):
     fecha_creacion= models.DateField(auto_now_add=True)
     envio = models.ForeignKey(Envio, blank=True,null=True)
 
+    def pagar(self):
+        for detalle in self.get_detalle():
+            detalle.vender()
+        self.estado_id=2
+        self.save()
+
     def get_detalle(self):
         return DetalleCarrito.objects.filter(carrito_compra=self)
 
-    def agregar_prenda(self,prenda,cantidad):
-        DetalleCarrito.objects.create(carrito_compra=self,prenda=prenda,cantidad=cantidad)
-
     def agregar_ejemplar(self,ejemplar,cantidad):
-        DetalleCarrito.objects.create(carrito_compra=self,ejemplar=ejemplar,cantidad=cantidad)
+        if not ejemplar.hay_stock(cantidad):
+            cantidad=ejemplar.get_cantidad()
+        if not DetalleCarrito.objects.filter(carrito_compra=self,ejemplar=ejemplar).exists():
+            DetalleCarrito.objects.create(carrito_compra=self,ejemplar=ejemplar,cantidad=cantidad)
+        else:
+            detalle = DetalleCarrito.objects.get(carrito_compra=self,ejemplar=ejemplar)
+            if ejemplar.hay_stock(cantidad+detalle.get_cantidad()):
+                detalle.set_cantidad(cantidad+detalle.get_cantidad())
+            else:
+                detalle.set_cantidad(ejemplar.get_cantidad())
+            detalle.save()
 
     def get_estado(self):
         return self.estado
