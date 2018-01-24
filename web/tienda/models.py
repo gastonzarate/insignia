@@ -422,9 +422,15 @@ class Envio(models.Model):
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
     estado = models.ForeignKey('EstadoCarrito',default=1)
-    fecha_compra = models.DateField(null=True,blank=True)
+    fecha_compra = models.DateField(auto_now=True,null=True,blank=True)
     fecha_creacion= models.DateField(auto_now_add=True)
     envio = models.ForeignKey(Envio, blank=True,null=True)
+
+    def get_user(self):
+        return self.user
+
+    def get_productos_comprados(self):
+        return len(self.get_detalle())
 
     def pagar(self):
         for detalle in self.get_detalle():
