@@ -1,4 +1,5 @@
 {% extends 'index.html' %}
+{% load staticfiles %}
 {% block contenido %}
     <!-- Off-Canvas Wrapper-->
     <div class="offcanvas-wrapper">
@@ -51,7 +52,7 @@
                   {% if compra.get_envio %}
                   <tr>
                     <td>
-                      <div class="product-item"><a class="product-thumb" href="#"></a>
+                      <div class="product-item"><a class="product-thumb" href="#"><img src="{% static 'common/img/envio/envio.jpg' %}" alt="Envio"></a>
                         <div class="product-info">
                           <h4 class="product-title"><a href="#">Envio a todo el pais</a></h4>
                         </div>
@@ -87,9 +88,23 @@
               {% endif %}
               
             </div>
+
+                      <h3 class="" style="margin-top:30px; font-size: 20px;">Dudas y consultas de la compra</h3>
+                      <a href="whatsapp://send?phone=+5493518000494&text=Hola%20,%20acabo%20de%20hacer%20una%20compra" class="hidden-lg-up "><p class="">Whatsapp: +54 9 351 800-0494</p></a>
+                      <p class="hidden-xs-down hidden-md-down" style="color: black;">Whatsapp: +54 9 351 800-0494</p>
+                      <p><a class="" href="malito:soyinsignia@gmail.com" target="_blank" style="text-decoration: none; color:black;">Email: soyinsignia@gmail.com</a></p>
+                      <ul class="list-unstyled text-sm " style="color: black;">
+                        <li><span class="">Lunes a Domingo:</span> 9:00 am - 21:00pm</li>
+                      </ul>
+                      <h3 class="" style="margin-top:30px; font-size: 20px;">O através de nuestras redes sociales</h3>
+
+                      <a class="social-button shape-circle sb-facebook" target="_blank" href="https://www.facebook.com/insigniacloth"><i class="socicon-facebook"></i></a><a class="social-button shape-circle sb-instagram" href="https://www.instagram.com/insigniacloth/" target="_blank"><i class="socicon-instagram"></i></a>
+
+
             <div class="checkout-footer margin-top-1x ">
-              <div class="column text-right"><a class="btn btn-primary" href="checkout-complete.html">Complete Order</a></div>
+              <div class="column text-right"><a class="btn btn-primary" href="{% url 'catalogo' %}">Ver más productos</a></div>
             </div>
+
           </div>
           <!-- Sidebar          -->
           <div class="col-xl-3 col-lg-4">
