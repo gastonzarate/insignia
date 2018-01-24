@@ -98,7 +98,7 @@
                   {%endif%}
                   <tr>
                     <td></td>
-                    <td class="text-lg text-medium">${{carritocompra.get_total}}</td>
+                    <td class="text-lg text-medium">${{carritocompra.get_total_con_envio}}</td>
                   </tr>
                 </table>
               </section>
@@ -216,6 +216,10 @@
         $(document).ready(function(){
 
         $("#volver").click(function(){
+          volver();
+        });
+
+        $("#direccion").click(function(){
           volver();
         });
 
