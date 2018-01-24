@@ -25,77 +25,70 @@
           <div class="col-xl-9 col-lg-8">
             <div class="checkout-steps"><a href="#" class="active">4. Listo</a><a href="#" class="completed"><span class="step-indicator icon-circle-check"></span>3. Pago</a><a class="completed" href="#"><span class="step-indicator icon-circle-check"></span>2. Direccion</a><a class="completed" href="#"><span class="angle"></span><span class="step-indicator icon-circle-check"></span>1. Envío</a></div>
 
-            <h4>Review Your Order</h4>
-            <hr class="padding-bottom-1x">
+            <h4>Completaste tu compra</h4>
             <div class="table-responsive shopping-cart">
               <table class="table">
                 <thead>
                   <tr>
-                    <th>Product Name</th>
+                    <th>Producto</th>
                     <th class="text-center">Subtotal</th>
                     <th></th>
                   </tr>
                 </thead>
                 <tbody>
+                  {% for detalle in compra.get_detalle %}
                   <tr>
                     <td>
-                      <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="img/shop/cart/01.jpg" alt="Product"></a>
+                      <div class="product-item"><a class="product-thumb" href="#"><img src="{{detalle.get_ejemplar.get_prenda.get_foto1}}" alt="{{detalle.get_ejemplar.get_prenda.get_nombre}}"></a>
                         <div class="product-info">
-                          <h4 class="product-title"><a href="shop-single.html">Unionbay Park<small>x 1</small></a></h4><span><em>Size:</em> 10.5</span><span><em>Color:</em> Dark Blue</span>
+                          <h4 class="product-title"><a href="#">{{detalle.get_ejemplar.get_prenda.get_nombre}}<small>x{{detalle.get_cantidad}}</small></a></h4><span><em>Tamaño:</em> {{detalle.get_ejemplar.get_tamaño}}</span><span><em>Color:</em>{{detalle.get_ejemplar.get_color}}</span>
                         </div>
                       </div>
                     </td>
-                    <td class="text-center text-lg text-medium">$43.90</td>
-                    <td class="text-center"><a class="btn btn-outline-primary btn-sm" href="cart.html">Edit</a></td>
+                    <td class="text-center text-lg text-medium">${{detalle.get_subtotal}}</td>
                   </tr>
+                  {% endfor %}
+                  {% if compra.get_envio %}
                   <tr>
                     <td>
-                      <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="img/shop/cart/02.jpg" alt="Product"></a>
+                      <div class="product-item"><a class="product-thumb" href="#"></a>
                         <div class="product-info">
-                          <h4 class="product-title"><a href="shop-single.html">Daily Fabric Cap<small>x 2</small></a></h4><span><em>Size:</em> XL</span><span><em>Color:</em> Black</span>
+                          <h4 class="product-title"><a href="#">Envio a todo el pais</a></h4>
                         </div>
                       </div>
                     </td>
-                    <td class="text-center text-lg text-medium">$24.89</td>
-                    <td class="text-center"><a class="btn btn-outline-primary btn-sm" href="cart.html">Edit</a></td>
+                    <td class="text-center text-lg text-medium">${{compra.get_costo_envio}}</td>
                   </tr>
-                  <tr>
-                    <td>
-                      <div class="product-item"><a class="product-thumb" href="shop-single.html"><img src="img/shop/cart/03.jpg" alt="Product"></a>
-                        <div class="product-info">
-                          <h4 class="product-title"><a href="shop-single.html">Cole Haan Crossbody<small>x 1</small></a></h4><span><em>Size:</em> -</span><span><em>Color:</em> Turquoise</span>
-                        </div>
-                      </div>
-                    </td>
-                    <td class="text-center text-lg text-medium">$200.00</td>
-                    <td class="text-center"><a class="btn btn-outline-primary btn-sm" href="cart.html">Edit</a></td>
-                  </tr>
+                  {% endif %}
                 </tbody>
               </table>
             </div>
             <div class="shopping-cart-footer">
               <div class="column"></div>
-              <div class="column text-lg">Subtotal: <span class="text-medium">$289.68</span></div>
+              {% if compra.get_envio %}
+              <div class="column text-lg">Subtotal: <span class="text-medium">${{compra.get_total_con_envio}}</span></div>
+              {% else %}
+              <div class="column text-lg">Subtotal: <span class="text-medium">${{compra.get_total}}</span></div>
+              {% endif %}
             </div>
             <div class="row padding-top-1x mt-3">
+              {% if compra.get_envio %}
               <div class="col-sm-6">
-                <h5>Shipping to:</h5>
+                <h5>Enviar a:</h5>
                 <ul class="list-unstyled">
-                  <li><span class="text-muted">Client:</span>Daniel Adams</li>
-                  <li><span class="text-muted">Address:</span>44 Shirley Ave. West Chicago, IL 60185, USA</li>
-                  <li><span class="text-muted">Phone:</span>+1(808) 764 554 330</li>
+                  <li><span class="text-muted">Cliente:</span>{{compra.get_envio.get_nombre}} {{compra.get_envio.get_apellido}}</li>
+                  <li><span class="text-muted">Direccion:</span>{{compra.get_envio.get_direccion}}</li>
+                  <li><span class="text-muted">Celular:</span>{{compra.get_envio.get_celular}}</li>
+                  <li><span class="text-muted">Email de contacto:</span>{{compra.get_envio.get_email}}</li>
                 </ul>
               </div>
-              <div class="col-sm-6">
-                <h5>Payment method:</h5>
-                <ul class="list-unstyled">
-                  <li><span class="text-muted">Credit Card:</span>**** **** **** 5300</li>
-                </ul>
-              </div>
+              {% else %}
+
+              {% endif %}
+              
             </div>
-            <div class="checkout-footer margin-top-1x">
-              <div class="column hidden-xs-down"><a class="btn btn-outline-secondary" href="checkout-payment.html"><i class="icon-arrow-left"></i>&nbsp;Back</a></div>
-              <div class="column"><a class="btn btn-primary" href="checkout-complete.html">Complete Order</a></div>
+            <div class="checkout-footer margin-top-1x ">
+              <div class="column text-right"><a class="btn btn-primary" href="checkout-complete.html">Complete Order</a></div>
             </div>
           </div>
           <!-- Sidebar          -->
@@ -106,63 +99,30 @@
               <section class="widget widget-order-summary">
                 <h3 class="widget-title">Resumen de compra</h3>
                 <table class="table">
+                  {% for detalle in compra.get_detalle %}
                   <tr>
-                    <td>Cart Subtotal:</td>
-                    <td class="text-medium">$289.68</td>
+                    <td>{{detalle.get_ejemplar.get_nombre}} <small>({{detalle.get_cantidad}})</small></td>
+                    <td class="text-medium">${{detalle.get_subtotal}}</td>
                   </tr>
+                  {%endfor%}
+                  {% if compra.get_envio%}
                   <tr>
-                    <td>Shipping:</td>
-                    <td class="text-medium">$22.50</td>
-                  </tr>
-                  <tr>
-                    <td>Estimated tax:</td>
-                    <td class="text-medium">$3.42</td>
+                    <td>Envio</td>
+                    <td class="text-medium">${{compra.get_costo_envio}}</td>
                   </tr>
                   <tr>
                     <td></td>
-                    <td class="text-lg text-medium">$315.60</td>
+                    <td class="text-lg text-medium">${{compra.get_total_con_envio}}</td>
                   </tr>
+                  {%else%}
+                  <tr>
+                    <td></td>
+                    <td class="text-lg text-medium">${{compra.get_total}}</td>
+                  </tr>
+                  {% endif %}
                 </table>
               </section>
-              <!-- Featured Products Widget-->
-              <section class="widget widget-featured-products">
-                <h3 class="widget-title">Recently Viewed</h3>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/01.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Oakley Kickback</a></h4><span class="entry-meta">$155.00</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/02.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Top-Sider Fathom</a></h4><span class="entry-meta">$90.00</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/03.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Vented Straw Fedora</a></h4><span class="entry-meta">$49.50</span>
-                  </div>
-                </div>
-                <!-- Entry-->
-                <div class="entry">
-                  <div class="entry-thumb"><a href="shop-single.html"><img src="img/shop/widget/04.jpg" alt="Product"></a></div>
-                  <div class="entry-content">
-                    <h4 class="entry-title"><a href="shop-single.html">Big Wordmark Tote</a></h4><span class="entry-meta">$29.99</span>
-                  </div>
-                </div>
-              </section>
-              <!-- Promo Banner-->
-              <section class="promo-box" style="background-image: url(img/banners/02.jpg);"><span class="overlay-dark" style="opacity: .4;"></span>
-                <div class="promo-box-content text-center padding-top-2x padding-bottom-2x">
-                  <h4 class="text-light text-thin text-shadow">New Collection of</h4>
-                  <h3 class="text-bold text-light text-shadow">Sunglasses</h3><a class="btn btn-outline-white btn-sm" href="shop-grid-ls.html">Shop Now</a>
-                </div>
-              </section>
+              
             </aside>
           </div>
         </div>

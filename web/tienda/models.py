@@ -397,6 +397,28 @@ class Envio(models.Model):
     def get_provincia(self):
         return self.provincia
 
+    def get_nombre(self):
+        return self.nombre
+
+    def get_apellido(self):
+        return self.apellido
+
+    def get_email(self):
+        return self.email
+
+    def get_celular(self):
+        return self.celular
+
+    def get_localidad(self):
+        return self.localidad
+
+    def get_direccion(self):
+        return self.direccion
+
+    def get_codigo_postal(self):
+        return self.codigo_postal
+
+
 class CarritoCompra(models.Model):
     user = models.ForeignKey(MyUser)
     estado = models.ForeignKey('EstadoCarrito',default=1)
@@ -468,7 +490,7 @@ class CarritoCompra(models.Model):
 
     def compra(self):
         for detalle in self.get_detalle():
-            ejemplar.vender()
+            detalle.get_ejemplar().vender()
         self.estado_id=2
         self.save()
 
@@ -483,6 +505,8 @@ class CarritoCompra(models.Model):
         for detalle in self.get_detalle():
             detalle.delete()
 
+    def get_user(self):
+        return self.user
 
 class EstadoCarrito(models.Model):
     nombre = models.CharField(max_length=256)
