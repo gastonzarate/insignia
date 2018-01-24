@@ -143,11 +143,10 @@ def Compras(request):
     except PageNotAnInteger:
         detalles = paginator.page(1)
     except EmptyPage:
-        detalles = paginator.page(paginator.num_pages)
+        detalles = paginator.page(paginator.num_pages) 
 
-    context['detalles'] = detalles
-
-    return render(request,template_name=template_name,context=context)
+    return render(request,template_name=template_name,context={'detalles': detalles,'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                                        'oferta1':oferta1(),'oferta2':oferta2()})
 
 def Clientes(request):
     template_name = 'tienda_clientes.html'
@@ -360,8 +359,6 @@ def Pago(request):
     compra = CarritoCompra.objects.get(user=user,estado_id=1)
     if compra.verificar_compra():
         return HttpResponseRedirect(reverse('carrito'))
-    compra.pagar()
-    return HttpResponseRedirect(reverse('checkout_listo',kwargs={"compra_id":compra.id}))
     
     code = None
     description = None

@@ -18,7 +18,7 @@
           </div>
           <div class="column">
             <ul class="breadcrumbs">
-              <li><a href="index.html">Inicio</a>
+              <li><a href="{% url 'index' %}">Inicio</a>
               </li>
               <li class="separator">&nbsp;</li>
               <li>Mis Compras</li>
@@ -34,14 +34,18 @@
             
             {% for detalle in detalles %}
             <!-- Product-->
-            <div class="product-card product-list"><a class="product-thumb" href="shop-single.html">
-                <div class="product-badge text-danger">- {{detalle.get_descuento}}% </div><img src="{{detalle.get_ejemplar.get_prenda.get_foto1}}" alt="{{detalle.get_ejemplar.get_prenda.get_nombre}}"></a>
+            <div class="product-card product-list"><a class="product-thumb" href="{% url 'tienda_catalogo_ver_mas' prenda_id=detalle.get_ejemplar.get_prenda.id %}">
+                <div class="product-badge text-white">{{detalle.get_descuento}}% </div><img src="{{detalle.get_ejemplar.get_prenda.get_foto1}}" alt="{{detalle.get_ejemplar.get_prenda.get_nombre}}"></a>
               <div class="product-info">
-                <h3 class="product-title"><a href="shop-single.html">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a></h3>
+                <h3 class="product-title"><a href="{% url 'tienda_catalogo_ver_mas' prenda_id=detalle.get_ejemplar.get_prenda.id %}">{{detalle.get_ejemplar.get_prenda.get_nombre}}</a></h3>
                 <h4 class="product-price">
-                  ${{detalle.get_subtotal}} Cantidad: {{detalle.get_cantidad}}
+                  ${{detalle.get_subtotal}} ({{detalle.get_cantidad}} unidades)
                 </h4>
-                <p class="hidden-xs-down">{{detalle.get_ejemplar.get_prenda.get_descripcion}}</p>
+                {% if detalle.get_carrito_compra.get_envio %}
+                <p class="hidden-xs-down">Enviado a {{detalle.get_carrito_compra.get_envio.get_nombre}} {{detalle.get_carrito_compra.get_envio.get_apellido}} en {{detalle.get_carrito_compra.get_envio.get_provincia}},{{detalle.get_carrito_compra.get_envio.get_localidad}},{{detalle.get_carrito_compra.get_envio.get_direccion}}(C.P. {{detalle.get_carrito_compra.get_envio.get_codigo_postal}})</p>
+                {%else%}
+                <p class="hidden-xs-down">Retira en sucursal</p>
+                {%endif%}
                 <p class="hidden-xs-down">{{detalle.get_carrito_compra.get_fecha_compra}}</p>
 
               </div>
