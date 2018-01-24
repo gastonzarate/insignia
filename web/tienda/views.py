@@ -132,6 +132,15 @@ def Compras(request):
     template_name = 'tienda_productos_comprados.html'
     context = {}
     lista_detalles = []
+    
+    if request.method=="POST":
+        form = NewsletterForm(request.POST)
+        if form.is_valid():
+            exito=suscribir(form.cleaned_data['email'])
+    else:
+        form = NewsletterForm()
+
+    
     carritos = CarritoCompra.objects.filter(user=request.user,estado=2)
     for car in carritos:
         lista_detalles += car.get_detalle()
@@ -146,7 +155,7 @@ def Compras(request):
         detalles = paginator.page(paginator.num_pages) 
 
     return render(request,template_name=template_name,context={'detalles': detalles,'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2()})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
 
 def Clientes(request):
     template_name = 'tienda_clientes.html'
