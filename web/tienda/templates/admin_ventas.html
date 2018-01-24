@@ -27,7 +27,7 @@ Ventas
             <div class="ibox float-e-margins">
              <div class="ibox-content">
                     <div class="table-responsive">
-                        <table class="table table-striped table-bordered table-hover dataTables-example" >
+                        <table class="table table-striped table-bordered table-hover dataTables-example">
                        <thead>
                         <tr>
                             <th>Nombre</th>
@@ -42,13 +42,18 @@ Ventas
                         <tbody>
                         {%for venta in compras%}
                         <tr>
-                            <td>{{venta.get_user.get_full_name}}</td>
+                            <td><a href="{% url 'tienda_admin_detalle_ventas' venta_id=venta.id%}">{{venta.get_user.get_full_name}}</a></td>
                             <td>{{venta.get_user.get_email}}</td>
                             <td>{{venta.get_user.get_cel}}</td>
                             <td>{{venta.get_productos_comprados}}</td>
                             <td>{{venta.get_fecha_compra}}</td>
                             <td>{{venta.get_estado}}</td>
-                            <th>{{venta.get_envio}}%</th>
+                            <<th>{% if venta.get_envio %}
+                            <i class="fa fa-check fa-2x"></i>
+                            {%else%}
+                            <i class="fa fa-times fa-2x"></i>
+                            {%endif%}
+                            </th>
                         </tr>
                         {%endfor%}
                         </tbody>
