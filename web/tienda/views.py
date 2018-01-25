@@ -532,12 +532,12 @@ def ListaSorteos(request):
     template_name = "admin_sorteos.html"  
     verificar_sorteos_disponibles()
     return render(request,template_name=template_name,context={'sorteos':
-        Sorteo.objects.all().order_by("estado_id")})
+        Sorteo.objects.all().order_by("-fecha_finalizacion")})
 
 def ListaParticipantes(request,sorteo_id):
     template_name = "admin_sorteos_inscriptos.html"
     return render(request,template_name=template_name,context={'inscriptos':
-        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_inscripto'),'sorteo':sorteo_id})
+        Participantes.objects.filter(sorteo_id=sorteo_id).order_by('fecha_inscripto'),'sorteo':Sorteo.objects.get(id=sorteo_id)})
 
 def NuevoSorteo(request):
     if request.method=="POST":

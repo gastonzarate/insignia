@@ -37,7 +37,13 @@
           <div class="d-flex flex-column fh-section py-5 px-3 justify-content-between">
             <div class="w-100 text-center">
               <div class="d-inline-block mb-5" style="width: 129px;"><img class="d-block" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Insignia"></div>
-              <h1 class="text-white text-normal mb-2">{% block nombre_sorteo %}{{sorteo.get_nombre}} {% endblock %}</h1>
+              <h1 class="text-white text-normal mb-2">{% block nombre_sorteo %}
+              {% if sorteo.esta_disponible%}
+              {{sorteo.get_nombre}}
+              {%else%}
+              <del>{{sorteo.get_nombre}}</del>
+              {%endif%}
+              {% endblock %}</h1>
               <h5 class="text-white text-normal opacity-80 mb-4">{% block descripcion_sorteo %}{{sorteo.get_descripcion}} {% endblock %}</h5>
               {% block cuenta_regresiva %}
               <div class="countdown countdown-inverse" data-date-time="{{sorteo.get_fecha_finalizacion_regresiva}} 12:59:59">
@@ -77,6 +83,7 @@
               <h5 class="text-normal text-muted mb-4">{% block titulo_user %}¡Hace click en el boton participar y listo! {% endblock %}</h5>
               {% endif %}
               {% block form %}
+              {% if sorteo.esta_disponible%}
               <form action="." method="post">
                 {% csrf_token %}
                 {% if not user.is_authenticated %}
@@ -94,6 +101,9 @@
                 {% endif %}
                 <button class="btn btn-primary" type="submit"></i>&nbsp;Participar</button>
               </form>
+              {%else%}
+                Este sorteo ya ha finalizado
+              {%endif%}
               {% endblock %}
               {% block boton %}
               {% endblock %}
