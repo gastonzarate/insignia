@@ -23,6 +23,7 @@ Inscriptos
 {%block list_here%}
 <li><a href="{% url 'tienda_admin_sorteos' %}">Sorteos</a></li>
 <li class="active">Inscriptos</li>
+<li>{{sorteo.get_nombre}}</li>
 {%endblock%}
 
 {% block sorteo %}
@@ -131,7 +132,10 @@ active
             <div class="ibox float-e-margins">
                 
             <div class="ibox-content">
-                
+                <h3>{{sorteo.get_nombre}}</h3>
+                <p>Del {{sorteo.get_fecha_inicio}} al {{sorteo.get_fecha_finalizacion}}</p>
+                <p>{{sorteo.get_estado}}</p>
+                <p>{{sorteo.get_cantidad_inscriptos}} inscriptos</p>                
                 <div class="table-responsive">
                         
                     <div class="text-right m-t-xs m-b-xs m-r-xs">
@@ -200,7 +204,7 @@ active
             $("#modal-form-categoria-producto").modal('hide');//ocultamos el modal
             $('body').removeClass('modal-open');    
 
-            location.href = "{% url 'sortear' %}" + "?sorteo_id=" + {{sorteo}};
+            location.href = "{% url 'sortear' %}" + "?sorteo_id=" + {{sorteo.id}};
 
         }
 

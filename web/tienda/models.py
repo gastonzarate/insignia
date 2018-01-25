@@ -4,6 +4,7 @@ from django.urls import reverse
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser
 from django.utils.timezone import now
+from datetime import timedelta
 
 
 class Estrella(models.Model):
@@ -628,7 +629,8 @@ class Sorteo(models.Model):
         return reverse('sorteo', kwargs={"sorteo_id":self.id})
 
     def get_fecha_finalizacion_regresiva(self):
-        return "%i/%i/%i" % (self.fecha_finalizacion.month,self.fecha_finalizacion.day+1,self.fecha_finalizacion.year)
+        fecha = self.fecha_finalizacion+timedelta(1)
+        return "%i/%i/%i" % (fecha.month,fecha.day,fecha.year)
 
 class Participantes(models.Model):
     nombre = models.CharField(max_length=256,blank=True,null=True)
