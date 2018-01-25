@@ -1,0 +1,13 @@
+¡Gracias por tu compra!
+
+Este es el detalle de lo que has comprado:
+
+{% for detalle in compra %}
+{{detalle.get_ejemplar.get_prenda.get_nombre}} x {{detalle.get_cantidad}} = {{detalle.get_subtotal}}
+{% endfor %}
+
+{% if compra.get_envio %}
+Total: {{compra.get_total_con_envio}}
+{% else %}
+Total : {{compra.get_total}}
+{%endif%}

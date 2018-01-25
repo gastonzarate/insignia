@@ -1,0 +1,14 @@
+¡Bienvenido a {{company}}!
+
+Hola {{name}}:
+Gracias por registrarte en {{company}}.
+¡Estamos encantados de poder darte la bienvenida!
+
+Puedes ver el catalogo de nuestros productos accediendo al siguiente enlace:
+
+{{url_catalogo}}
+
+No dudes en ponerte en contacto con nosotros escribiendo a soyinsignia@gmail.com en cualquier momento en que consideres necesaria nuestra ayuda. Estamos disponibles para ti.
+
+Saludos,
+{{company}}

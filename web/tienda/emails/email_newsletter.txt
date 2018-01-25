@@ -1,0 +1,11 @@
+{{company}}
+
+Suscripcion Newsletter
+
+Te damos la bienvenida a {{company}}
+
+Cada dia nos esforzamos mucho por brindarte un servicio mejor y por que nuestros productos tenga un valor real.
+
+Para lograr esto debemos estar 100% al lado de nuestro cliente. Te brindaremos siempre ofertas y descuentos únicos para vos.
+
+¡Saludos!

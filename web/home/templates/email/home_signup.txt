@@ -9,7 +9,7 @@ Para confirmar, por favor haz click en el siguiente enlace:
 <a href="{{url}}">Confirmar Correo Electrónico</a>
 
 Saludos,
-Equipo de Felicidad de {{company}}.
+{{company}}.
 
 
 {% include 'email/home_footer_unsubscribe.txt' %}
