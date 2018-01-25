@@ -79,8 +79,12 @@ active
                         <tbody>
                         {% for sorteo in sorteos %}
                         <tr>
-                            <td><input type="radio" name="sorteo_id" id="{{sorteo.id}}"></td>
-                            <td><a href="{% url 'tienda_admin_editar_sorteo' %}?sorteo_id={{sorteo.id}}"">{{sorteo.get_nombre}}</a></td>
+                            <td><input type="radio" name="sorteo_id" {%if sorteo.esta_disponible%}id="{{sorteo.id}}{%endif%}"></td>
+                            <td>{%if sorteo.esta_disponible%}
+                            <a href="{% url 'tienda_admin_editar_sorteo' %}?sorteo_id={{sorteo.id}}">{{sorteo.get_nombre}}</a>
+                            {%else%}{{sorteo.get_nombre}}
+                            {%endif%}
+                            </td>
                             <td>{{sorteo.get_descripcion}}</td>
                             <th>{{sorteo.get_fecha_inicio}}</th>
                             <th>{{sorteo.get_fecha_finalizacion}}</th>
@@ -113,8 +117,8 @@ active
                 location.href = "{% url 'tienda_admin_editar_sorteo' %}?sorteo_id=" + id;
             }else{
                 swal({
-                    title: "Debe seleccionar un producto",
-                    text: "Seleccione el producto que desea editar."
+                    title: "Debe seleccionar un sorteo disponible",
+                    text: "Seleccione el sorteo que desea editar."
                 });
             }
         });
@@ -141,7 +145,7 @@ active
             });
             }else{
                 swal({
-                    title: "Debe seleccionar un sorteo",
+                    title: "Debe seleccionar un sorteo disponible",
                     text: "Seleccione el sorteo que desea eliminar."
                 });
             }

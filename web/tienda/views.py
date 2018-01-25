@@ -565,6 +565,7 @@ def EditarSorteo(request):
 
 def Sorteos(request,sorteo_id):
     sorteo = Sorteo.objects.get(id=sorteo_id)
+    sorteo.verificar_finalizacion()
     if request.method=="POST":
         form = ParticipanteForm(request.POST)
         if request.user.is_authenticated:
@@ -592,7 +593,7 @@ def Gracias(request,participante_id):
 @transaction.non_atomic_requests
 def Sortear(request):
     sorteo = request.GET.get("sorteo_id")
-
+    sorteo.verificar_finalizacion()
     if (Participantes.objects.filter(sorteo_id=sorteo,ganador=True).exists()):
         ganador_anterior = Participantes.objects.get(sorteo_id=sorteo,ganador=True)
         ganador_anterior.set_es_ganador(False)

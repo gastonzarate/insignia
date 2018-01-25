@@ -602,6 +602,9 @@ class Sorteo(models.Model):
     def get_estado(self):
         return self.estado
 
+    def esta_disponible(self):
+        return self.estado.esta_disponible()
+
     def set_datos(self,sorteo):
         self.nombre=sorteo.nombre
         self.descripcion = sorteo.descripcion
@@ -625,7 +628,7 @@ class Sorteo(models.Model):
         return reverse('sorteo', kwargs={"sorteo_id":self.id})
 
     def get_fecha_finalizacion_regresiva(self):
-        return "%i/%i/%i" % (self.fecha_finalizacion.month,self.fecha_finalizacion.day,self.fecha_finalizacion.year)
+        return "%i/%i/%i" % (self.fecha_finalizacion.month,self.fecha_finalizacion.day+1,self.fecha_finalizacion.year)
 
 class Participantes(models.Model):
     nombre = models.CharField(max_length=256,blank=True,null=True)
