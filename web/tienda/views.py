@@ -595,9 +595,11 @@ def Sortear(request):
 
     participantes = Participantes.objects.filter(sorteo_id=sorteo)
     rango = (len(participantes)) -1
-    id_ganador = randint(0,rango)
-    ganador = participantes[id_ganador]
-    ganador.set_es_ganador(True)
-    ganador.save()
-
+    if rango>0:
+        id_ganador = randint(0,rango)
+        ganador = participantes[id_ganador]
+        ganador.set_es_ganador(True)
+        ganador.save()
+    else:
+        ganador=""    
     return render(request, template_name='admin_sorteos_inscriptos.html', context={'inscriptos':Participantes.objects.filter(sorteo_id=sorteo).order_by('fecha_inscripto'),'sorteo': sorteo,'ganador':ganador})

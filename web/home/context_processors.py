@@ -20,4 +20,4 @@ def carrito_compra(request):
         return {"carritocompra":""}
 
 def company(request):
-    return os.environ.get("COMPANY")
+    return os.environ.get("COMPANY","")

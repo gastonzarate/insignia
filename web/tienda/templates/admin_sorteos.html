@@ -74,15 +74,13 @@ active
                             <th>Cantidad Inscriptos</th>
                             <th>Inscriptos</th>
                             <th>Link</th>
-
-
                         </tr>
                         </thead>
                         <tbody>
                         {% for sorteo in sorteos %}
                         <tr>
                             <td><input type="radio" name="sorteo_id" id="{{sorteo.id}}"></td>
-                            <td><a href="#">{{sorteo.get_nombre}}</a></td>
+                            <td><a href="{% url 'tienda_admin_editar_sorteo' %}?sorteo_id={{sorteo.id}}"">{{sorteo.get_nombre}}</a></td>
                             <td>{{sorteo.get_descripcion}}</td>
                             <th>{{sorteo.get_fecha_inicio}}</th>
                             <th>{{sorteo.get_fecha_finalizacion}}</th>
@@ -90,8 +88,6 @@ active
                             <th>{{sorteo.get_cantidad_inscriptos}}</th>
                             <th><a class="btn btn-default" href="{% url 'admin_sorteo_inscriptos' sorteo_id=sorteo.id %}">Ver</a></th>
                             <th><a class="btn btn-default" href="{{sorteo.get_link}}">Ver</a></th>
-
-
                         </tr>
                         {%endfor%}
                         </tbody>
