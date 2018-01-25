@@ -524,8 +524,13 @@ def EliminarDetalle(request,detalle_id):
     else:
         return HttpResponseRedirect(reverse("catalogo"))
 
+def verificar_sorteos_disponibles():
+    for sorteo in Sorteo.objects.filter(estado_id=1):
+        sorteo.verificar_finalizacion()
+
 def ListaSorteos(request):
     template_name = "admin_sorteos.html"  
+    verificar_sorteos_disponibles()
     return render(request,template_name=template_name,context={'sorteos':
         Sorteo.objects.all().order_by("estado_id")})
 

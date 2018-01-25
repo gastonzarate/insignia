@@ -3,6 +3,7 @@ from django.db import models
 from django.urls import reverse
 from s3direct.fields import S3DirectField
 from accounts.models import MyUser
+from django.utils.timezone import now
 
 
 class Estrella(models.Model):
@@ -610,6 +611,12 @@ class Sorteo(models.Model):
 
     def get_participantes(self):
         return Participantes.objects.filter(sorteo=self)
+
+    def verificar_finalizacion(self):
+        days_now = (now().date() - self.fecha_finalizacion).days
+        if(days_now > 0):
+            self.estado_id=2
+            self.save()
 
     def get_cantidad_inscriptos(self):
         return len(self.get_participantes())
