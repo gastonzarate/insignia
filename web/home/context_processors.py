@@ -18,3 +18,6 @@ def carrito_compra(request):
         return {"carritocompra":CarritoCompra.objects.get(user=request.user,estado=1)}
     else:
         return {"carritocompra":""}
+
+def company(request):
+    return os.environ.get("COMPANY")
