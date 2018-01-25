@@ -40,7 +40,7 @@
               <h1 class="text-white text-normal mb-2">{% block nombre_sorteo %}{{sorteo.get_nombre}} {% endblock %}</h1>
               <h5 class="text-white text-normal opacity-80 mb-4">{% block descripcion_sorteo %}{{sorteo.get_descripcion}} {% endblock %}</h5>
               {% block cuenta_regresiva %}
-              <div class="countdown countdown-inverse" data-date-time="{{sorteo.get_fecha_finalizacion_regresiva}} 12:00:00">
+              <div class="countdown countdown-inverse" data-date-time="{{sorteo.get_fecha_finalizacion_regresiva}} 12:59:59">
                 <div class="item">
                   <div class="days">00</div><span class="days_ref">Dias</span>
                 </div>
