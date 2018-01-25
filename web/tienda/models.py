@@ -244,7 +244,7 @@ class Prenda(models.Model):
         fself.save()
 
     def get_random_ejemplar(self):
-        if self.estado.is_stock:
+        if self.estado.is_stock():
             return Ejemplar.objects.filter(prenda__id=self.id,estado__id=1).first()
         else:
             return Ejemplar.objects.filter(prenda__id=self.id).first()
