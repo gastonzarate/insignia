@@ -1,6 +1,6 @@
 from random import shuffle, random, randint
-
-from django.core.serializers import json
+import json
+import os
 from django.http import HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
@@ -222,7 +222,7 @@ def NuevoEjemplar(request,prenda_id):
                 if seguir == "1":
                     return HttpResponseRedirect(reverse("tienda_admin_nuevo_ejemplar", kwargs={"prenda_id": prenda_id}))
                 else:
-                    return HttpResponseRedirect(reverse("admin_ejemplares"))
+                    return HttpResponseRedirect(reverse("admin_ejemplares",kwargs={"prenda_id": prenda_id}))
     else:
         ejemplar = prenda.get_random_ejemplar()
         if ejemplar:

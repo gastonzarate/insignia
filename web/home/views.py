@@ -140,10 +140,14 @@ class SignupVerified(TemplateView):
     template_name = 'home_signup_verified.html'
 
 def Unsubscribe(request):
-    user = request.user
-    user.set_subscribe_email(False)
-    user.save()
-
+    email = request.GET.get("email","")
+    if email:
+        sus = SuscriptoNewsletter.objects.filter(email=email)
+        sus.delete()
+    else:
+        user = request.user
+        user.set_subscribe_email(False)
+        user.save()
     return render(request,'home_unsubscribe.html',{})
 
 def suscribir(email):
