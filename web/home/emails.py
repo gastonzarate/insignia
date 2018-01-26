@@ -17,7 +17,7 @@ def email_notify_change_password(user):
 
 def email_verify_password(code,user):
     url =  Site.objects.get_current().domain + reverse('signup_verify') + '?code=' + str(code.code)
-    context = {'name': user.get_first_name(),'url': url, 'company':os.environ.get("COMPANY","")}
+    context = {'name': user.get_first_name(),'url': url, 'company':os.environ.get("COMPANY",""),'site_root':Site.objects.get_current().domain}
 
     message_html = get_template("email/home_signup.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Por favor confirma tu correo electrónico."
@@ -27,14 +27,14 @@ def email_verify_password(code,user):
 
 
 def email_welcome(user):
-    context = {'name': user.get_first_name(),'url_panel':  Site.objects.get_current().domain + reverse('turn_all'),
+    context = {'name': user.get_first_name(),'site_root':  Site.objects.get_current().domain,
                'company':os.environ.get("COMPANY","")}
 
     message_html = get_template("email/home_welcome.html").render(context)
     subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Insignia."
     message = get_template("email/home_welcome.txt").render(context)
 
-    send_email_hola(email=user.email, subject=subject,message=message, message_html=message_html)
+    send_email_hola(email="gaston.z195@gmail.com", subject=subject,message=message, message_html=message_html)
 
 
 

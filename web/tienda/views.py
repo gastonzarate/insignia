@@ -8,9 +8,22 @@ from tienda.forms import *
 from tienda.models import *
 from django.core.paginator import Paginator, EmptyPage, PageNotAnInteger
 from django.shortcuts import get_object_or_404
-from home.views import suscribir
 import mercadopago
 from django.db import transaction
+from tienda.models import SuscriptoNewsletter
+from accounts.models import MyUser
+
+def suscribir(email):
+    exito = True 
+    if not SuscriptoNewsletter.objects.filter(email=email).exists():
+        suscripto = SuscriptoNewsletter.objects.create(email=email)
+        exito=True
+    elif MyUser.objects.filter(email=email):
+        user = MyUser.objects.get(email=email)
+        user.set_subscribe_email(True)
+        user.save()
+        exito=True
+    return exito
 
 
 def DetalleVenta(request,venta_id):
@@ -124,7 +137,6 @@ def CatalogoView(request):
     return render(request,template_name='tienda_catalogo.html',context={'ejemplares':ejemplares,
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
                                                                         'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id,
-                                                                        'form':form,'exito':exito,
                                                                         'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
                                                                         'oferta1':oferta1(),'oferta2':oferta2()})
 

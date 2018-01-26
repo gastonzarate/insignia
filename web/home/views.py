@@ -11,17 +11,22 @@ from django.http import HttpResponseRedirect
 from django.views.generic import TemplateView
 from django.views.generic.base import View
 from django.views.generic.edit import FormView
-from home.emails import email_verify_password, email_welcome, email_contact_technical, \
-    email_contact_commercial
+from home.emails import email_verify_password, email_welcome
 from tienda.forms import NewsletterForm
 from tienda.models import SuscriptoNewsletter, PaginaPrincipalImagenes, CategoriaRopa, Prenda
 from .forms import SignupForm, LoginForm, SupportForm
+from tienda.views import oferta1,oferta2,mas_vendidas,categorias,suscribir
 
 
 
 class SignupView(FormView):
     template_name = 'home_signup.html'
     form_class = MyUserForm
+
+    def get(self, request,**kwargs):
+        return render(request,self.template_name,{'form':MyUserForm(),
+                                                'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                'oferta1':oferta1(),'oferta2':oferta2()})
 
     def form_valid(self, form):
         first_name = form.cleaned_data['first_name']
@@ -55,7 +60,7 @@ class SignupView(FormView):
             code = CodeValidator(code=_generate_code(), user=user)
             code.save()
 
-            #email_verify_password(code,user)
+            email_verify_password(code,user)
 
         return super(SignupView, self).form_valid(form)
 
@@ -67,7 +72,8 @@ class SignupEmailSentView(TemplateView):
     template_name = 'home_signup_email_sent.html'
 
     def get(self, request, *args, **kwargs):
-        return render(request,self.template_name)
+        return render(request,self.template_name,{'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                'oferta1':oferta1(),'oferta2':oferta2()})
 
 
 
@@ -97,6 +103,7 @@ class LoginView(FormView):
 
     def get(self, request,**kwargs):
         user = request.user
+
         if user.is_authenticated:
             if user.get_is_staff():
                 return HttpResponseRedirect(reverse('admin_home'))
@@ -104,7 +111,9 @@ class LoginView(FormView):
                 return HttpResponseRedirect(reverse('index'))
 
 
-        return render(request,self.template_name,{'form':LoginForm()})
+        return render(request,self.template_name,{'form':LoginForm(),
+                                                'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                'oferta1':oferta1(),'oferta2':oferta2()})
 
     def form_valid(self, form):
         email = form.cleaned_data['email']
@@ -136,8 +145,18 @@ class LogoutView(View):
 class SignupNotVerified(TemplateView):
     template_name = 'home_signup_not_verified.html'
 
+    def get(self, request, *args, **kwargs):
+        return render(request,self.template_name,{'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                'oferta1':oferta1(),'oferta2':oferta2()})
+
+
 class SignupVerified(TemplateView):
     template_name = 'home_signup_verified.html'
+
+    def get(self, request, *args, **kwargs):
+        return render(request,self.template_name,{'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                                'oferta1':oferta1(),'oferta2':oferta2()})
+
 
 def Unsubscribe(request):
     email = request.GET.get("email","")
@@ -150,22 +169,9 @@ def Unsubscribe(request):
         user.save()
     return render(request,'home_unsubscribe.html',{})
 
-def suscribir(email):
-    exito = True 
-    if not SuscriptoNewsletter.objects.filter(email=email).exists():
-        suscripto = SuscriptoNewsletter.objects.create(email=email)
-        exito=True
-    elif MyUser.objects.filter(email=email):
-        user = MyUser.objects.get(email=email)
-        user.set_subscribe_email(True)
-        user.save()
-        exito=True
-    return exito
 
 def HomeView(request):
-
     exito = False
-
     email_user = request.GET.get("email")
     if email_user:
         suscripto = SuscriptoNewsletter(email=email_user)

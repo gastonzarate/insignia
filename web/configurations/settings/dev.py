@@ -50,8 +50,8 @@ AUTHENTICATION_BACKENDS = (
 )
 
 
-EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER_DEBUG')
-EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD_DEBUG')
+EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
 MEDIA_URL = '/static/media/'
 MEDIA_ROOT = os.path.join(PROJECT_ROOT, "static/media/")

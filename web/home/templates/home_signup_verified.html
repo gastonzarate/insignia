@@ -1,20 +1,53 @@
-{% extends "home_login.html" %}
+{% extends 'index.html' %}
 
-{% block head %} 
-	{{ block.super}} 
-	<meta HTTP-EQUIV="REFRESH" CONTENT="4;URL={% url 'login_page' %}"> 
+{% block nav_home %}
 {% endblock %}
 
-{% block title %}Email Verificado{% endblock %}
-
-{% block titulo %}Email verificado{% endblock %}
-
-{% block redes_sociales %}{% endblock %}
-
-{% block error_form %}{% endblock %}
-
-{% block form %}
-	<p>Gracias por verificar su email. Ahora puede iniciar sesion. Presione ingresar o aguarde y sera redirijido automaticamente.</p>
-	<a href="{% url 'login_page' %}"><button class="login-btn">INGRESAR</button></a>
+{% block nav_login %}
+active
 {% endblock %}
 
+{% block contenido %}
+    <!-- Off-Canvas Wrapper-->
+    <div class="offcanvas-wrapper">
+      <!-- Page Title-->
+      <div class="page-title">
+        <div class="container">
+          <div class="column">
+            <h1>Correo verificado</h1>
+          </div>
+          <div class="column">
+            <ul class="breadcrumbs">
+              <li><a href="{% url 'index'%}">Inicio</a>
+              </li>
+              <li class="separator">&nbsp;</li>
+              <li><a href="{% url 'signup_page'%}">Registrarse</a></li>
+              <li class="separator">&nbsp;</li>
+              <li>Correo verificado</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <!-- Page Content-->
+      <div class="container padding-bottom-3x mb-2">
+        <div class="row">
+          <div class="col-md-12">
+            <h3 class="margin-bottom-1x text-center">¡Felicitaciones ya sos parte de Insignia!</h3>
+            <p class="text-center">Hemos verificado tu correo. Puedes ingresar a ver todos nuestros productos haciendo click en el siguiente boton</p>
+              <div class="text-center ">
+                <a class="btn btn-primary margin-bottom-none" href="{% url 'catalogo'%}">Catalogo</a>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </div>
+    {% block footer %}
+    {{block.super}}
+    {% block newsletter %}
+    {% endblock %}
+    {% endblock %}
+{% endblock %}
+  </body>
+</html>

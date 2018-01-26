@@ -13,11 +13,11 @@ active
       <div class="page-title">
         <div class="container">
           <div class="column">
-            <h1>Ingresar / Registrarse</h1>
+            <h1>Ingresar</h1>
           </div>
           <div class="column">
             <ul class="breadcrumbs">
-              <li><a href="index.html">Inicio</a>
+              <li><a href="{% url 'index'%}">Inicio</a>
               </li>
               <li class="separator">&nbsp;</li>
               <li>Iniciar Sesion</li>
@@ -47,7 +47,7 @@ active
                 {{form.password}}<span class="input-group-addon"><i class="icon-lock"></i></span>
               </div>
               <div class="d-flex flex-wrap justify-content-between padding-bottom-1x">
-               <a class="navi-link" href="account-password-recovery.html">¿Olvidaste tu contraseña?</a>
+               <a class="navi-link" href="{%url 'password_reset_page'%}">¿Olvidaste tu contraseña?</a>
               </div>
               <div class="text-center text-sm-right">
                 <button class="btn btn-primary margin-bottom-none" type="submit">Ingresar</button>
