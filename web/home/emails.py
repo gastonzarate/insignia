@@ -31,46 +31,15 @@ def email_welcome(user):
                'company':os.environ.get("COMPANY","")}
 
     message_html = get_template("email/home_welcome.html").render(context)
-    subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Codipay."
+    subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Insignia."
     message = get_template("email/home_welcome.txt").render(context)
 
     send_email_hola(email=user.email, subject=subject,message=message, message_html=message_html)
 
 
-def email_contact_technical(contact):
-    context = {'contact': contact}
-
-    message_html = ""
-    subject = "Soporte Tecnico"
-    message = get_template("email/home_contact.txt").render(context)
-    if not settings.DEBUG:
-        send_email_soporte(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
-    else:
-        send_email_hola(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
-
-
-def email_contact_commercial(contact):
-    context = {'contact': contact}
-
-    message_html = ""
-    subject = "Soporte Comercial"
-    message = get_template("email/home_contact.txt").render(context)
-    if not settings.DEBUG:
-        send_email_felicidad(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
-    else:
-        send_email_hola(email=settings.EMAIL_HOST_USER, subject=subject, message=message, message_html=message_html)
-
 
 def send_email_hola(email, subject,message, message_html,from_email="Company",user=None):
     send_email(email,subject,message,message_html,from_email,settings.EMAIL_HOST_USER,settings.EMAIL_HOST_PASSWORD)
-
-
-def send_email_soporte(email, subject,message, message_html,user=None):
-    send_email(email,subject,message,message_html,"Soporte",settings.EMAIL_HOST_USER_SOPORTE,settings.EMAIL_HOST_PASSWORD_SOPORTE)
-
-
-def send_email_felicidad(email, subject,message, message_html,user=None):
-    send_email(email,subject,message,message_html,"Felicidad",settings.EMAIL_HOST_USER_FELICIDAD,settings.EMAIL_HOST_PASSWORD_FELICIDAD)
 
 
 def send_email(email,subject,message,message_html,from_email,auth_user,auth_password,user=None):
