@@ -535,6 +535,9 @@ class SuscriptoNewsletter(models.Model):
     def __str__(self):
         return self.email
 
+    def get_email_completo(self):
+        return self.user if self.user.get_email() else self.email
+
     def get_email(self):
         return self.email
 

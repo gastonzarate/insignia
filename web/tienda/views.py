@@ -12,16 +12,19 @@ import mercadopago
 from django.db import transaction
 from tienda.models import SuscriptoNewsletter
 from accounts.models import MyUser
+from home.emails import email_newsletter,email_pago
 
 def suscribir(email):
     exito = True 
     if not SuscriptoNewsletter.objects.filter(email=email).exists():
         suscripto = SuscriptoNewsletter.objects.create(email=email)
         exito=True
+        email_newsletter(suscripto.get_email())
     elif MyUser.objects.filter(email=email):
         user = MyUser.objects.get(email=email)
         user.set_subscribe_email(True)
         user.save()
+        email_newsletter(user.get_email())
         exito=True
     return exito
 
@@ -403,6 +406,7 @@ def Pago(request):
         if payment['status'] == 201:
             if payment['response']['status'] == 'approved':
                 compra.pagar()
+                email_pago(compra)
                 return HttpResponseRedirect(reverse('checkout_listo',kwargs={"compra_id":compra.id}))
             else:
                 description = payment['response']['status']

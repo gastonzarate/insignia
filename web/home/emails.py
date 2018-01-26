@@ -6,6 +6,27 @@ from django.template.loader import get_template
 from django.core.mail import send_mail
 from django.conf import settings
 
+def email_newsletter(email):
+    context = {'company':os.environ.get("COMPANY","")}
+
+    message_html = get_template("email/home_newsletter.html").render(context)
+    subject = "Hola te damos la bienvenida al Newsletter Insignia."
+    message = get_template("email/home_newsletter.txt").render(context)
+
+    send_email_hola(email=email, subject=subject,message=message, message_html=message_html)
+
+def email_pago(carrito):
+    context = {'compra': carrito,'site_root':  Site.objects.get_current().domain,
+               'company':os.environ.get("COMPANY","")}
+
+    message_html = get_template("email/home_post_pago.html").render(context)
+    subject = "Feliciciones por tu compra."
+    message = get_template("email/home_post_pago.txt").render(context)
+
+    send_email_hola(email=compra.get_user().get_email(), subject=subject,message=message, message_html=message_html)
+
+
+
 def email_notify_change_password(user):
     context = {'name': user.get_first_name(),
                  'url':  Site.objects.get_current().domain + reverse('signup_page'), 'company':os.environ.get("COMPANY","")}
@@ -34,7 +55,7 @@ def email_welcome(user):
     subject = "Hola " + user.get_first_name() + ". Te damos la bienvenida a Insignia."
     message = get_template("email/home_welcome.txt").render(context)
 
-    send_email_hola(email="gaston.z195@gmail.com", subject=subject,message=message, message_html=message_html)
+    send_email_hola(email=user.get_email(), subject=subject,message=message, message_html=message_html)
 
 
 

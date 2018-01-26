@@ -1,8 +1,8 @@
-{{company}}
+Inisignia
 
 Suscripcion Newsletter
 
-Te damos la bienvenida a {{company}}
+Te damos la bienvenida a Insignia
 
 Cada dia nos esforzamos mucho por brindarte un servicio mejor y por que nuestros productos tenga un valor real.
 
