@@ -23,7 +23,7 @@ def email_pago(carrito):
     subject = "Feliciciones por tu compra."
     message = get_template("email/home_post_pago.txt").render(context)
 
-    send_email_hola(email=compra.get_user().get_email(), subject=subject,message=message, message_html=message_html)
+    send_email_hola(email=carrito.get_user().get_email(), subject=subject,message=message, message_html=message_html)
 
 
 

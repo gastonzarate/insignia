@@ -697,7 +697,7 @@
 <br>
 Este es el detalle de lo que has comprado:<br>
 &nbsp;
-<div style="text-align: left;">{% for detalle in compra %}<br>
+<div style="text-align: left;">{% for detalle in compra.get_detalle %}<br>
 {{detalle.get_ejemplar.get_prenda.get_nombre}} x {{detalle.get_cantidad}} = {{detalle.get_subtotal}}<br>
 {% endfor %}<br>
 <br>
