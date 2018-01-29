@@ -1,5 +1,4 @@
 {% load staticfiles %}
-{% load google_analytics %}
 <!DOCTYPE html>
 <html>
 
@@ -8,14 +7,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Codipay | Error 404</title>
+    <title>{{company}} | Error 404</title>
 
     <link href="{% static 'common/css/bootstrap.min.css' %}" rel="stylesheet">
     <link href="{% static 'common/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
 
-    <link href="{% static 'inspinia2/css/animate.css' %}" rel="stylesheet">
-    <link href="{% static 'inspinia2/css/style.css' %}" rel="stylesheet">
-    {% google_analytics %}
+    <link href="{% static 'admin/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
 </head>
 
 <body class="gray-bg">
