@@ -141,7 +141,7 @@ def CatalogoView(request):
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
                                                                         'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id,
                                                                         'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(), "exito":exito})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(), "exito":exito,"form":form})
 
 def Compras(request):
     template_name = 'tienda_productos_comprados.html'
