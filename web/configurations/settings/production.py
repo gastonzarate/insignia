@@ -5,15 +5,6 @@ import dj_database_url
 EMAIL_HOST_USER = os.environ.get('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD')
 
-#Email soporte@company.com
-EMAIL_HOST_USER_SOPORTE = os.environ.get('EMAIL_HOST_USER_SOPORTE')
-EMAIL_HOST_PASSWORD_SOPORTE = os.environ.get('EMAIL_HOST_PASSWORD_SOPORTE')
-
-#Email finanzas@company.com
-EMAIL_HOST_USER_FELICIDAD= os.environ.get('EMAIL_HOST_USER_FELICIDAD')
-EMAIL_HOST_PASSWORD_FELICIDAD = os.environ.get('EMAIL_HOST_PASSWORD_FELICIDAD')
-
-
 #Segure
 # Honor the 'X-Forwarded-Proto' header for request.is_secure()
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -21,7 +12,7 @@ SECURE_SSL_REDIRECT=True
 SESSION_COOKIE_SECURE=True
 CSRF_COOKIE_SECURE=True
 
-ADMINS=[('Support', EMAIL_HOST_USER_SOPORTE)]
+ADMINS=[('Support', "gaston.z195@gmail.com")]
 
 ALLOWED_HOSTS = ['insignia-sys.herokuapp.com','www.insigniaclothing.com.ar']
 
