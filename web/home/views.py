@@ -180,7 +180,7 @@ def HomeView(request):
 
     context = {}
     form = NewsletterForm
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form_newsletter = form(request.POST)
         if form_newsletter.is_valid():
             exito=suscribir(form_newsletter.cleaned_data['email'])

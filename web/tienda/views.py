@@ -79,7 +79,7 @@ def CatalogoView(request):
     orden_id = request.GET.get("orden_id") if request.GET.get("orden_id") else ""
 
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -141,14 +141,14 @@ def CatalogoView(request):
                                                                'categoria_id':categoria_id,'tamaño_id':tamaño_id,'orden_id':orden_id,
                                                                         'tamaños':Tamaño.objects.all(), 'subcategoria_id':subcategoria_id,
                                                                         'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2()})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(), "exito":exito})
 
 def Compras(request):
     template_name = 'tienda_productos_comprados.html'
     context = {}
     lista_detalles = []
     
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -170,7 +170,7 @@ def Compras(request):
         detalles = paginator.page(paginator.num_pages) 
 
     return render(request,template_name=template_name,context={'detalles': detalles,'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form, "exito":exito})
 
 def Clientes(request):
     template_name = 'tienda_clientes.html'
@@ -188,7 +188,7 @@ def PrendaVerMas(request,prenda_id):
     id_col = request.GET.get("id_col")
 
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -213,7 +213,7 @@ def PrendaVerMas(request,prenda_id):
     context['prendas_mas_vendidas'] = mas_vendidas()
     context["oferta1"] = oferta1()
     context["oferta2"] = oferta2()
-    
+    context["exito"]=exito
     
     return render(request,template_name=template_name,context=context)
 
@@ -311,7 +311,7 @@ def CheckoutView(request):
     template_name = 'tienda_checkout_envio.html'
     tipo_envio = request.GET.get('tipo_envio','')
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -328,7 +328,7 @@ def CheckoutView(request):
         return HttpResponseRedirect(reverse('checkout_pago'))
 
     return render(request,template_name,{'categorias':CategoriaRopa.objects.all(),'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form,"exito":exito})
 
 
 def Direccion(request):
@@ -336,7 +336,7 @@ def Direccion(request):
     user = request.user
  
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -365,7 +365,7 @@ def Direccion(request):
             form_envio = EnvioForm(initial={'nombre':user.get_first_name(),'apellido':user.get_last_name(),
                 'celular':user.get_cel(),'email':user.get_email()})
     return render(request,template_name=template_name,context={'form_envio':form_envio,'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form,'provincia':provincia})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form,'provincia':provincia,"exito":exito})
 
 
 @transaction.non_atomic_requests
@@ -373,7 +373,7 @@ def Pago(request):
     user = request.user
     
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -418,7 +418,7 @@ def Pago(request):
     return render(request,'tienda_checkout_pago.html',{'code':code,'description':description,
                                             'PUBLIC_KEY_MP': os.environ.get('PUBLIC_KEY_MP'),
                                             'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form,"exito":exito})
 
 def notificacion_pago(id):
     opciones ={
@@ -465,7 +465,7 @@ def notificacion_pago(id):
 def Listo(request,compra_id):
     compra = CarritoCompra.objects.get(id=compra_id)
     exito = False
-    if request.method=="POST":
+    if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
         if form.is_valid():
             exito=suscribir(form.cleaned_data['email'])
@@ -474,7 +474,7 @@ def Listo(request,compra_id):
   
     return render(request,'tienda_checkout_listo.html',{'compra':compra,
                                             'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                            'oferta1':oferta1(),'oferta2':oferta2(),'form':form,"exito":exito})
 
 
 @transaction.non_atomic_requests
@@ -518,14 +518,14 @@ def CarritoView(request):
         compra.verificar_compra()
         
         exito = False
-        if request.method=="POST":
+        if request.method=="POST" and request.GET.get("nn")=="nn":
             form = NewsletterForm(request.POST)
             if form.is_valid():
                 exito=suscribir(form.cleaned_data['email'])
         else:
             form = NewsletterForm()
         return render(request, "tienda_carrito.html",{'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form})
+                                                                        'oferta1':oferta1(),'oferta2':oferta2(),'form':form,"exito":exito})
     else:
         return HttpResponseRedirect(reverse('catalogo'))
 
