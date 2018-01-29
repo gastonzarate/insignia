@@ -373,8 +373,11 @@ class DetalleCarrito(models.Model):
             self.delete()
             return True
         elif not self.ejemplar.hay_stock(self.cantidad):
-            self.cantidad = self.ejemplar.get_cantidad() 
-            return True
+            if self.ejemplar.get_estado().es_stock()
+                self.cantidad = self.ejemplar.get_cantidad() 
+                return True
+            else:
+                self.delete()
         else:
             return False
 
