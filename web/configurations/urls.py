@@ -17,12 +17,11 @@ from django.conf import settings
 from django.conf.urls import url,include
 from django.contrib import admin
 from django.views.generic import TemplateView
-
 from django.views.static import serve
-
 from home.views import HomeView
 
-handler404 = 'home.views.handler404'
+handler404='home.views.custom_404'
+handler500='home.views.custom_500'
 
 urlpatterns = [
     url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),

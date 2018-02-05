@@ -204,3 +204,10 @@ def InfoTyc(request):
 
 def InfoDevoluciones(request):
     return render(request,'home_info_devoluciones.html',context=None)
+
+def custom_404(request):
+    return render(request,'404.html',{},status=404)
+
+
+def custom_500(request):
+    return render(request,'500.html',{},status=500)
