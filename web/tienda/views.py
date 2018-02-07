@@ -147,6 +147,7 @@ def Compras(request):
     template_name = 'tienda_productos_comprados.html'
     context = {}
     lista_detalles = []
+    exito = False
     
     if request.method=="POST" and request.GET.get("nn")=="nn":
         form = NewsletterForm(request.POST)
@@ -608,7 +609,7 @@ def Gracias(request,participante_id):
 
 @transaction.non_atomic_requests
 def Sortear(request):
-    sorteo = request.GET.get("sorteo_id")
+    sorteo = Sorteo.objects.get(id=request.GET.get("sorteo_id"))
     sorteo.verificar_finalizacion()
     if (Participantes.objects.filter(sorteo_id=sorteo,ganador=True).exists()):
         ganador_anterior = Participantes.objects.get(sorteo_id=sorteo,ganador=True)

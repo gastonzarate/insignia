@@ -2,14 +2,18 @@
 {% block titulo %}
 Insignia | Gracias!
 {% endblock %}
-{% block nombre_sorteo %} Gracias por participar {{inscripto.get_nombre}} {% endblock %}
+{% block nombre_sorteo %}Solo un paso más{{inscripto.get_nombre}} {% endblock %}
 
-{% block descripcion_sorteo %} Estas participando en: {{participante.get_sorteo.get_nombre}} {% endblock %}
-
-{% block cuenta_regresiva %} {% endblock %}
+{% block descripcion_sorteo %} Síguenos en nuestra pagina de Facebook y ya estaras participando!
+ {% endblock %}
+{% block cuenta_regresiva %} 
+<a class="social-button shape-circle sb-facebook sb-light-skin" href="https://www.facebook.com/insigniacloth" target="_blank"><i class="socicon-facebook"></i></a>{% endblock %}
 {% block boton_participar %}
 {% endblock %}
-
+{% block redes %}
+<p class="text-white mb-2 pt-3" style="margin-top: 15px;">Enterate de nuestras ofertas en:</p>
+<div class=""><a class="social-button shape-circle sb-instagram sb-light-skin" href="https://www.instagram.com/insigniacloth/"><i class="socicon-instagram"></i></a></div>
+{% endblock %}
 {% block titulo_form %} Conocer más {% endblock %}
 {% block titulo_no_user %} ¿Te gustaria ver nuestros productos? {% endblock %}
 {% block titulo_user %} ¿Te gustaria ver nuestros productos? {% endblock %}

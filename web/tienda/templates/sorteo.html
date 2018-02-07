@@ -13,7 +13,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <!-- Favicon and Apple Icons-->
     <link rel="icon" type="image/x-icon" href="{% static 'common/img/favicon.ico' %}">
-    <link rel="icon" type="image/png" href="{% static 'common/img/favicon.png' %}">
     <link rel="apple-touch-icon" href="{% static 'common/img/touch-icon-iphone.png' %}">
     <link rel="apple-touch-icon" sizes="152x152" href="{% static 'common/img/touch-icon-ipad.png' %}">
     <link rel="apple-touch-icon" sizes="180x180" href="{% static 'common/img/touch-icon-iphone-retina.png' %}">
@@ -45,6 +44,7 @@
               {%endif%}
               {% endblock %}</h1>
               <h5 class="text-white text-normal opacity-80 mb-4">{% block descripcion_sorteo %}{{sorteo.get_descripcion}} {% endblock %}</h5>
+
               {% block cuenta_regresiva %}
               <div class="countdown countdown-inverse" data-date-time="{{sorteo.get_fecha_finalizacion_regresiva}} 12:59:59">
                 <div class="item">
@@ -68,7 +68,9 @@
             </div>
             <div class="w-100 text-center">
               <p class="text-white mb-2">+54 9 351 800-0494</p><a class="navi-link-light" href="mailto:support@unishop.com">soyinsginia@gmail.com</a>
+              {% block redes %}
               <div class="pt-3"><a class="social-button shape-circle sb-facebook sb-light-skin" href="https://www.facebook.com/insigniacloth"><i class="socicon-facebook"></i></a><a class="social-button shape-circle sb-instagram sb-light-skin" href="https://www.instagram.com/insigniacloth/"><i class="socicon-instagram"></i></a></div>
+              {% endblock %}
             </div>
           </div>
         </div>

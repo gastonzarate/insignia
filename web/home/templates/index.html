@@ -64,6 +64,7 @@
           <li class="has-children"><span><a href="{% url 'login_page' %}"><span>Iniciar Sesion</span></a></span></li>
           {%endif%}
           <li class="has-children active"><span><a href="{% url 'index' %}"><span>Inicio</span></a></span></li>
+          <li class="has-children"><span><a href="{% url 'admin_home' %}"><span>Dashboard</span></a></span></li>
           <li class="has-children"><span><a href="{% url 'compras' %}"><span>Mis Compras</span></a></span></li>
           {%block categorias_desktop%}
           <li class="has-children"><span><a href="{% url 'catalogo' %}">Categorias</a><span class="sub-menu-toggle"></span></span>
