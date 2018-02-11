@@ -499,7 +499,7 @@ def AgregarCarrito(request):
         return HttpResponseRedirect(next)
 
     else:
-        return HttpResponseRedirect(reverse('login_page',kwargs={"prenda_id":ejemplar.get_prenda().id}))
+        return HttpResponseRedirect(reverse('login_page')+"?next="+reverse("tienda_catalogo_ver_mas",kwargs={"prenda_id":ejemplar.get_prenda().id}))
 
 def oferta1():
     return Prenda.objects.all().exclude(estado_id=3).order_by("-descuento").first()

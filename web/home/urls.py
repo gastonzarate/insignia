@@ -16,7 +16,7 @@ urlpatterns = [
     url(r'^signup/verify/yes/$', SignupVerified.as_view(), name='signup_verified_page'),
     url(r'^signup/verify/not/$', SignupNotVerified.as_view(), name='signup_not_verified_page'),
     url(r'^signup/verify/$', SignupVerifyView.as_view(), name='signup_verify'),
-    url(r'^accounts/login/$', LoginView.as_view(), name='login_page'),
+    url(r'^accounts/login/$', LoginView, name='login_page'),
     url(r'^password/reset/$', password_reset,{'template_name':'home_password_reset.html',
                                               'email_template_name':'email/home_reset_password.txt',
                                               'html_email_template_name':'email/home_reset_password.html',
