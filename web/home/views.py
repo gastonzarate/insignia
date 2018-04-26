@@ -96,46 +96,46 @@ class SignupVerifyView(View):
 
         return HttpResponseRedirect(reverse('signup_verified_page'))
 
-class LoginView(FormView):
+def LoginView(request):
     template_name = 'home_login.html'
     form_class = LoginForm
     is_staff = False
 
-    def get(self, request,**kwargs):
-        user = request.user
+    user = request.user
 
-        if user.is_authenticated:
-            if user.get_is_staff():
-                return HttpResponseRedirect(reverse('admin_home'))
-            else:
-                return HttpResponseRedirect(reverse('index'))
-
-
-        return render(request,self.template_name,{'form':LoginForm(),
-                                                'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
-                                                'oferta1':oferta1(),'oferta2':oferta2()})
-
-    def form_valid(self, form):
-        email = form.cleaned_data['email']
-        password = form.cleaned_data['password']
-
-        user = authenticate(username=email, password=password)
-        if user is not None and user.verify_email:
-            self.is_staff = user.get_is_staff
-            if not user.is_active:
-                user.set_is_active(True)
-                user.save()
-            login(self.request, user)
-
+    if user.is_authenticated:
+        if user.get_is_staff():
+            return HttpResponseRedirect(reverse('admin_home'))
         else:
-            # Return an 'invalid login' error message.
-            form.add_error("email","El email o password son invalidos")
-            return self.form_invalid(form)
+            return HttpResponseRedirect(reverse('index'))
+    
+    if request.method=="POST":
+        form = LoginForm(request.POST)
+        if form.is_valid():
+            email = form.cleaned_data['email']
+            password = form.cleaned_data['password']
 
-        return super(LoginView, self).form_valid(form)
+            user = authenticate(username=email, password=password)
+            if user is not None and user.verify_email:
+                if not user.is_active:
+                    user.set_is_active(True)
+                    user.save()
+                login(request, user)
+                next = request.GET.get("next")
+                if next:
+                    return HttpResponseRedirect(next)
+                else :
+                    return HttpResponseRedirect(reverse('index'))
+            else:
+                # Return an 'invalid login' error message.
+                form.add_error("email","El email o password son invalidos")
+    else:
+        form = LoginForm()
 
-    def get_success_url(self):
-            return reverse('index')
+    return render(request,template_name,{'form':form,
+                                            'categorias':categorias(),'prendas_mas_vendidas': mas_vendidas(),
+                                            'oferta1':oferta1(),'oferta2':oferta2()})
+
 
 class LogoutView(View):
     def get(self, request):
