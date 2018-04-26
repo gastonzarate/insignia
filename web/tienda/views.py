@@ -200,14 +200,16 @@ def PrendaVerMas(request,prenda_id):
 
     prenda = Prenda.objects.get(id=prenda_id)
     #Obtengo todos los ejemplares
-    ejemplares = Ejemplar.objects.filter(prenda=prenda).order_by("precio")
+    tamaños = Tamaño.objects.filter(id__in=Ejemplar.objects.filter(prenda=prenda,estado__id=1).values("tamaño").order_by("precio"))
+    colores = Color.objects.filter(id__in=Ejemplar.objects.filter(prenda=prenda,estado__id=1).values("color").order_by("precio"))
     #Obtengo el ejemplar de precio mas bajo
     if id_tam or id_col:
         ejemplar = Ejemplar.objects.get(prenda=prenda,tamaño_id=id_tam,color_id=id_col)
     else:
-        ejemplar = ejemplares.first()
+        ejemplar = Ejemplar.objects.filter(prenda=prenda,estado__id=1).order_by("precio").first()
     context["prenda"]=prenda
-    context["ejemplares"]=ejemplares
+    context["tamaños"]=tamaños
+    context["colores"]=colores
     context["ejemplar"]=ejemplar
 
     context['categorias'] = categorias()
@@ -480,7 +482,7 @@ def Listo(request,compra_id):
 
 @transaction.non_atomic_requests
 def AgregarCarrito(request):
-    ejemplar = get_object_or_404(Ejemplar,prenda_id=request.GET.get("prenda_id"), color_id=request.GET.get("color_id"),tamaño_id=request.GET.get("tamaño_id"))
+    ejemplar = get_object_or_404(Ejemplar,prenda_id=request.GET.get("prenda_id"), color_id=request.GET.get("color_id"),tamaño_id=request.GET.get("tamaño_id"),estado__id=1)
     cantidad = int(request.GET.get("cantidad","1"))
     if request.GET.get("next"):
         next = request.GET.get("next").replace(".-.", "&")

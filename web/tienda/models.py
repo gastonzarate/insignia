@@ -243,7 +243,7 @@ class Prenda(models.Model):
         self.foto3=prenda.foto3
         self.foto4=prenda.foto4
         self.foto5=prenda.foto5
-        fself.save()
+        self.save()
 
     def get_random_ejemplar(self):
         if self.estado.es_stock():
@@ -369,7 +369,7 @@ class DetalleCarrito(models.Model):
         return self.precio if self.precio else self.get_ejemplar().get_precio()
 
     def comprobar_stock(self):
-        if self.ejemplar.get_estado().id ==3 or self.ejemplar.get_prenda().get_estado().id==3:
+        if self.ejemplar.get_estado().id==3 or self.ejemplar.get_prenda().get_estado().id==3:
             self.delete()
             return True
         elif not self.ejemplar.hay_stock(self.cantidad):

@@ -63,8 +63,8 @@
                   <label for="size">Tamaños</label>
                   <select class="form-control" id="size" name="select-tamaño">
                     <option value="">Elegir tamaño</option>
-                    {% for ejemplar in ejemplares %}
-                    <option value="{{ejemplar.get_tamaño.id}}">{{ejemplar.get_tamaño}}</option>
+                    {% for tamaño in tamaños %}
+                    <option value="{{tamaño.id}}">{{tamaño}}</option>
                     {% endfor %}
                   </select>
                 </div>
@@ -74,8 +74,8 @@
                   <label for="color">Color</label>
                   <select class="form-control" id="color" name="select-color">
                     <option value="">Elegir Color</option>
-                    {% for ejemplar in ejemplares %}
-                    <option value="{{ejemplar.get_color.id}}">{{ejemplar.get_color}}</option>
+                    {% for color in colores %}
+                    <option value="{{colores.id}}">{{color}}</option>
                     {% endfor %}
                   </select>
                 </div>
@@ -84,9 +84,7 @@
                 <div class="form-group">
                   <label for="quantity">Cantidad</label>
                   <select class="form-control" id="quantity" name="select-cantidades">
-                    {% for cant in ejemplar.get_cantidad_range %}
-                    <option>{{forloop.counter}}</option>
-                    {% endfor %}
+                  	<option>---</option>
                   </select>
                 </div>
               </div>
@@ -149,6 +147,7 @@
 	      	$("select[name=select-tamaño]").change(function(){
 
 	      		let id_tam = $("select[name=select-tamaño]").val();
+
 	      		if(id_tam){
 	            	let request = $.ajax({
 	                    type: "GET",
@@ -161,7 +160,7 @@
 	                request.done(function(response){
 
 	                    $("select[name=select-color]").html(response.colores);
-	                    
+	            		$("select[name=select-cantidades]").empty();        
 	                });
 	            }
 
