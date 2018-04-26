@@ -206,6 +206,9 @@ class Prenda(models.Model):
     def get_ejemplares(self):
         return Ejemplar.objects.filter(prenda=self)
 
+    def get_tamaños(self):
+        return Tamaño.objects.filter(id__in=Ejemplar.objects.filter(prenda=self,estado__id=1).values("tamaño"))
+
     def get_cantidad_vendidas(self):
         return self.cantidad_vendidas if self.cantidad_vendidas else 0
 
