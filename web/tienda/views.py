@@ -198,7 +198,7 @@ def PrendaVerMas(request,prenda_id):
     context['exito']=exito
     context['form']=form
 
-    prenda = Prenda.objects.get(id=prenda_id)
+    prenda = get_object_or_404(Prenda,id=prenda_id)
     #Obtengo todos los ejemplares
     ejemplares = Ejemplar.objects.filter(prenda=prenda).order_by("precio")
     #Obtengo el ejemplar de precio mas bajo
