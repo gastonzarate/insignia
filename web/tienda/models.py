@@ -243,7 +243,7 @@ class Prenda(models.Model):
         self.foto3=prenda.foto3
         self.foto4=prenda.foto4
         self.foto5=prenda.foto5
-        fself.save()
+        self.save()
 
     def get_random_ejemplar(self):
         if self.estado.es_stock():
