@@ -206,6 +206,9 @@ class Prenda(models.Model):
     def get_ejemplares(self):
         return Ejemplar.objects.filter(prenda=self)
 
+    def get_tamaños(self):
+        return Tamaño.objects.filter(id__in=Ejemplar.objects.filter(prenda=self,estado__id=1).values("tamaño"))
+
     def get_cantidad_vendidas(self):
         return self.cantidad_vendidas if self.cantidad_vendidas else 0
 
@@ -369,7 +372,7 @@ class DetalleCarrito(models.Model):
         return self.precio if self.precio else self.get_ejemplar().get_precio()
 
     def comprobar_stock(self):
-        if self.ejemplar.get_estado().id ==3 or self.ejemplar.get_prenda().get_estado().id==3:
+        if self.ejemplar.get_estado().id==3 or self.ejemplar.get_prenda().get_estado().id==3:
             self.delete()
             return True
         elif not self.ejemplar.hay_stock(self.cantidad):

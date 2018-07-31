@@ -65,7 +65,7 @@ active
                     {%else%}
                       <button class="btn btn-outline-danger btn-sm" disabled>Sin Stock</button>
                     {%endif%}
-                      <p style="font-size: 10px;">{%for ejem in ejemplar.get_prenda.get_ejemplares%}{%if not forloop.first%}-{%endif%}{{ejem.get_tamaño}} {%endfor%}</p>
+                      <p style="font-size: 10px;">{%for tamaño in ejemplar.get_prenda.get_tamaños%}{%if not forloop.first%}-{%endif%}{{tamaño}} {%endfor%}</p>
                   
                   </div>
                 </div>

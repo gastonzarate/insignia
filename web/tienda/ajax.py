@@ -83,7 +83,7 @@ def ColoresDeTalle(request):
     prenda_id=request.GET.get("prenda_id")
     tamaño_id=request.GET.get("tamaño_id")
     colores ="<option value="">------</option>"
-    for ejemplar in Ejemplar.objects.filter(prenda_id=prenda_id,tamaño_id=tamaño_id):
+    for ejemplar in Ejemplar.objects.filter(prenda_id=prenda_id,tamaño_id=tamaño_id,estado__id=1):
         colores+='<option value="%i">%s</option>' %(ejemplar.get_color().id,ejemplar.get_color())
     return JsonResponse({'colores':colores})
 
@@ -92,10 +92,11 @@ def CantidadDeColoresTamaño(request):
     tamaño_id=request.GET.get("tamaño_id")
     color_id=request.GET.get("color_id")
     cantidades ="<option value="">------</option>"
-    ejemplar = Ejemplar.objects.filter(prenda_id=prenda_id, tamaño_id=tamaño_id, color_id=color_id).first()
-    for i in ejemplar.get_cantidad_range():
-        cantidades+='<option value="%i">%i</option>' %(i+1,i+1)
-    return JsonResponse({'cantidades':cantidades,"precio":ejemplar.get_subtotal() if ejemplar else 0})
+    ejemplar = Ejemplar.objects.filter(prenda_id=prenda_id, tamaño_id=tamaño_id, color_id=color_id,estado__id=1).first()
+    if ejemplar:
+        for i in ejemplar.get_cantidad_range():
+            cantidades+='<option value="%i">%i</option>' %(i+1,i+1)
+    return JsonResponse({'cantidades':cantidades,"precio":ejemplar.get_subtotal()})
 
 
 def EliminarSorteo(request):
