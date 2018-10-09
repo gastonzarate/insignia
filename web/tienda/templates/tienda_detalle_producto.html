@@ -29,18 +29,18 @@
           <div class="col-md-6">
             <div class="product-gallery"><span class="product-badge text-danger">{%if prenda.get_descuento%} {{prenda.get_descuento_bien}}% OFF{%endif%}</span>
               <div class="gallery-wrapper">
-                <div class="gallery-item active"><a href="{{prenda.get_foto1}}" data-hash="one" data-size="1000x667"></a></div>
-                <div class="gallery-item"><a href="{{prenda.get_foto2}}" data-hash="two" data-size="1000x667"></a></div>
-                <div class="gallery-item"><a href="{{prenda.get_foto3}}" data-hash="three" data-size="1000x667"></a></div>
-                <div class="gallery-item"><a href="{{prenda.get_foto4}}" data-hash="four" data-size="1000x667"></a></div>
-                <div class="gallery-item"><a href="{{prenda.get_foto5}}" data-hash="five" data-size="1000x667"></a></div>
+                <div class="gallery-item active"><a href="{{prenda.get_foto1}}" data-hash="one" data-size="667x1000"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto2}}" data-hash="two" data-size="667x1000"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto3}}" data-hash="three" data-size="667x1000"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto4}}" data-hash="four" data-size="667x1000"></a></div>
+                <div class="gallery-item"><a href="{{prenda.get_foto5}}" data-hash="five" data-size="667x1000"></a></div>
               </div>
-              <div class="product-carousel owl-carousel">
-                <div data-hash="one"><img src="{{prenda.get_foto1}}" alt="Product"></div>
-                <div data-hash="two"><img src="{{prenda.get_foto2}}" alt="Product"></div>
-                <div data-hash="three"><img src="{{prenda.get_foto3}}" alt="Product"></div>
-                <div data-hash="four"><img src="{{prenda.get_foto4}}" alt="Product"></div>
-                <div data-hash="five"><img src="{{prenda.get_foto5}}" alt="Product"></div>
+              <div class="product-carousel owl-carousel text-center" >
+                <div data-hash="one"><img src="{{prenda.get_foto1}}" alt="Product" style="max-width: 300px; min-height: 450px;"></div>
+                <div data-hash="two"><img src="{{prenda.get_foto2}}" alt="Product"  style="max-width: 300px; min-height: 450px;"></div>
+                <div data-hash="three"><img src="{{prenda.get_foto3}}" alt="Product" style="max-width: 300px; min-height: 450px;"></div>
+                <div data-hash="four"><img src="{{prenda.get_foto4}}" alt="Product" style="max-width: 300px; min-height: 450px;"></div>
+                <div data-hash="five"><img src="{{prenda.get_foto5}}" alt="Product" style="max-width: 300px; min-height: 450px;"></div>
               </div>
               <ul class="product-thumbnails">
                 <li class="active"><a href="#one"><img src="{{prenda.get_foto1}}" alt="Product"></a></li>

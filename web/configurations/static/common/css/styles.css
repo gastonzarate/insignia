@@ -4497,6 +4497,7 @@ a.list-group-item {
   -webkit-transform: scale(1);
       -ms-transform: scale(1);
           transform: scale(1);
+  min-height: 350px;
   opacity: 1;
 }
 
@@ -4548,6 +4549,7 @@ a.list-group-item {
      -moz-user-select: none;
       -ms-user-select: none;
           user-select: none;
+  min-height: 450px;
 }
 
 .owl-carousel.owl-grab {
@@ -5650,7 +5652,7 @@ video {
 }
 
 .isotope-grid:not(.filter-grid) {
-  min-height: 180px;
+  min-height: 466px;
   background-position: center;
   background-image: url(../img/loading.gif);
   background-repeat: no-repeat;
