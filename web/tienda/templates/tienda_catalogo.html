@@ -53,8 +53,8 @@ active
               <!-- Product-->
 
               <div class="grid-item m-0" style="height: 100%;">
-                <div class="product-card pb-1 pt-0 px-0 " style="height: 100%;">
-                  {% if ejemplar.get_descuento%}<div class="product-badge text-white">{{ejemplar.get_descuento_bien}}% OFF</div>{%endif%}<a  class="product-thumb" href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}" style="height: 350px;"></a>
+                <div class="product-card pb-1 pt-0 px-0" style="height: 100%;">
+                  {% if ejemplar.get_descuento%}<div class="product-badge text-white">{{ejemplar.get_descuento_bien}}% OFF</div>{%endif%}<a  class="product-thumb " href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}"><img src="{{ejemplar.get_foto1}}" alt="{{ejemplar.get_nombre}}" style="height: 350px; max-width: 230px; margin:0 auto 15px auto;"></a>
                   <h3 class="product-title m-0"><a href="{% url 'tienda_catalogo_ver_mas' prenda_id=ejemplar.get_prenda.id %}">{{ejemplar.get_nombre}}</a></h3>
                   <h4 class="product-price m-0">
                     {%if ejemplar.get_prenda.get_descuento%}<del>${{ejemplar.get_precio}}</del>{%endif%}${{ejemplar.get_subtotal}}

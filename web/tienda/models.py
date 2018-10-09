@@ -165,19 +165,19 @@ class Prenda(models.Model):
         return self.nombre        
 
     def get_foto1(self):
-        return self.foto1 if self.foto1 else "/static/common/img/hero/hero-bg.png"
+        return self.foto1 if self.foto1 else "/static/common/img/hero/hero-bg.jpg"
 
     def get_foto2(self):
-        return self.foto2 if self.foto2 else "/static/common/img/hero/hero-bg.png"
+        return self.foto2 if self.foto2 else "/static/common/img/hero/hero-bg.jpg"
 
     def get_foto3(self):
-        return self.foto3 if self.foto3 else "/static/common/img/hero/hero-bg.png"
+        return self.foto3 if self.foto3 else "/static/common/img/hero/hero-bg.jpg"
 
     def get_foto4(self):
-        return self.foto4 if self.foto4 else "/static/common/img/hero/hero-bg.png"
+        return self.foto4 if self.foto4 else "/static/common/img/hero/hero-bg.jpg"
 
     def get_foto5(self):
-        return self.foto5 if self.foto5 else "/static/common/img/hero/hero-bg.png"
+        return self.foto5 if self.foto5 else "/static/common/img/hero/hero-bg.jpg"
 
     def get_nombre(self):
         return self.nombre
