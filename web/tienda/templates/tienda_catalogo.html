@@ -78,8 +78,8 @@ active
 
             <nav class="pagination">
 			    	{% if ejemplares.has_previous %}
-					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
-                  <div class="column text-left hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}"><i class="icon-arrow-left"></i></a></div>
+					        <div class="column text-left hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}&categoria={{categoria_id}}&subcategoria_id={{subcategoria_id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}"><i class="icon-arrow-left"></i> Anterior&nbsp;</a></div>
+                  <div class="column text-left hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.previous_page_number }}&categoria={{categoria_id}}&subcategoria_id={{subcategoria_id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}"><i class="icon-arrow-left"></i></a></div>
 					{% endif %}
 			    	<div class="column">
         				<ul class="pages">
@@ -89,13 +89,13 @@ active
 					            <li class="active"><a href="#">{{ ejemplares.number }}</a></li>
 					        {% if ejemplares.has_next %}
 			                    <li>...</li>
-					            <li><a href="?page={{ ejemplares.paginator.num_pages }}">{{ ejemplares.paginator.num_pages }}</a></li>
+					            <li><a href="?page={{ ejemplares.paginator.num_pages }}&categoria={{categoria_id}}&subcategoria_id={{subcategoria_id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}">{{ ejemplares.paginator.num_pages }}</a></li>
 					        {% endif %}
 					    </ul>
 			        </div>
 			        {% if ejemplares.has_next %}
-			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
-              <div class="column text-right hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}">&nbsp;<i class="icon-arrow-right"></i></a></div>
+			        <div class="column text-right hidden-xs-down"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}&categoria={{categoria_id}}&subcategoria_id={{subcategoria_id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}">Siguiente&nbsp;<i class="icon-arrow-right"></i></a></div>
+              <div class="column text-right hidden-lg-up"><a class="btn btn-outline-secondary btn-sm" href="?page={{ ejemplares.next_page_number }}&categoria={{categoria_id}}&subcategoria_id={{subcategoria_id}}&orden_id={{orden_id}}&tamaño={{tamaño_id}}">&nbsp;<i class="icon-arrow-right"></i></a></div>
 			        {% endif %}
 			</nav>
             
