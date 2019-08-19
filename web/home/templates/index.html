@@ -41,10 +41,10 @@
           <li class="has-children"><span><a href="{% url 'compras' %}">Mis Compras</a></span></li>
           {%block categorias_movil%}
           {% for categoria in categorias %}
-          <li class="has-children"><span><a href="{% url 'catalogo' %}?categoria={{categoria.id}}">{{categoria}}</a><span class="sub-menu-toggle"></span></span>
+          <li class="has-children"><span><a href="{% url 'catalogo' %}?categoria_id={{categoria.id}}&orden_id=1&tamaño_id=">{{categoria}}</a><span class="sub-menu-toggle"></span></span>
             <ul class="offcanvas-submenu">
               {% for subcategoria in categoria.get_subcategorias %}
-              <li><a href="{% url 'catalogo' %}?subcategoria={{subcategoria.id}}">{{subcategoria.get_nombre_solo}}</a></li>
+              <li><a href="{% url 'catalogo' %}?subcategoria={{subcategoria.id}}&orden_id=1&tamaño_id=">{{subcategoria.get_nombre_solo}}</a></li>
               {%endfor%}
             </ul>
           </li>
@@ -143,7 +143,7 @@
               <li><span class="mega-menu-title">Categorias</span>
                 <ul class="sub-menu">
                   {% for categoria in categorias%}
-                  <li><a href="{% url 'catalogo' %}?categoria={{categoria.id}}">{{categoria}}</a></li>
+                  <li><a href="{% url 'catalogo' %}?categoria_id={{categoria.id}}&orden_id=1&tamaño_id=">{{categoria}}</a></li>
                   {%endfor%}
                 </ul>
               </li>
