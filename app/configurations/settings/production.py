@@ -13,7 +13,7 @@ CSRF_COOKIE_SECURE=True
 
 ADMINS=[('Support', "gaston.z195@gmail.com")]
 
-ALLOWED_HOSTS = ['insignia-sys.herokuapp.com','www.insigniaclothing.com.ar']
+ALLOWED_HOSTS = ['insignia-staging.sa-east-1.elasticbeanstalk.com','www.insigniaclothing.com.ar']
 
 INSTALLED_APPS += [
      'django.contrib.staticfiles',
@@ -63,17 +63,17 @@ AUTHENTICATION_BACKENDS = (
     # Django
     'django.contrib.auth.backends.ModelBackend',
 )
-
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.postgresql_psycopg2',
-        'NAME': os.environ['RDS_DB_NAME'],
-        'USER': os.environ['RDS_USERNAME'],
-        'PASSWORD': os.environ['RDS_PASSWORD'],
-        'HOST': os.environ['RDS_HOSTNAME'],
-        'PORT': os.environ['RDS_PORT'],
+if 'RDS_DB_NAME' in os.environ:
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql_psycopg2',
+            'NAME': os.environ['RDS_DB_NAME'],
+            'USER': os.environ['RDS_USERNAME'],
+            'PASSWORD': os.environ['RDS_PASSWORD'],
+            'HOST': os.environ['RDS_HOSTNAME'],
+            'PORT': os.environ['RDS_PORT'],
+        }
     }
-}
 
 # AWS keys
 AWS_SECRET_ACCESS_KEY = os.environ.get('AWS_SECRET_ACCESS_KEY')
