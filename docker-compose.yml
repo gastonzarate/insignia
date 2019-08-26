@@ -1,33 +1,41 @@
-version: '2'
+version: '3'
 
 services:
-
-    web:
+   # Our django application
+   # Build from remote dockerfile
+   # Connect local app folder with image folder, so changes will be pushed to image instantly
+   # Open port 8000
+    app:
         build:
-            context: ./web
-            dockerfile: Dockerfile
-            args:
-                - DJANGO_ENV=dev
-        hostname: web
-        env_file: 
-           - .env  
-        command: bash -c "python manage.py makemigrations && python manage.py migrate && python manage.py runserver 0.0.0.0:8080"
-        volumes: 
-            - ./web:/web
-        depends_on: 
-            - "db"           
-        ports:
-            - "8080:8080"
-
-    db:
-        image: postgres:9.6   
+            context: .
+            dockerfile: config/app/Dockerfile
+        hostname: app
         env_file: 
             - .env
-        volumes:
-            - ./db/pgdata:/var/lib/postgresql/data/pgdata
+        volumes: 
+            - ./app:/app
+        depends_on: 
+            - "db"     
+        expose:
+            - "8000"
+        links:
+          - db
+    # PostgreSQL database
+    db:
+        image: postgres:9.6 
+        hostname: db
+        env_file: 
+            - .env
+    # Web server based on official nginx image
+    # Connect external 8000 (which you can access from browser)
+    # with internal port 8000(which will be linked to app port 8000 in configs)
+    # Connect local nginx configuration with image configuration
+    nginx:
+        image: nginx
+        hostname: nginx
         ports:
-            - "5432"
-
- 
-
-
+            - "8000:8000"
+        volumes:
+            - ./config/nginx:/etc/nginx/conf.d
+        depends_on:
+            - app
