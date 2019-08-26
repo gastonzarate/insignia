@@ -13,7 +13,7 @@ CSRF_COOKIE_SECURE=True
 
 ADMINS=[('Support', "gaston.z195@gmail.com")]
 
-ALLOWED_HOSTS = ['insignia-staging.sa-east-1.elasticbeanstalk.com','www.insigniaclothing.com.ar']
+ALLOWED_HOSTS = ['insignia-staging.sa-east-1.elasticbeanstalk.com','52.67.255.244','www.insigniaclothing.com.ar']
 
 INSTALLED_APPS += [
      'django.contrib.staticfiles',
