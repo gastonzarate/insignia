@@ -23,7 +23,6 @@ WORKDIR /app
 #Archivos estaticos se suben al servidor
 ENV DJANGO_SETTINGS_MODULE=configurations.settings.production
 ENV DJANGO_SECRET_KEY='ynozdacxox8=yt*o9+m#6*371a1+x_t2)lsff%j-59vlv#ityz'
-RUN python manage.py collectstatic --clear --noinput
 
 # Open port 8000 to outside world
 EXPOSE 8000
