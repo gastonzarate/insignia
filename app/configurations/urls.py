@@ -24,7 +24,7 @@ handler404='home.views.custom_404'
 handler500='home.views.custom_500'
 
 urlpatterns = [
-    url(r'^.well-known/acme-challenge/apleiLjuTLpQoQDhrIjpvsI0vwD1AvYXWQWiJyQt15Q/$', TemplateView.as_view(template_name='home_ssl.html')),
+    url(r'^.well-known/acme-challenge/NZ-AoobchwV2FzQTUInGWOrAK8lZHiA0RVdoth6Ofu8/$', TemplateView.as_view(template_name='home_ssl.html')),
     #Admin
     url(r'^static/(?P<path>.*)$', serve,{'document_root': settings.STATIC_ROOT,'show_indexes':settings.DEBUG}),
     url(r'^admin/', admin.site.urls),
