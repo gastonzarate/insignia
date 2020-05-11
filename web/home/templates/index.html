@@ -124,7 +124,7 @@
         <div class="inner">
           <!-- Off-Canvas Toggle (#shop-categories)--><a class="offcanvas-toggle cats-toggle" href="#shop-categories" data-toggle="offcanvas"></a>
           <!-- Off-Canvas Toggle (#mobile-menu)--><a class="offcanvas-toggle menu-toggle" href="#mobile-menu" data-toggle="offcanvas"></a>
-          <!-- Site Logo--><a class="site-logo hidden-xs" href="{% url 'index' %}"><img src="{% static 'common/img/hero/logo-braun3.png' %}" alt="Insignia"></a>
+          <!-- Site Logo--><a class="site-logo hidden-xs" href="{% url 'index' %}"><img src="{% static 'common/img/hero/logo-braun3.png' %}" alt="Insignia" style="max-height: 50px !important; max-width: 50px;"></a>
 
         </div>
       </div>
@@ -256,7 +256,7 @@
       <!-- Hero-->
       <section class="fw-section padding-top-10x padding-bottom-10x" style="background-image: url({{imagenes.get_fotohead}});">
         <div class="container padding-top-2x text-center">
-          <div class="d-inline-block mb-30"><img class="d-block w-150" style="height: 75px; width: 400px !important;" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Braun"></div>
+          <div class="d-inline-block mb-30"><img class="d-block w-300" src="{% static 'common/img/hero/logo-braun.png' %}" alt="Braun"></div>
           <h2 class="text-white text-normal mb-2"></h2>
           <h6 class="text-white text-normal opacity-80 mb-4"></h6><a class="btn btn-primary scroll-to" href="{% url 'catalogo' %}">Ver Productos</a>
         </div>

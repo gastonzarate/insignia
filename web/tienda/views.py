@@ -392,7 +392,7 @@ def Pago(request):
     if request.POST.get('token',''):
         mp = mercadopago.MP(os.environ.get('ACCESS_TOKEN_MP'))
         dic = {
-            "transaction_amount": compra.get_total(),
+            "transaction_amount": compra.get_total_con_envio(),
             "token": "%s" %request.POST.get('token',''),
             "installments": 1,
             "description": "Compra de indumentaria Insignia",
