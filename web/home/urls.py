@@ -33,5 +33,4 @@ urlpatterns = [
     url(r'info/envios/$', InfoEnvios, name='info_envios'),
     url(r'info/tyc/$', InfoTyc, name='info_tyc'),
     url(r'info/devoluciones/$', InfoDevoluciones, name='info_devoluciones'),
-
 ]

@@ -36,4 +36,5 @@ urlpatterns = [
     url(r'^$', HomeView, name='index'),
     url(r'^',  include('home.urls')),
     url(r'^',  include('tienda.urls')),
+    url(r'^',  include('transportes.urls'))
             ]

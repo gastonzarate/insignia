@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'accounts',
     'home',
     'tienda',
+    'transportes',
     #django-analytical
     'analytical',
     # Login social
