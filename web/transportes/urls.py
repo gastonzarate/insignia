@@ -14,4 +14,6 @@ urlpatterns = [
     url(r'^viajes/nuevo/cliente/$', NuevoClienteAjax, name='transportes_nuevo_cliente'),
     url(r'^viajes/nuevo/chofer/$', NuevoChoferAjax, name='transportes_nuevo_chofer'),
     url(r'^viajes/lista/$', ListaViajes, name='transportes_lista_viajes'),
+    url(r'^clientes/lista/$', ListaClientes, name='transportes_lista_clientes'),
+    url(r'^clientes/historial/$', HistorialCliente, name='historial_cliente'),
 ]

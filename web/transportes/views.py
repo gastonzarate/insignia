@@ -36,3 +36,18 @@ def ListaViajes(request):
 def ListadoPagos(request):
     cliente = Cliente.objects.filter(id=request.GET.get('id'))
     return render(request,template_name="listado_pagos.html",context={"cliente":cliente})
+
+    
+def ListaClientes(request):
+    
+    template_name = "lista_clientes.html"
+
+    return render(request,template_name=template_name,context={"clientes":Cliente.objects.all()})
+
+def HistorialCliente(request):
+
+    id_cliente = request.GET.get("id_cliente")
+    template_name = "lista_viajes.html"
+
+    return render(request,template_name=template_name,context={"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente)})
+
