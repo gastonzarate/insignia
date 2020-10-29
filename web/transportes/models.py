@@ -46,7 +46,7 @@ class Viaje(models.Model):
     precio = models.FloatField()
     precio_km = models.FloatField()
     kilometraje = models.IntegerField()
-    estado_viaje = models.ForeignKey('EstadoViaje')
+    estado_viaje = models.ForeignKey('EstadoViaje',default=1)
     user = models.ForeignKey(MyUser) 
     pago = models.ForeignKey('Pago')
     destino = models.CharField(max_length=256,blank=True,null=True)

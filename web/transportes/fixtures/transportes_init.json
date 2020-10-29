@@ -66,5 +66,57 @@
           "nombre":"OTRO"
       },
       "pk":4
+    },
+    {
+      "model":"transportes.estadoviaje",
+      "fields":{
+          "nombre":"Pendiente"
+      },
+      "pk":1
+    },
+    {
+      "model":"transportes.pendiente",
+      "fields":{
+      },
+      "pk":1
+    },
+    {
+      "model":"transportes.estadoviaje",
+      "fields":{
+          "nombre":"Realizado"
+      },
+      "pk":2
+    },
+    {
+      "model":"transportes.realizado",
+      "fields":{
+      },
+      "pk":2
+    },
+    {
+      "model":"transportes.estadoviaje",
+      "fields":{
+          "nombre":"Pagado"
+      },
+      "pk":3
+    },
+    {
+      "model":"transportes.pagado",
+      "fields":{
+      },
+      "pk":3
+    },
+    {
+      "model":"transportes.estadoviaje",
+      "fields":{
+          "nombre":"Eliminado"
+      },
+      "pk":4
+    },
+    {
+      "model":"transportes.eliminado",
+      "fields":{
+      },
+      "pk":4
     }
   ]
