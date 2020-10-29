@@ -1,0 +1,70 @@
+[
+    {
+      "model": "transportes.condicionfrentealiva",
+      "fields": {
+        "nombre": "Consumidor Final",
+        "codigo": "CF"
+      },
+      "pk": 1
+    },
+    {
+      "model": "transportes.condicionfrentealiva",
+      "fields": {
+        "nombre": "Responsable Inscripto",
+        "codigo": "RI"
+      },
+      "pk": 2
+    },
+    {
+      "model": "transportes.condicionfrentealiva",
+      "fields": {
+        "nombre": "Monotributo",
+        "codigo": "M"
+      },
+      "pk": 3
+    },
+    {
+      "model": "transportes.condicionfrentealiva",
+      "fields": {
+        "nombre": "Exento",
+        "codigo": "E"
+      },
+      "pk": 4
+    },
+    {
+      "model": "transportes.condicionfrentealiva",
+      "fields": {
+        "nombre": "Cliente del exterior",
+        "codigo": "CDEX"
+      },
+      "pk": 6
+    },
+    {
+      "model":"transportes.tipodocumento",
+      "fields":{
+          "nombre":"DNI"
+      },
+      "pk":1
+    },
+    {
+      "model":"transportes.tipodocumento",
+      "fields":{
+          "nombre":"CUIT"
+      },
+      "pk":2
+    },
+    {
+      "model":"transportes.tipodocumento",
+      "fields":{
+          "nombre":"PASAPORTE"
+      },
+      "pk":3
+    },
+    {
+      "model":"transportes.tipodocumento",
+      "fields":{
+          "nombre":"OTRO"
+      },
+      "pk":4
+    }
+  ]

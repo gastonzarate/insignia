@@ -4,6 +4,41 @@ from accounts.models import MyUser
 
 # Create your models here.
 
+class CondicionFrenteAlIva(models.Model):
+    nombre = models.CharField(max_length=256)
+    codigo = models.CharField(max_length=256)
+
+    def __str__(self):
+        return self.nombre
+
+    def get_codigo(self):
+        return self.codigo
+
+    def get_nombre(self):
+        return self.nombre
+
+    def es_consumidor_final(self):
+        return self.id==1
+
+    def es_responsable_inscripto(self):
+        return self.id==2
+
+    def es_monotributo(self):
+        return self.id==3
+
+    def es_exento(self):
+        return self.id==4
+
+
+class TipoDocumento(models.Model):
+    nombre = models.CharField(max_length=30)
+
+    def __str__(self):
+        return self.nombre
+
+    def get_name(self):
+        return self.nombre
+
 class Viaje(models.Model):
     cliente = models.ForeignKey('Cliente')
     chofer = models.ForeignKey('Chofer')
@@ -14,18 +49,45 @@ class Viaje(models.Model):
     estado_viaje = models.ForeignKey('EstadoViaje')
     user = models.ForeignKey(MyUser) 
     pago = models.ForeignKey('Pago')
+    destino = models.CharField(max_length=256,blank=True,null=True)
+
+    def __str__(self):
+        return self.cliente.get_nombre()
+
+    def get_cliente(self):
+        return self.cliente
+    
+    def get_chofer(self):
+        return self.chofer
+    
+    def get_pago(self):
+        return self.pago
+    
+    def get_precio(self):
+        return self.precio
+    
+    def get_precio_km(self):
+        return self.precio_km
+    
+    def get_kilometraje(self):
+        return self.kilometraje
+    
+    def get_fecha(self):
+        return self.fecha
+
+    def get_destino(self):
+        return self.destino
 
 class Pago(models.Model):
     fecha = models.DateField()
     total = models.FloatField()
     cliente = models.ForeignKey('Cliente')
 
-class Ubicacion(models.Model):
-    nombre = models.CharField(max_length=256)
-    cliente = models.ForeignKey('Cliente')
-
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)
+
+    def get_nombre(self):
+        return self.nombre
 
 class Cliente(models.Model):
     nombre = models.CharField(max_length=256)
@@ -33,14 +95,11 @@ class Cliente(models.Model):
     telefono = models.CharField(max_length=256)
     dni = models.IntegerField()
     tipo_documento = models.ForeignKey("TipoDocumento")
-    condicion_iva = models.ForeignKey("CondicionIva")
+    condicion_iva = models.ForeignKey("CondicionFrenteAlIva")
 
-class TipoDocumento(models.Model):
-    nombre = models.CharField(max_length=256)
-
-class CondicionIva(models.Model):
-    nombre = models.CharField(max_length=256)
-
+    def get_nombre(self):
+        return self.nombre
+        
 class Configuracion(models.Model):
     precio_km = models.FloatField()
 

@@ -9,6 +9,7 @@
     <link href="{% static 'admin/css/plugins/bootstrap-tagsinput/bootstrap-tagsinput.css' %}" rel="stylesheet">
     <link href="{% static 'admin/css/plugins/steps/jquery.steps.css' %}" rel="stylesheet">
     <script src="{% static 'common/js/jquery-3.0.0.min.js' %}"></script>
+    <link href="{% static 'admin/css/plugins/datapicker/datepicker3.css' %}" rel="stylesheet">
 {% endblock %}
 
 {% block productos %}active{% endblock %}
@@ -32,96 +33,122 @@ Nuevo Viaje
                     <div class="ibox float-e-margins">
                        
 
-                    <!-- POPUP NUEVO TAMAÑO -->
+                    <!-- POPUP NUEVO CLIENTE -->
                         <div class="">
-                             <div id="modal-form-tamaño-producto" class="modal fade" aria-hidden="true">
+                             <div id="modal-form-nuevo-cliente" class="modal fade" aria-hidden="true">
                                 <div class="modal-dialog">
                                     <div class="modal-content">
                                         <div class="modal-body">
                                             <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo tamaño</h3>
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-tamaño" type="text" placeholder="Ingresa el tamaño" class="form-control"></div>
+                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Cliente</h3>
+                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-cliente" type="text" placeholder="Ingresa el nombre" class="form-control"></div>
+                                                        <div class="form-group"><label>Direccion</label> <input id="direccion-cliente" type="text" placeholder="Ingresa la direccion" class="form-control"></div>
+                                                        <div class="form-group"><label>Telefono</label> <input id="telefono-cliente" type="text" placeholder="Ingresa el telefono" class="form-control"></div>
+                                                        <div class="form-group"><label>Tipo de documento</label> 
+                                                            <select id="tipodocumento-cliente" placeholder="Selecciona el tipo de documento" class="form-control">
+                                                                <option value="99">---</option>
+                                                                {% for tipo_documento in tipos_documento %}
+                                                                    <option value="{{tipo_documento.id}}">{{tipo_documento.nombre}}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group"><label>DNI</label> <input id="dni-cliente" type="number" placeholder="Ingresa el documento" class="form-control"></div>
+                                                        <div class="form-group"><label>Condicion IVA</label> 
+                                                            <select id="condicioniva-cliente" placeholder="Selecciona la condicion frente al IVA" class="form-control">
+                                                                <option value="99">---</option>
+                                                                {% for condicion_iva in condiciones_iva %}
+                                                                    <option value="{{condicion_iva.id}}">{{condicion_iva.nombre}}</option>
+                                                                {% endfor %}
+                                                            </select>
+                                                        </div>
                                                         <div>
-                                                            <button id="btn-nuevo-tamaño" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
+                                                            <button id="btn-nuevo-cliente" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Guardar</strong></button>
                                                         </div>
                                                 </div>
-                                                
                                         </div>
                                     </div>
-                                    </div>
                                 </div>
+                            </div>
                         </div>
                     </div>
-                     <!-- POPUP NUEVO COLOR -->
-                        <div class="">
-                             <div id="modal-form-color-producto" class="modal fade" aria-hidden="true">
-                                <div class="modal-dialog">
-                                    <div class="modal-content">
-                                        <div class="modal-body">
-                                            <div class="row">
-                                                <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo color</h3>
 
-                                                 
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-color" type="text" placeholder="Ingresa el color" class="form-control"></div>
-                                                        <div>
-                                                            <button id="btn-nuevo-color" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Crear</strong></button>
-                                                        </div>
-                                                  
-                                                </div>
-                                                
-                                        </div>
-                                    </div>
-                                    </div>
-                                </div>
-                        </div>
-                    </div>
-                    <!-- HASTA ACA -->
+                    <div class="">
+                        <div id="modal-form-nuevo-chofer" class="modal fade" aria-hidden="true">
+                           <div class="modal-dialog">
+                               <div class="modal-content">
+                                   <div class="modal-body">
+                                       <div class="row">
+                                           <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Chofer</h3>
+                                                   <div class="form-group"><label>Nombre</label> <input id="nombre-chofer" type="text" placeholder="Ingresa el nombre" class="form-control"></div>
+                                                   <div>
+                                                       <button id="btn-nuevo-chofer" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Guardar</strong></button>
+                                                   </div>
+                                           </div>
+                                   </div>
+                               </div>
+                           </div>
+                       </div>
+                   </div>
+               </div>
+
                         <div class="ibox-content">
                             <form class="form-horizontal" method="post">
                                 {% csrf_token %}
-                                {% include 'home_form_errors.html' %}
+                                {% include 'home_form_errors.html' %}   
                                
                                 <div class="form-group"><label class="col-lg-2 control-label">Cliente</label>
-                                    <div class="col-lg-10">
-                                        <select class="form-control col-lg-12" name="cliente" id="id_cliente">
+                                    <div class="col-lg-9 col-xs-10">
+                                        <select class="form-control col-lg-12 cliente" name="cliente" id="id_cliente">
                                         {% for cliente in clientes %}
                                         <option value="{{cliente.id}}">{{cliente.nombre}}</option>
                                         {% endfor %}
                                         </select>
                                         <span class="help-block m-b-none">¿Quien es el cliente?</span>
                                     </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-cliente"><i class="fa fa-plus"></i></button>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Chofer</label>
-                                    <div class="col-lg-10">
-                                        <select class="form-control col-lg-12" name="chofer" id="id_chofer">
+                                    <div class="col-lg-9 col-xs-10">
+                                        <select class="form-control col-lg-12 chofer" name="chofer" id="id_chofer">
                                         {% for chofer in choferes %}
                                         <option value="{{chofer.id}}">{{chofer.nombre}}</option>
-                                        {% endfor %}                                        </select>
+                                        {% endfor %}                                        
+                                        </select>
                                         <span class="help-block m-b-none">¿Quien es el chofer?</span>
                                     </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-chofer"><i class="fa fa-plus"></i></button>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Fecha</label>
+
+                                <div class="form-group" id="data_1"><label class="col-lg-2 control-label">Fecha</label>
                                     <div class="col-lg-10">
-                                        <input type="date" class="form-control col-lg-12" name="fecha" id="id_fecha">
+                                        <div class="input-group date">
+                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input type="text" name="fecha" id="id_fecha" class="form-control" value="" data-date-format="dd/mm/yyyy">
+                                        </div>
                                         <span class="help-block m-b-none">¿Cual es la fecha?</span>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
+                                <div class="form-group"><label class="col-lg-2 control-label">Destino</label>
                                     <div class="col-lg-10">
-                                        <input type="number" class="form-control col-lg-12" name="precio" id="id_precio">
-                                        <span class="help-block m-b-none">¿Cual es su precio?</span>
+                                        <input type="text" class="form-control col-lg-12" name="destino" id="id_destino">
+                                        <span class="help-block m-b-none">¿Cual es el destino?</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio del kilometro</label>
                                     <div class="col-lg-10">
                                         <input type="number" class="form-control col-lg-12" name="precio_km" id="id_precio_km">
-                                        <span class="help-block m-b-none">¿Cuanto kuesta el km?</span>
+                                        <span class="help-block m-b-none">¿Cuanto cuesta el km?</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Distancia</label>
                                     <div class="col-lg-10">
                                         <input class="form-control col-lg-12" name="kilometraje" id="id_kilometraje">
                                         <span class="help-block m-b-none">¿Cuantos km son?</span>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
+                                    <div class="col-lg-10">
+                                        <input type="number" class="form-control col-lg-12" name="precio" id="id_precio">
+                                        <span class="help-block m-b-none">Se calcula como Precio x Distancia</span>
                                     </div>
                                 </div>
                                 <input id="seguir" type="hidden" name="seguir">
@@ -144,10 +171,10 @@ Nuevo Viaje
 {% block javascript_custom %}
 <!-- Sweet alert -->
     <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
-
+    <!-- Data picker -->
+    <script src="{% static 'admin/js/plugins/datapicker/bootstrap-datepicker.js' %}"></script>
 
     <script src="{% static 'admin/js/plugins/chosen/chosen.jquery.js' %}"></script>
-
  
     <!-- Steps -->
     <script src="{% static 'admin/js/plugins/staps/jquery.steps.min.js' %}"></script>
@@ -157,17 +184,13 @@ Nuevo Viaje
     <script>
         $(document).ready(function(){
 
+        $.fn.datepicker.defaults.format = "dd/mm/yyyy";
+
         $("#seguircreando").click(function(){
 
             let val = $("#seguir").val("1");
 
         })
-
-        $("#wizard").steps();
-        
-        $('#btn-nuevo-color').click(function(){
-            nuevoColor();
-        });
 
         function nuevoColor(){
 
@@ -250,36 +273,99 @@ Nuevo Viaje
         });
 
 
-        $('#btn-nuevo-tamaño').click(function(){
-            nuevoTamaño();
+        $('#btn-nuevo-cliente').click(function(){
+            nuevoCliente();
         });
 
-        function nuevoTamaño(){
+        function nuevoCliente(){
 
-            let nombre = $('#nombre-tamaño').val();
+
+            let nombre = $('#nombre-cliente').val();
+            let direccion = $('#direccion-cliente').val();
+            let telefono = $('#telefono-cliente').val();
+            let tipodocumento = $('#tipodocumento-cliente').val();
+            let dni = $('#dni-cliente').val();
+            let condicioniva = $('#condicioniva-cliente').val();
+
             if(nombre){
                 let request = $.ajax({
                     type: "GET",
-                    url: "{% url 'admin_nuevo_tamaño' %}",
+                    url: "{% url 'transportes_nuevo_cliente' %}",
                     data:{
-                        "nombre-tamaño" : nombre
+                        "nombre" : nombre,
+                        "direccion" : direccion,
+                        "telefono" : telefono,
+                        "tipodocumento" : tipodocumento,
+                        "dni" : dni,
+                        "condicioniva" : condicioniva
                     },
                 });
                 request.done(function(response){
                     let creado = response.creado;
-                    $("#modal-form-tamaño-producto").modal('hide');//ocultamos el modal
+                    $("#modal-form-nuevo-cliente").modal('hide');//ocultamos el modal
                     $('body').removeClass('modal-open');
-                    $('#nombre-tamaño').val(" ");
+                    $('#nombre-cliente').val(" ");
+                    $('#direccion-cliente').val(" ");
+                    $('#telefono-cliente').val(" ");
+                    $('#tipodocumento-cliente').val("99");
+                    $('#dni-cliente').val(" ");
+                    $('#condicioniva-cliente').val("99");
 
                     if(creado){
-                        $('.tamaño-producto').append(new Option(response.nombre,response.id, true, true));
-                        swal("Nuevo tamaño","El nuevo tamaño ya fue creado y seleccionado.","success");
+                        $('.cliente').append(new Option(response.nombre,response.id, true, true));
+                        swal("Nuevo Cliente","El nuevo cliente ya fue creado y seleccionado.","success");
                     }else{
-                        swal("El tamaño ya existia","El nuevo tamaño ya estaba creado.","success");
+                        swal("El cliente ya existia","El cliente ya estaba creado.","success");
                     }
                 });
             }
         }
+
+        $('#btn-nuevo-chofer').click(function(){
+            nuevoChofer();
+        });
+
+        function nuevoChofer(){
+
+            let nombre = $('#nombre-chofer').val();
+
+            if(nombre){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'transportes_nuevo_chofer' %}",
+                    data:{
+                        "nombre" : nombre,
+                    },
+                });
+                request.done(function(response){
+                    let creado = response.creado;
+                    $("#modal-form-nuevo-chofer").modal('hide');//ocultamos el modal
+                    $('#nombre-chofer').val(" ");
+
+                    if(creado){
+                        $('.chofer').append(new Option(response.nombre,response.id, true, true));
+                        swal("Nuevo Chofer","El nuevo chofer ya fue creado y seleccionado.","success");
+                    }else{
+                        swal("El chofer ya existia","El chofer ya estaba creado.","success");
+                    }
+                });
+            }
+        }
+
+  
+        var mem = $('#data_1 .input-group.date').datepicker({
+                todayBtn: "linked",
+                keyboardNavigation: false,
+                forceParse: false,
+                calendarWeeks: true,
+                autoclose: true
+            });
+
+            var yearsAgo = new Date();
+            yearsAgo.setFullYear(yearsAgo.getFullYear() - 20);
+
+            $('#selector').datepicker('setDate', yearsAgo );
+
     });
     </script>
 

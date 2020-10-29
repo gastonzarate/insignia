@@ -8,7 +8,7 @@ from transportes.models import Viaje
 class FormNuevoViaje(forms.ModelForm):
     class Meta:
         model = Viaje
-        fields=['cliente','chofer','fecha','precio','precio_km','kilometraje']
+        fields=['cliente','chofer','fecha','precio','precio_km','kilometraje','destino']
        
 
 
