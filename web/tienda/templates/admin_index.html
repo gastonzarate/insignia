@@ -49,6 +49,21 @@
                             </a>
                         </div>
                     </li>
+                    {% block transportes %}
+                    <li class="{% block viajes_transporte %}sr-only{% endblock %}">
+                        <a  href="{% url 'transportes_lista_viajes' %}">
+                            <i class="fa fa-truck"></i>
+                            <span class="nav-label">Viajes</span>
+                        </a>
+                    </li>
+                    <li class="{% block clientes_transporte %}sr-only{% endblock %}">
+                        <a  href="{% url 'transportes_lista_viajes' %}">
+                            <i class="fa fa-user"></i>
+                            <span class="nav-label">Clientes</span>
+                        </a>
+                    </li>
+                    {% endblock %}
+                    
                     {% block menu_inicio %}
                     <li class="{% block home %} {% endblock %}">
                         <a  href="{% url 'admin_home' %}">

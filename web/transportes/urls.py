@@ -9,6 +9,7 @@ from django.contrib.admin.views.decorators import staff_member_required
 
 
 urlpatterns = [
+    url(r'^listado/pagos/$', ListadoPagos, name='listado_pagos'),
     url(r'^viajes/nuevo/$', NuevoViaje, name='nuevo_viaje'),
     url(r'^viajes/nuevo/cliente/$', NuevoClienteAjax, name='transportes_nuevo_cliente'),
     url(r'^viajes/nuevo/chofer/$', NuevoChoferAjax, name='transportes_nuevo_chofer'),

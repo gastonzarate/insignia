@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from transportes.templates import *
 from transportes.forms import *
-from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva
+from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 
@@ -27,4 +27,12 @@ def ListaViajes(request):
     
     template_name = "lista_viajes.html"
 
+    for viaje in Viaje.objects.filter(estado_viaje=Pendiente.objects.all().first()):
+        viaje.esta_realizado()
+
     return render(request,template_name=template_name,context={"viajes":Viaje.objects.all()})
+
+
+def ListadoPagos(request):
+    cliente = Cliente.objects.filter(id=request.GET.get('id'))
+    return render(request,template_name="listado_pagos.html",context={"cliente":cliente})

@@ -1,6 +1,8 @@
 from django.db import models
 from model_utils.managers import InheritanceManager
 from accounts.models import MyUser
+from django.utils.timezone import now
+
 
 # Create your models here.
 
@@ -56,7 +58,13 @@ class Viaje(models.Model):
 
     def get_cliente(self):
         return self.cliente
+
+    def pagar(self,pago):
+        self.get_estado().pagar(self,pago)
     
+    def set_pago(self,pago):
+        self.pago=pago
+
     def get_chofer(self):
         return self.chofer
     
@@ -65,6 +73,9 @@ class Viaje(models.Model):
     
     def get_precio(self):
         return self.precio
+
+    def esta_realizado(self):
+        self.get_estado().esta_realizado(self)
     
     def get_precio_km(self):
         return self.precio_km
@@ -80,9 +91,12 @@ class Viaje(models.Model):
     
     def set_user(self,user):
         self.user = user
+
+    def set_estado(self,estado):
+        self.estado_viaje= estado
     
     def get_estado(self):
-        return self.estado_viaje
+        return EstadoViaje.objects.get_subclass(id=self.estado_viaje.id)
 
 class Pago(models.Model):
     fecha = models.DateField()
@@ -152,6 +166,12 @@ class EstadoViaje(models.Model):
     def eliminado(self):
         pass
 
+    def esta_realizado(self,viaje):
+        pass
+
+    def pagar(self,viaje,pago):
+        pass
+
 class Pendiente(EstadoViaje):
 
     def pendiente(self):
@@ -165,6 +185,17 @@ class Pendiente(EstadoViaje):
 
     def eliminado(self):
         return False
+
+    def esta_realizado(self,viaje):
+        ahora = now().date()
+        fecha = viaje.get_fecha()
+        dias = (ahora - fecha).days
+        if dias>0:
+            viaje.set_estado(Realizado.objects.all().first())
+            viaje.save()
+
+    def pagar(self,viaje,pago):
+        pass
     
 class Realizado(EstadoViaje):
 
@@ -179,6 +210,14 @@ class Realizado(EstadoViaje):
 
     def eliminado(self):
         return False
+    
+    def esta_realizado(self,viaje):
+        pass
+
+    def pagar(self,viaje,pago):
+        viaje.set_pago(pago)
+        viaje.set_estado(Pagado.objects.all().first())
+        viaje.save()
 
 class Pagado(EstadoViaje):
 
@@ -194,6 +233,13 @@ class Pagado(EstadoViaje):
     def eliminado(self):
         return False
 
+    def esta_realizado(self,viaje):
+        pass
+
+    def pagar(self,viaje,pago):
+        pass
+
+
 class Eliminado(EstadoViaje):
 
     def pendiente(self):
@@ -207,3 +253,9 @@ class Eliminado(EstadoViaje):
 
     def eliminado(self):
         return True
+    
+    def esta_realizado(self,viaje):
+        pass
+
+    def pagar(self,viaje,pago):
+        pass
