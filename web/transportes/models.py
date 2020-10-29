@@ -47,8 +47,8 @@ class Viaje(models.Model):
     precio_km = models.FloatField()
     kilometraje = models.IntegerField()
     estado_viaje = models.ForeignKey('EstadoViaje',default=1)
-    user = models.ForeignKey(MyUser) 
-    pago = models.ForeignKey('Pago')
+    user = models.ForeignKey(MyUser,null=True,blank=True) 
+    pago = models.ForeignKey('Pago',null=True,blank=True)
     destino = models.CharField(max_length=256,blank=True,null=True)
 
     def __str__(self):
@@ -69,7 +69,7 @@ class Viaje(models.Model):
     def get_precio_km(self):
         return self.precio_km
     
-    def get_kilometraje(self):
+    def get_distancia(self):
         return self.kilometraje
     
     def get_fecha(self):
@@ -77,6 +77,12 @@ class Viaje(models.Model):
 
     def get_destino(self):
         return self.destino
+    
+    def set_user(self,user):
+        self.user = user
+    
+    def get_estado(self):
+        return self.estado_viaje
 
 class Pago(models.Model):
     fecha = models.DateField()
@@ -86,6 +92,9 @@ class Pago(models.Model):
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)
 
+    def __str__(self):
+        return self.nombre
+    
     def get_nombre(self):
         return self.nombre
 
@@ -97,11 +106,32 @@ class Cliente(models.Model):
     tipo_documento = models.ForeignKey("TipoDocumento")
     condicion_iva = models.ForeignKey("CondicionFrenteAlIva")
 
+    def __str__(self):
+        return self.nombre
+    
     def get_nombre(self):
         return self.nombre
+    
+    def get_direccion(self):
+        return self.direccion
+    
+    def get_telefono(self):
+        return self.telefono
+    
+    def get_dni(self):
+        return self.dni
+
+    def get_tipo_documento(self):
+        return self.tipo_documento
+    
+    def get_condicion_iva(self):
+        return self.condicion_iva
         
 class Configuracion(models.Model):
     precio_km = models.FloatField()
+
+    def get_precio_km(self):
+        return self.precio_km
 
 class EstadoViaje(models.Model):
     nombre = models.CharField(max_length=256)
