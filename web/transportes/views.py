@@ -14,7 +14,9 @@ def NuevoViaje(request):
     if request.method =="POST":
         form = FormNuevoViaje(request.POST)
         if form.is_valid():
-            viaje=form.save()
+            viaje=form.save(commit=False)
+            viaje.set_user(request.user)
+            viaje.save()
             return HttpResponseRedirect(reverse("transportes_lista_viajes"))
     else:
         form = FormNuevoViaje()
@@ -23,14 +25,6 @@ def NuevoViaje(request):
 
 def ListaViajes(request):
     
-    template_name = "nuevo_viaje.html"
+    template_name = "lista_viajes.html"
 
-    if request.method =="POST":
-        form = FormNuevoViaje(request.POST)
-        if form.is_valid():
-            viaje=form.save()
-            return HttpResponseRedirect(reverse("transportes_lista_viajes"))
-    else:
-        form = FormNuevoViaje()
-
-    return render(request,template_name=template_name,context={"form":form,"clientes":Cliente.objects.all(),"choferes":Chofer.objects.all(),"tipos_documento":TipoDocumento.objects.all(),"condiciones_iva":CondicionFrenteAlIva.objects.all()})
+    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all()})
