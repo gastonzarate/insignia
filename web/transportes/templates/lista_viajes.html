@@ -25,11 +25,18 @@ Viajes
     <div class="row">
         <div class="col-lg-12">
             <div class="ibox float-e-margins">
-             <div class="ibox-content">
+                <div class="col-lg-12 text-center m-t-lg m-b-lg">
+                    <a id="btn-pagar" class="btn btn-success">PAGAR VIAJES</a>
+                </div>
+
+                <div class="ibox-content">
                     <div class="table-responsive">
                         <table class="table table-striped table-bordered table-hover dataTables-example">
                        <thead>
                         <tr>
+                            {% if ver_historial%}
+                            <th>#</th>
+                            {% endif%}
                             <th>Cliente</th>
                             <th>Chofer</th>
                             <th>Fecha</th>
@@ -43,6 +50,9 @@ Viajes
                         <tbody>
                         {%for viaje in viajes%}
                         <tr>
+                            {% if ver_historial %}
+                            <td><input type="radio" class="viajes_seleccionados" name="viaje_id_{{viaje.id}}" id="{{viaje.id}}"></td>
+                            {% endif %}
                             <td>{{viaje.get_cliente}}</td>
                             <td>{{viaje.get_chofer}}</td>
                             <td>{{viaje.get_fecha}}</td>
@@ -55,7 +65,6 @@ Viajes
                         </tr>
                         {%endfor%}
                         </tbody>
-                        
                     </table>
                     </div>
                 </div>
@@ -68,5 +77,27 @@ Viajes
 
 {%block javascript_custom %}
 <script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
+<script>
+     $(document).ready(function(){
+
+    function getIds(){
+            let ids = $(".viajes_seleccionados").find(':checked')
+            console.log(ids)
+            number_ids = []
+            console.log(ids.length)
+            for(var i = 0; i < ids.length; i++){
+                number_ids.append(ids[i].attr("id"))
+            }
+            return number_ids
+        }
+    
+    $("#btn-pagar").click(function(){
+
+        let ids = getIds();
+        console.log(ids)
+    })
+
+     });
+</script>
 
 {%endblock%}
