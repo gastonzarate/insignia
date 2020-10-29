@@ -171,30 +171,54 @@ def Unsubscribe(request):
 
 
 def HomeView(request):
-    exito = False
-    email_user = request.GET.get("email")
-    if email_user:
-        suscripto = SuscriptoNewsletter(email=email_user)
-        suscripto.save()
-        exito = True
+    if request.META['HTTP_HOST'] == "www.insigniaclothing.com.ar":
+        exito = False
+        email_user = request.GET.get("email")
+        if email_user:
+            suscripto = SuscriptoNewsletter(email=email_user)
+            suscripto.save()
+            exito = True
 
-    context = {}
-    form = NewsletterForm
-    if request.method=="POST" and request.GET.get("nn")=="nn":
-        form_newsletter = form(request.POST)
-        if form_newsletter.is_valid():
-            exito=suscribir(form_newsletter.cleaned_data['email'])
+        context = {}
+        form = NewsletterForm
+        if request.method=="POST" and request.GET.get("nn")=="nn":
+            form_newsletter = form(request.POST)
+            if form_newsletter.is_valid():
+                exito=suscribir(form_newsletter.cleaned_data['email'])
+        else:
+            form = NewsletterForm()
+        context['exito'] = exito
+        context['form'] = form
+        context['imagenes'] = PaginaPrincipalImagenes.objects.all().first()
+        context['categorias'] = CategoriaRopa.objects.all()
+        context['prendas_mas_vendidas'] = Prenda.objects.all().order_by("-cantidad_vendidas")[:6]
+        if len(Prenda.objects.all())>=2:
+            context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
+            context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
+        return render(request,'index.html',context)
     else:
-        form = NewsletterForm()
-    context['exito'] = exito
-    context['form'] = form
-    context['imagenes'] = PaginaPrincipalImagenes.objects.all().first()
-    context['categorias'] = CategoriaRopa.objects.all()
-    context['prendas_mas_vendidas'] = Prenda.objects.all().order_by("-cantidad_vendidas")[:6]
-    if len(Prenda.objects.all())>=2:
-        context["oferta1"] = Prenda.objects.all().order_by("-descuento")[0]
-        context["oferta2"] = Prenda.objects.all().order_by("-descuento")[1]
-    return render(request,'index.html',context)
+        if request.user.is_authenticated:
+            return HttpResponseRedirect(reverse('transportes_lista_viajes'))
+        else:
+            if request.method=="POST":
+                form = LoginForm(request.POST)
+                if form.is_valid():
+                    email = form.cleaned_data['email']
+                    password = form.cleaned_data['password']
+
+                    user = authenticate(username=email, password=password)
+                    if user is not None and user.verify_email:
+                        if not user.is_active:
+                            user.set_is_active(True)
+                            user.save()
+                        login(request, user)
+                        return HttpResponseRedirect(reverse('transportes_lista_viajes'))
+                    else:
+                        # Return an 'invalid login' error message.
+                        form.add_error("email","El email o password son invalidos")
+            else:
+                form = LoginForm()
+            return render(request,'transporte_login.html',{'form':form})
 
 def InfoEnvios(request):
     return render(request,'home_info_envios.html',context=None)
