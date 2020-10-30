@@ -127,6 +127,11 @@ class Pago(models.Model):
     def get_viajes(self):
         return Viaje.objects.filter(pago=self)
 
+    def get_cliente(self):
+        return self.cliente
+    
+    def get_fecha(self):
+        return self.fecha
 
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)

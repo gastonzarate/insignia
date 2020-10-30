@@ -77,7 +77,7 @@ def PagarViajes(request):
 
     pago.set_total(total)
 
-    return HttpResponseRedirect(reverse("transportes_lista_pagos"))
+    return HttpResponseRedirect(reverse("transportes_lista_pagos")+"?id_cliente="+id_cliente)
 
 def ListaPagos(request):
 
