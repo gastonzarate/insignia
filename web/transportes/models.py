@@ -109,7 +109,11 @@ class Pago(models.Model):
     def set_total(self,total):
         self.total = total
         self.save()
-        
+    
+    def get_viajes(self):
+        return Viaje.objects.filter(pago=self)
+
+
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)
 
