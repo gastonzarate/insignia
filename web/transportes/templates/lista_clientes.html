@@ -88,7 +88,7 @@ Clientes
                             <td>
                                 <a class="btn btn-success btn-xs btn-rounded" {%if not cliente.adeuda_viajes %}disabled{%endif%}  href="{% url 'historial_cliente' %}?id_cliente={{cliente.id}}">Pagar viajes</a>
                                 <br>
-                                <a class="btn btn-primary btn-xs btn-rounded" href="{ url 'historial_cliente' %}?id_cliente={{cliente.id}}">Ver pagos</a>
+                                <a class="btn btn-primary btn-xs btn-rounded" href="{% url 'transportes_lista_pagos' %}?id_cliente={{cliente.id}}">Ver pagos</a>
                                 
                             </td>
                             </th>

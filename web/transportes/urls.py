@@ -12,7 +12,8 @@ urlpatterns = [
     url(r'^viajes/nuevo/chofer/$', NuevoChoferAjax, name='transportes_nuevo_chofer'),
     url(r'^viajes/lista/$', ListaViajes, name='transportes_lista_viajes'),
     url(r'^clientes/lista/$', ListaClientes, name='transportes_lista_clientes'),
-    url(r'^clientes/lista/$', ListaPagos, name='transportes_lista_pagos'),
+    url(r'^clientes/lista/pagos/$', ListaPagos, name='transportes_lista_pagos'),
     url(r'^clientes/historial/$', HistorialCliente, name='historial_cliente'),
     url(r'^clientes/pagar/viajes/$', PagarViajes, name='pagar_viajes'),
+    url(r'^ver/viajes/de/pago/$', VerViajesDePago, name='ver_viajes_de_pago'),
 ]

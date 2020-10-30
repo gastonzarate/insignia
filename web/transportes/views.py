@@ -81,9 +81,18 @@ def PagarViajes(request):
 
 def ListaPagos(request):
 
-    cliente = Cliente.objects.filter(id=request.GET.get('id'))
+    cliente = Cliente.objects.filter(id=request.GET.get('id_cliente'))
     
     template_name = "lista_pagos.html"
 
     return render(request,template_name=template_name,context={"pagos":Pago.objects.filter(cliente=cliente),"company":"Transporte Gomez"})
+
+def VerViajesDePago(request):
+    id_pago = request.GET.get("id_pago")
+    
+    template_name = "lista_viajes.html"
+
+    viajes = Viaje.objects.filter(pago_id=id_pago)
+
+    return render(request,template_name=template_name,context={"viajes":viajes,"company":"Transporte Gomez"})
 

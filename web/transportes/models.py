@@ -117,7 +117,7 @@ class Viaje(models.Model):
 
 class Pago(models.Model):
     fecha = models.DateField()
-    total = models.FloatField()
+    total = models.FloatField(null=True,blank=True)
     cliente = models.ForeignKey('Cliente')
 
     def set_total(self,total):
