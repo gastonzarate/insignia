@@ -16,12 +16,21 @@
 
 
 {%block here%}
+{%if not viaje%}
 Nuevo Viaje
+{%else%}
+Editar Viaje de {{viaje.get_cliente}}
+{%endif%}
+
 {%endblock%}
 
 {%block list_here%}
 <li><a href="{% url 'transportes_lista_viajes' %}">Viajes</a></li>
-<li><a href="{% url 'nuevo_viaje' %}">Nuevo</a></li>
+    {% if not viaje %}
+        <li><a href="{% url 'nuevo_viaje' %}">Nuevo</a></li>
+    {%else%}
+        <li><a href="{% url 'nuevo_viaje' %}?id={{viaje.id}}">Editar viaje</a></li>
+    {%endif%}
 {%endblock%}
 
 {%block list_inicio %}
@@ -174,7 +183,7 @@ Nuevo Viaje
                                         <div class="input-group">
                                             <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
                                             <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_km" id="id_precio_km" placeholder="125"
-                                            value="{{form.precio.value|default:''}}">
+                                            value="{{form.precio_k,.value|default:''}}">
                                         </div>
                                     </div>
                                 </div>
@@ -237,85 +246,6 @@ Nuevo Viaje
 
         })
 
-        function nuevoColor(){
-
-            let nombre = $('#nombre-color').val();
-            if(nombre){
-                let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_nuevo_color' %}",
-                    data:{
-                        "nombre-color" : nombre
-                    },
-                });
-                request.done(function(response){
-                    let creado = response.creado;
-                    $("#modal-form-color-producto").modal('hide');//ocultamos el modal
-                    $('body').removeClass('modal-open');
-                    $('#nombre-color').val(" ");
-                    if(creado){
-                        $('.color-producto').append(new Option(response.nombre,response.id, true, true));
-                        swal("Nuevo color","El nuevo color ya fue creado y seleccionado.","success");
-                    }else{
-                        swal("El color ya existia","El nuevo color ya estaba creado.","success");
-                    }
-                });
-            }
-        }
-
-        $('.eliminar-tamaño').click(function(){
-
-            let id = $('.tamaño-producto').val();
-            if(id){
-            let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_eliminar_tamaño' %}",
-                    data:{
-                        "id" : id
-                    },
-                });
-                request.done(function(response){
-                    let exito = response.exito;
-                    $('.tamaño-producto').val("");
-
-                    if(exito){
-                        swal("Eliminar tamaño","Se elimino el tamaño.","success");
-                        $(".tamaño-producto option[value='"+id+"']").remove();
-                    }else{
-                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
-                    }
-                });
-            }
-
-        });
-
-
-        $('.eliminar-color').click(function(){
-
-            let id = $('.color-producto').val();
-            if(id){
-            let request = $.ajax({
-                    type: "GET",
-                    url: "{% url 'admin_eliminar_color' %}",
-                    data:{
-                        "id" : id
-                    },
-                });
-                request.done(function(response){
-                    let exito = response.exito;
-                    $('.color-producto').val("");
-
-                    if(exito){
-                        swal("Eliminar color","Se elimino el color.","success");
-                        $(".color-producto option[value='"+id+"']").remove();
-
-                    }else{
-                        swal("No se pudo eliminar","Comuniquese con el administrador.","error");
-                    }
-                });
-            }
-
-        });
 
 
         $('#btn-nuevo-cliente').click(function(){
@@ -405,11 +335,9 @@ Nuevo Viaje
                 calendarWeeks: true,
                 autoclose: true
             });
-
-            var yearsAgo = new Date();
-            yearsAgo.setFullYear(yearsAgo.getFullYear() - 20);
-
-            $('#selector').datepicker('setDate', yearsAgo );
+        {%if viaje%}
+            $('#data_1 .input-group.date').datepicker("setDate", new Date({{viaje.get_fecha.year}},{{viaje.get_fecha.month}}-1,{{viaje.get_fecha.day}}) );
+        {%endif%}
 
     });
     </script>
