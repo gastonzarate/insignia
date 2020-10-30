@@ -1,8 +1,6 @@
-from tienda.models import Prenda, SubcategoriaRopa, DetalleCarrito
-from tienda.models import Prenda, Color, Tamaño, SubcategoriaRopa, Ejemplar, Sorteo
 from django.http import JsonResponse
 from tienda.models import CategoriaRopa
-from transportes.models import Cliente, Chofer
+from transportes.models import Cliente, Chofer, Viaje
 
 def NuevoClienteAjax(request):
     nombre = request.GET.get("nombre")
@@ -19,8 +17,10 @@ def NuevoChoferAjax(request):
     chofer, creado = Chofer.objects.get_or_create(nombre=nombre)
     return JsonResponse({"creado":creado,"id":chofer.id,"nombre":chofer.get_nombre()})
 
-def AdminNuevoColor(request):
-    nombre = request.GET.get("nombre-color")
-    color, creado = Color.objects.get_or_create(nombre=nombre)
-    return JsonResponse({"creado":creado,"id":color.id,"nombre":color.get_nombre()})
+def EliminarViaje(request):
+    id = request.GET.get("id")
+    viaje = Viaje.objects.get(id=id)
+    eliminado = viaje.eliminar()
+    return JsonResponse({"eliminado":eliminado})
+
 

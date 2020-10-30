@@ -1,14 +1,13 @@
 from django.conf.urls import url
 from django.contrib.auth.decorators import login_required
 
-from tienda.ajax import *
-from tienda.views import *
 from transportes.views import *
 from transportes.ajax import *
 from django.contrib.admin.views.decorators import staff_member_required
 
 
 urlpatterns = [
+    url(r'^eliminar/viaje/$', EliminarViaje, name='eliminar_viaje'),
     url(r'^listado/pagos/$', ListadoPagos, name='listado_pagos'),
     url(r'^viajes/nuevo/$', NuevoViaje, name='nuevo_viaje'),
     url(r'^viajes/nuevo/cliente/$', NuevoClienteAjax, name='transportes_nuevo_cliente'),

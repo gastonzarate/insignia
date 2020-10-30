@@ -31,7 +31,7 @@
                             <a data-toggle="dropdown" class="dropdown-toggle" href="#">
                             <span class="clear">
                                 <span class="block m-t-xs">
-                                    <strong class="font-bold">{{full_name}}</strong>
+                                    <strong class="font-bold">{{user.get_full_name}}</strong>
                                 </span>
                             </span>
                             </a>
@@ -156,9 +156,11 @@
             <div class="col-lg-10">
                 <h2>{% block here %}Here{% endblock %}</h2>
                 <ol class="breadcrumb">
+                    {%block list_inicio %}
                     <li>
                         <a href="{% url 'admin_home' %}">Inicio</a>
                     </li>
+                    {%endblock %}
                     {%block list_here %}
                     <li>
                         <a>UI Elements</a>
@@ -183,7 +185,7 @@
         {% block copyright %}
         <div class="footer" style="z-index: 0;">
             <div class="text-center">
-                <strong>Copyright</strong> {{company}} Company &copy; 2017
+                <strong>Copyright</strong> {{company}} Company &copy; 2020
             </div>
         </div>
         {% endblock %}

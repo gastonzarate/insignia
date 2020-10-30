@@ -56,6 +56,9 @@ class Viaje(models.Model):
     def __str__(self):
         return self.cliente.get_nombre()
 
+    def eliminar(self):
+        return self.get_estado().eliminar(self)
+
     def get_cliente(self):
         return self.cliente
 
@@ -154,16 +157,16 @@ class EstadoViaje(models.Model):
     def __str__(self):
         return self.nombre
 
-    def pendiente(self):
-        pass
+    def es_pendiente(self):
+        return False
 
-    def realizado(self):
-        pass
+    def es_realizado(self):
+        return False
 
-    def pagado(self):
-        pass
+    def es_pagado(self):
+        return False
 
-    def eliminado(self):
+    def es_eliminado(self):
         pass
 
     def esta_realizado(self,viaje):
@@ -172,18 +175,21 @@ class EstadoViaje(models.Model):
     def pagar(self,viaje,pago):
         pass
 
+    def eliminar(self,viaje):
+        return False
+
 class Pendiente(EstadoViaje):
 
-    def pendiente(self):
+    def es_pendiente(self):
         return True
 
-    def realizado(self):
+    def es_realizado(self):
         return False
 
-    def pagado(self):
+    def es_pagado(self):
         return False
 
-    def eliminado(self):
+    def es_eliminado(self):
         return False
 
     def esta_realizado(self,viaje):
@@ -196,19 +202,24 @@ class Pendiente(EstadoViaje):
 
     def pagar(self,viaje,pago):
         pass
+
+    def eliminar(self,viaje):
+        viaje.set_estado(Eliminado.objects.all().first())
+        viaje.save()
+        return True
     
 class Realizado(EstadoViaje):
 
-    def pendiente(self):
+    def es_pendiente(self):
         return False
 
-    def realizado(self):
+    def es_realizado(self):
         return True
 
-    def pagado(self):
+    def es_pagado(self):
         return False
 
-    def eliminado(self):
+    def es_eliminado(self):
         return False
     
     def esta_realizado(self,viaje):
@@ -219,18 +230,24 @@ class Realizado(EstadoViaje):
         viaje.set_estado(Pagado.objects.all().first())
         viaje.save()
 
-class Pagado(EstadoViaje):
 
-    def pendiente(self):
-        return False
-
-    def realizado(self):
-        return False
-
-    def pagado(self):
+    def eliminar(self,viaje):
+        viaje.set_estado(Eliminado.objects.all().first())
+        viaje.save()
         return True
 
-    def eliminado(self):
+class Pagado(EstadoViaje):
+
+    def es_pendiente(self):
+        return False
+
+    def es_realizado(self):
+        return False
+
+    def es_pagado(self):
+        return True
+
+    def es_eliminado(self):
         return False
 
     def esta_realizado(self,viaje):
@@ -239,19 +256,21 @@ class Pagado(EstadoViaje):
     def pagar(self,viaje,pago):
         pass
 
+    def eliminar(self,viaje):
+        return False
 
 class Eliminado(EstadoViaje):
 
-    def pendiente(self):
+    def es_pendiente(self):
         return False
 
-    def realizado(self):
+    def es_realizado(self):
         return False
 
-    def pagado(self):
+    def es_pagado(self):
         return False
 
-    def eliminado(self):
+    def es_eliminado(self):
         return True
     
     def esta_realizado(self,viaje):
@@ -259,3 +278,6 @@ class Eliminado(EstadoViaje):
 
     def pagar(self,viaje,pago):
         pass
+
+    def eliminar(self,viaje):
+        return False

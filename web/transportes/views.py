@@ -8,8 +8,11 @@ from django.urls import reverse
 # Create your views here.
 
 def NuevoViaje(request):
-    
     template_name = "nuevo_viaje.html"
+    id = request.GET.get("id")
+    viaje = None
+    if Viaje.objects.filter(id=id).exists():
+        viaje = Viaje.objects.get(id=id)
 
     if request.method =="POST":
         form = FormNuevoViaje(request.POST)
@@ -19,9 +22,17 @@ def NuevoViaje(request):
             viaje.save()
             return HttpResponseRedirect(reverse("transportes_lista_viajes"))
     else:
-        form = FormNuevoViaje()
+        if not viaje:
+            form = FormNuevoViaje()
+        else:
+            form = FormNuevoViaje(instance=viaje)
 
-    return render(request,template_name=template_name,context={"form":form,"clientes":Cliente.objects.all(),"choferes":Chofer.objects.all(),"tipos_documento":TipoDocumento.objects.all(),"condiciones_iva":CondicionFrenteAlIva.objects.all()})
+
+    return render(request,template_name=template_name,context={"form":form,"clientes":Cliente.objects.all(),
+                    "choferes":Chofer.objects.all(),"tipos_documento":TipoDocumento.objects.all(),
+                    "condiciones_iva":CondicionFrenteAlIva.objects.all(),
+                    "company":"Transporte Gomez"})
+
 
 def ListaViajes(request):
     
@@ -30,24 +41,24 @@ def ListaViajes(request):
     for viaje in Viaje.objects.filter(estado_viaje=Pendiente.objects.all().first()):
         viaje.esta_realizado()
 
-    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all()})
+    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all(),"company":"Transporte Gomez"})
 
 
 def ListadoPagos(request):
     cliente = Cliente.objects.filter(id=request.GET.get('id'))
-    return render(request,template_name="listado_pagos.html",context={"cliente":cliente})
+    return render(request,template_name="listado_pagos.html",context={"cliente":cliente,"company":"Transporte Gomez"})
 
     
 def ListaClientes(request):
     
     template_name = "lista_clientes.html"
 
-    return render(request,template_name=template_name,context={"clientes":Cliente.objects.all()})
+    return render(request,template_name=template_name,context={"clientes":Cliente.objects.all(),"company":"Transporte Gomez"})
 
 def HistorialCliente(request):
 
     id_cliente = request.GET.get("id_cliente")
     template_name = "lista_viajes.html"
 
-    return render(request,template_name=template_name,context={"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente)})
+    return render(request,template_name=template_name,context={"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente),"company":"Transporte Gomez"})
 

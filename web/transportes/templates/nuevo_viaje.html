@@ -2,7 +2,9 @@
 {% load staticfiles %}
 
 {% block head %}
-    {{block.super}}
+
+    {%include "favicon.html"%}
+    
     <!-- Sweet Alert -->
     <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
     <link href="{% static 'admin/css/plugins/chosen/bootstrap-chosen.css' %}" rel="stylesheet">
@@ -12,17 +14,49 @@
     <link href="{% static 'admin/css/plugins/datapicker/datepicker3.css' %}" rel="stylesheet">
 {% endblock %}
 
-{% block productos %}active{% endblock %}
-
 
 {%block here%}
 Nuevo Viaje
 {%endblock%}
 
 {%block list_here%}
-<li><a href="{% url 'tienda_admin_productos' %}">Viajes</a></li>
-<li><a href="{% url 'admin_ejemplares' prenda_id=prenda.id %}">Nuevo</a></li>
+<li><a href="{% url 'transportes_lista_viajes' %}">Viajes</a></li>
+<li><a href="{% url 'nuevo_viaje' %}">Nuevo</a></li>
 {%endblock%}
+
+{%block list_inicio %}
+{%endblock %}
+
+{%block ventas%}
+{%endblock%}
+
+{% block menu_inicio %}
+{% endblock %}
+
+{% block menu_ventas %}
+{% endblock %}
+                    
+{% block menu_productos %}
+{% endblock %}
+                    
+{% block menu_clientes %}
+{% endblock %}
+
+{% block menu_configuracion%}
+{% endblock %}
+
+{% block menu_sorteo%}
+{% endblock %}
+
+{% block pagina_principal%}
+{% endblock %}
+
+{% block viajes_transporte %}active{% endblock %}
+{% block clientes_transporte %}{% endblock %}
+
+{% block perfil %}
+{% endblock %}  
+
 
 
 {% block contenido %}
@@ -41,20 +75,23 @@ Nuevo Viaje
                                         <div class="modal-body">
                                             <div class="row">
                                                 <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Cliente</h3>
-                                                        <div class="form-group"><label>Nombre</label> <input id="nombre-cliente" type="text" placeholder="Ingresa el nombre" class="form-control"></div>
-                                                        <div class="form-group"><label>Direccion</label> <input id="direccion-cliente" type="text" placeholder="Ingresa la direccion" class="form-control"></div>
-                                                        <div class="form-group"><label>Telefono</label> <input id="telefono-cliente" type="text" placeholder="Ingresa el telefono" class="form-control"></div>
+                                                        <div class="form-group"><label>Nombre</label> 
+                                                            <input id="nombre-cliente" type="text" placeholder="Juan Perez" class="form-control b-r-xl"></div>
+                                                        <div class="form-group"><label>Direccion</label> 
+                                                            <input id="direccion-cliente" type="text" placeholder="Av. Siempre Viva 123" class="form-control b-r-xl"></div>
+                                                        <div class="form-group"><label>Telefono</label> 
+                                                            <input id="telefono-cliente" type="text" placeholder="3513000000" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Tipo de documento</label> 
-                                                            <select id="tipodocumento-cliente" placeholder="Selecciona el tipo de documento" class="form-control">
+                                                            <select id="tipodocumento-cliente" class="form-control b-r-xl">
                                                                 <option value="99">---</option>
                                                                 {% for tipo_documento in tipos_documento %}
                                                                     <option value="{{tipo_documento.id}}">{{tipo_documento.nombre}}</option>
                                                                 {% endfor %}
                                                             </select>
                                                         </div>
-                                                        <div class="form-group"><label>DNI</label> <input id="dni-cliente" type="number" placeholder="Ingresa el documento" class="form-control"></div>
+                                                        <div class="form-group"><label>Numero de documento</label> <input id="dni-cliente" type="number" placeholder="28000000" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Condicion IVA</label> 
-                                                            <select id="condicioniva-cliente" placeholder="Selecciona la condicion frente al IVA" class="form-control">
+                                                            <select id="condicioniva-cliente" class="form-control b-r-xl">
                                                                 <option value="99">---</option>
                                                                 {% for condicion_iva in condiciones_iva %}
                                                                     <option value="{{condicion_iva.id}}">{{condicion_iva.nombre}}</option>
@@ -62,7 +99,7 @@ Nuevo Viaje
                                                             </select>
                                                         </div>
                                                         <div>
-                                                            <button id="btn-nuevo-cliente" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Guardar</strong></button>
+                                                            <button id="btn-nuevo-cliente" class="btn btn-sm btn-success pull-right m-t-n-xs btn-rounded" ><strong>Guardar</strong></button>
                                                         </div>
                                                 </div>
                                         </div>
@@ -79,9 +116,9 @@ Nuevo Viaje
                                    <div class="modal-body">
                                        <div class="row">
                                            <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Chofer</h3>
-                                                   <div class="form-group"><label>Nombre</label> <input id="nombre-chofer" type="text" placeholder="Ingresa el nombre" class="form-control"></div>
+                                                   <div class="form-group"><label>Nombre</label> <input id="nombre-chofer" type="text" placeholder="Ignacio Diaz" class="form-control b-r-xl"></div>
                                                    <div>
-                                                       <button id="btn-nuevo-chofer" class="btn btn-sm btn-success pull-right m-t-n-xs" ><strong>Guardar</strong></button>
+                                                       <button id="btn-nuevo-chofer" class="btn btn-sm btn-success pull-right m-t-n-xs btn-rounded" ><strong>Guardar</strong></button>
                                                    </div>
                                            </div>
                                    </div>
@@ -98,64 +135,72 @@ Nuevo Viaje
                                
                                 <div class="form-group"><label class="col-lg-2 control-label">Cliente</label>
                                     <div class="col-lg-9 col-xs-10">
-                                        <select class="form-control col-lg-12 cliente" name="cliente" id="id_cliente">
+                                        <select class="form-control col-lg-12 cliente b-r-xl" name="cliente" id="id_cliente">
                                         {% for cliente in clientes %}
-                                        <option value="{{cliente.id}}">{{cliente.nombre}}</option>
+                                        <option value="{{cliente.id}}" {% if cliente.id|slugify == form.cliente.value|slugify %}selected{%endif%}>{{cliente.nombre}}</option>
                                         {% endfor %}
                                         </select>
-                                        <span class="help-block m-b-none">¿Quien es el cliente?</span>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-cliente"><i class="fa fa-plus"></i></button>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Chofer</label>
                                     <div class="col-lg-9 col-xs-10">
-                                        <select class="form-control col-lg-12 chofer" name="chofer" id="id_chofer">
+                                        <select class="form-control col-lg-12 chofer b-r-xl" name="chofer" id="id_chofer">
                                         {% for chofer in choferes %}
-                                        <option value="{{chofer.id}}">{{chofer.nombre}}</option>
+                                        <option value="{{chofer.id}}" {% if chofer.id|slugify == form.chofer.value|slugify %}selected{%endif%}>{{chofer.nombre}}</option>
                                         {% endfor %}                                        
                                         </select>
-                                        <span class="help-block m-b-none">¿Quien es el chofer?</span>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-chofer"><i class="fa fa-plus"></i></button>
                                 </div>
 
-                                <div class="form-group" id="data_1"><label class="col-lg-2 control-label">Fecha</label>
+                                <div class="form-group" id="data_1"><label class="col-lg-2 control-label">Fecha del viaje</label>
                                     <div class="col-lg-10">
                                         <div class="input-group date">
-                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input type="text" name="fecha" id="id_fecha" class="form-control" value="" data-date-format="dd/mm/yyyy">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-calendar"></i></span>
+                                            <input type="text" name="fecha" id="id_fecha" class="form-control b-r-xl" value="" data-date-format="dd/mm/yyyy"
+                                                value="{{form.fecha.value|default:''}}">
                                         </div>
-                                        <span class="help-block m-b-none">¿Cual es la fecha?</span>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Destino</label>
                                     <div class="col-lg-10">
-                                        <input type="text" class="form-control col-lg-12" name="destino" id="id_destino">
-                                        <span class="help-block m-b-none">¿Cual es el destino?</span>
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino" id="id_destino"
+                                            value="{{form.destino.value|default:''}}">
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio del kilometro</label>
-                                    <div class="col-lg-10">
-                                        <input type="number" class="form-control col-lg-12" name="precio_km" id="id_precio_km">
-                                        <span class="help-block m-b-none">¿Cuanto cuesta el km?</span>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
+                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_km" id="id_precio_km" placeholder="125"
+                                            value="{{form.precio.value|default:''}}">
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Distancia</label>
-                                    <div class="col-lg-10">
-                                        <input class="form-control col-lg-12" name="kilometraje" id="id_kilometraje">
-                                        <span class="help-block m-b-none">¿Cuantos km son?</span>
+                                <div class="form-group"><label class="col-lg-2 control-label">Distancia en Km</label>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <input class="form-control col-lg-12 b-r-xl" type="number"  name="kilometraje" id="id_kilometraje" placeholder="550"
+                                            value="{{form.kilometraje.value|default:''}}">
+                                            <span class="input-group-addon b-r-xl"><b>Km</b></span>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Precio</label>
-                                    <div class="col-lg-10">
-                                        <input type="number" class="form-control col-lg-12" name="precio" id="id_precio">
-                                        <span class="help-block m-b-none">Se calcula como Precio x Distancia</span>
+                                <div class="form-group"><label class="col-lg-2 control-label">Precio del viaje</label>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
+                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="precio" id="id_precio" placeholder="68750"
+                                            value="{{form.precio.value|default:''}}">
+                                        </div>
                                     </div>
                                 </div>
                                 <input id="seguir" type="hidden" name="seguir">
                                 <div class="form-group">
                                     <div class="col-lg-12 text-center">
-                                        <button class="btn btn-md btn-info m-t-n-xs"><strong>Guardar y salir</strong></button>
-                                        <button id="seguircreando" class="btn btn-md btn-success m-t-n-xs"><strong>Cargar otro viaje</strong></button>
+                                        <button class="btn btn-md btn-info m-t-n-xs btn-rounded"><strong>Guardar y salir</strong></button>
+                                        <button id="seguircreando" class="btn btn-md btn-success m-t-n-xs btn-rounded"><strong>Cargar otro viaje</strong></button>
                                     </div>
                                 </div>
                             </form>
