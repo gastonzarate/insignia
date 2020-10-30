@@ -161,6 +161,9 @@ class Cliente(models.Model):
     
     def get_condicion_iva(self):
         return self.condicion_iva
+
+    def adeuda_viajes(self):
+        return Viaje.objects.filter(cliente=self,estado_viaje__in=[Pendiente.objects.all().first(), Realizado.objects.all().first()]).exists()
         
 class Configuracion(models.Model):
     precio_km = models.FloatField()

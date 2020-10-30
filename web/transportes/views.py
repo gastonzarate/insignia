@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from transportes.templates import *
 from transportes.forms import *
-from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago
+from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago, Realizado
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from datetime import datetime
@@ -66,7 +66,7 @@ def HistorialCliente(request):
     id_cliente = request.GET.get("id_cliente")
     template_name = "lista_viajes.html"
 
-    return render(request,template_name=template_name,context={"ver_historial":True,"id_cliente":id_cliente,"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente),"company":"Transporte Gomez"})
+    return render(request,template_name=template_name,context={"ver_historial":True,"id_cliente":id_cliente,"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]),"company":"Transporte Gomez"})
 
 def PagarViajes(request):
     id_cliente = request.GET.get("id_cliente")
