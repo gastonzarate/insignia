@@ -16,11 +16,21 @@
 {%endblock%}
 
 {%block here%}
+{% if ver_historial %}
+Viajes adeudados de {{cliente}}
+{%else%}
 Viajes
+{%endif%}
 {%endblock%}
 
 {%block list_here%}
+{% if ver_historial %}
+<li>Lista de clientes</li>
+<li>{{cliente}}</li>
+<li>Pagar viajes</li>
+{%else%}
 <li>Lista de viajes</li>
+{%endif%}
 {%endblock%}
 
 {% block menu_inicio %}
@@ -44,8 +54,17 @@ Viajes
 {% block pagina_principal%}
 {% endblock %}
 
-{% block viajes_transporte %}active{% endblock %}
-{% block clientes_transporte %}{% endblock %}
+{% block viajes_transporte %}
+{% if not ver_historial %}
+active
+{%endif%}
+{% endblock %}
+
+{% block clientes_transporte %}
+{% if ver_historial %}
+active
+{%endif%}
+{% endblock %}
 
 {% block perfil %}
 {% endblock %}  
@@ -57,9 +76,10 @@ Viajes
             <div class="ibox float-e-margins">
                 <div class=" m-b-xl  m-t-sm text-center">
                     {% if ver_historial %}
-                    <a id="btn-pagar" class="btn btn-success text-left btn-rounded">Pagar Viajes</a>
-                    {% endif %}
+                    <a id="btn-pagar" class="btn btn-success text-left btn-rounded">Pagar Viajes Seleccionados</a>
+                    {%else%}
                     <a href="{% url 'nuevo_viaje' %}" class="btn btn-success text-right btn-rounded">Nuevo Viaje</a>
+                    {% endif %}
                 </div>
 
                     <div class="table-responsive" style="background-color: white; border-radius: 15px;">
@@ -217,9 +237,15 @@ Viajes
             $.each($("input[name='viaje']:checked"), function(){
                 elementos.push($(this).val());
             });
-            let ids = elementos.join(",")
+            if(elementos.length!=0){
+                let ids = elementos.join(",")
             
-            window.location.href = "{% url 'pagar_viajes' %}?id_cliente="+"{{id_cliente}}"+"&viajes="+ids 
+                window.location.href = "{% url 'pagar_viajes' %}?id_cliente="+"{{id_cliente}}"+"&viajes="+ids
+            }else{
+                swal("Error", "Debe seleccionar al menos un viaje", "error");
+
+            }
+             
         }
     
     $("#btn-pagar").click(function(){

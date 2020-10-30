@@ -66,7 +66,12 @@ def HistorialCliente(request):
     id_cliente = request.GET.get("id_cliente")
     template_name = "lista_viajes.html"
 
-    return render(request,template_name=template_name,context={"ver_historial":True,"id_cliente":id_cliente,"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]),"company":"Transporte Gomez"})
+    return render(request,template_name=template_name,context={"ver_historial":True,
+    "id_cliente":id_cliente,
+    "ver_historial":True,
+    "viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]),
+    "company":"Transporte Gomez",
+    "cliente":Cliente.objects.get(id=id_cliente)})
 
 def PagarViajes(request):
     id_cliente = request.GET.get("id_cliente")

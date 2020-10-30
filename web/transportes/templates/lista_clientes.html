@@ -80,16 +80,16 @@ Clientes
                             <td>{{cliente.get_condicion_iva}}</td>
                             <td>
                                 {%if cliente.adeuda_viajes%}
-                                    <span class="bg-danger b-r-xl p-xxs">Adeuda viajes</span>
+                                    <p><small class="bg-danger b-r-xl p-xxs">Adeuda viajes</small></p>
+                                    
+                                    <p><a class="p-" href="{% url 'historial_cliente' %}?id_cliente={{cliente.id}}">Pagar viajes</a></p>
+
                                 {%else%}
-                                    <span class="bg-success b-r-xl p-xxs">Al día</span>
+                                    <small class="bg-success b-r-xl p-xxs">Al día</small>
                                 {%endif%}
                             </td>
                             <td>
-                                <a class="btn btn-success btn-xs btn-rounded" {%if not cliente.adeuda_viajes %}disabled{%endif%}  href="{% url 'historial_cliente' %}?id_cliente={{cliente.id}}">Pagar viajes</a>
-                                <br>
                                 <a class="btn btn-primary btn-xs btn-rounded" href="{ url 'historial_cliente' %}?id_cliente={{cliente.id}}">Ver pagos</a>
-                                
                             </td>
                             </th>
                         </tr>
