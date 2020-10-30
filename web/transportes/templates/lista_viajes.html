@@ -79,7 +79,7 @@ Viajes
                         {%for viaje in viajes%}
                         <tr>
                             {% if ver_historial %}
-                            <td><input type="radio" class="viajes_seleccionados" name="viaje_id_{{viaje.id}}" id="{{viaje.id}}"></td>
+                            <td><input type="checkbox" class="viajes" name="viaje" id="{{viaje.id}}" value="{{viaje.id}}"></td>
                             {% endif %}
                             <td>{{viaje.get_cliente}}</td>
                             <td>{{viaje.get_chofer}}</td>
@@ -109,20 +109,19 @@ Viajes
      $(document).ready(function(){
 
     function getIds(){
-            let ids = $(".viajes_seleccionados").find(':checked')
-            console.log(ids)
-            number_ids = []
-            console.log(ids.length)
-            for(var i = 0; i < ids.length; i++){
-                number_ids.append(ids[i].attr("id"))
-            }
-            return number_ids
+
+            var elementos = [];
+            $.each($("input[name='viaje']:checked"), function(){
+                elementos.push($(this).val());
+            });
+            let ids = elementos.join(",")
+            
+            window.location.href = "{% url 'pagar_viajes' %}?id_cliente="+"{{id_cliente}}"+"&viajes="+ids 
         }
     
     $("#btn-pagar").click(function(){
 
         let ids = getIds();
-        console.log(ids)
     })
 
      });

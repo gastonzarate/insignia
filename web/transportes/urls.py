@@ -16,4 +16,5 @@ urlpatterns = [
     url(r'^viajes/lista/$', ListaViajes, name='transportes_lista_viajes'),
     url(r'^clientes/lista/$', ListaClientes, name='transportes_lista_clientes'),
     url(r'^clientes/historial/$', HistorialCliente, name='historial_cliente'),
+    url(r'^clientes/pagar/viajes/$', PagarViajes, name='pagar_viajes'),
 ]

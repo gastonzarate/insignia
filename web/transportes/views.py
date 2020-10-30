@@ -1,9 +1,10 @@
 from django.shortcuts import render
 from transportes.templates import *
 from transportes.forms import *
-from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente
+from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago
 from django.http import HttpResponseRedirect
 from django.urls import reverse
+from datetime import datetime
 
 # Create your views here.
 
@@ -49,5 +50,17 @@ def HistorialCliente(request):
     id_cliente = request.GET.get("id_cliente")
     template_name = "lista_viajes.html"
 
-    return render(request,template_name=template_name,context={"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente)})
+    return render(request,template_name=template_name,context={"id_cliente":id_cliente,"ver_historial":True,"viajes":Viaje.objects.filter(cliente_id=id_cliente)})
+
+def PagarViajes(request):
+    id_cliente = request.GET.get("id_cliente")
+    ids_viajes = request.GET.get("viajes")
+    ids = ids_viajes.split(",")
+
+    for id in ids:
+        viaje = Viaje.objects.filter(id=id).first()
+        pago = Pago.objects.create(total=viaje.get_precio(),cliente_id=id_cliente,fecha=datetime.now())
+        viaje.pagar(pago)
+
+    return HttpResponseRedirect(reverse("transportes_lista_viajes"))
 
