@@ -201,12 +201,15 @@ class Pendiente(EstadoViaje):
             viaje.save()
 
     def pagar(self,viaje,pago):
-        pass
+        viaje.set_pago(pago)
+        viaje.set_estado(Pagado.objects.all().first())
+        viaje.save()
 
     def eliminar(self,viaje):
         viaje.set_estado(Eliminado.objects.all().first())
         viaje.save()
         return True
+        
     
 class Realizado(EstadoViaje):
 
