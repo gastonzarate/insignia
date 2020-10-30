@@ -56,7 +56,9 @@ Viajes
         <div class="col-lg-12">
             <div class="ibox float-e-margins">
                 <div class=" m-b-xl  m-t-sm text-center">
+                    {% if ver_historial %}
                     <a id="btn-pagar" class="btn btn-success text-left btn-rounded">Pagar Viajes</a>
+                    {% endif %}
                     <a href="{% url 'nuevo_viaje' %}" class="btn btn-success text-right btn-rounded">Nuevo Viaje</a>
                 </div>
 
@@ -73,7 +75,6 @@ Viajes
                             <th>Destino</th>
                             <th>Precio</th>
                             <th>Estado</th>
-
                         </tr>
                         </thead>
                         <tbody>
