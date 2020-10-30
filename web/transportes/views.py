@@ -67,11 +67,15 @@ def PagarViajes(request):
     id_cliente = request.GET.get("id_cliente")
     ids_viajes = request.GET.get("viajes")
     ids = ids_viajes.split(",")
-
+    total = 0
+    pago = Pago.objects.create(fecha=datetime.now(),cliente_id=id_cliente)
+    
     for id in ids:
         viaje = Viaje.objects.filter(id=id).first()
-        pago = Pago.objects.create(total=viaje.get_precio(),cliente_id=id_cliente,fecha=datetime.now())
+        total += viaje.get_precio()
         viaje.pagar(pago)
+
+    pago.set_total(total)
 
     return HttpResponseRedirect(reverse("transportes_lista_viajes"))
 

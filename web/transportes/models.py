@@ -106,6 +106,10 @@ class Pago(models.Model):
     total = models.FloatField()
     cliente = models.ForeignKey('Cliente')
 
+    def set_total(self,total):
+        self.total = total
+        self.save()
+        
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)
 
