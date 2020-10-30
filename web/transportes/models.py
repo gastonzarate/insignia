@@ -117,13 +117,29 @@ class Viaje(models.Model):
 
 class Pago(models.Model):
     fecha = models.DateField()
-    total = models.FloatField()
+    total = models.FloatField(null=True,blank=True)
     cliente = models.ForeignKey('Cliente')
 
     def set_total(self,total):
         self.total = total
         self.save()
-        
+    
+    def get_viajes(self):
+        return Viaje.objects.filter(pago=self)
+
+    def get_cliente(self):
+        return self.cliente
+
+    def get_total(self):
+        return self.total
+    
+    def get_fecha(self):
+        return self.fecha
+    
+    def get_fecha_str(self):
+       return "{}/{}/{}".format(self.fecha.day,self.fecha.month,self.fecha.year)
+
+
 class Chofer(models.Model):
     nombre = models.CharField(max_length=256)
 
@@ -161,6 +177,9 @@ class Cliente(models.Model):
     
     def get_condicion_iva(self):
         return self.condicion_iva
+
+    def tiene_pagos(self):
+        return Pago.objects.filter(cliente=self).exists()
 
     def adeuda_viajes(self):
         return Viaje.objects.filter(cliente=self,estado_viaje__in=[Pendiente.objects.all().first(), Realizado.objects.all().first()]).exists()

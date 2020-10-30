@@ -50,11 +50,6 @@ def ListaViajes(request):
     return render(request,template_name=template_name,context={"viajes":Viaje.objects.all(),"company":"Transporte Gomez"})
 
 
-def ListadoPagos(request):
-    cliente = Cliente.objects.filter(id=request.GET.get('id'))
-    return render(request,template_name="listado_pagos.html",context={"cliente":cliente,"company":"Transporte Gomez"})
-
-    
 def ListaClientes(request):
     
     template_name = "lista_clientes.html"
@@ -87,5 +82,22 @@ def PagarViajes(request):
 
     pago.set_total(total)
 
-    return HttpResponseRedirect(reverse("transportes_lista_viajes"))
+    return HttpResponseRedirect(reverse("transportes_lista_pagos")+"?id_cliente="+id_cliente)
+
+def ListaPagos(request):
+
+    cliente = Cliente.objects.get(id=request.GET.get('id_cliente'))
+    
+    template_name = "lista_pagos.html"
+
+    return render(request,template_name=template_name,context={"pagos":Pago.objects.filter(cliente=cliente),"company":"Transporte Gomez","cliente":cliente})
+
+def VerViajesDePago(request):
+    id_pago = request.GET.get("id_pago")
+    
+    template_name = "lista_viajes.html"
+
+    viajes = Viaje.objects.filter(pago_id=id_pago)
+
+    return render(request,template_name=template_name,context={"viajes":viajes,"company":"Transporte Gomez"})
 

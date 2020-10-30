@@ -1,0 +1,207 @@
+{% extends 'admin_index.html' %}
+{% load staticfiles %}
+
+{% block head %}
+    <!-- Sweet Alert -->
+    <link href="{% static 'admin/css/plugins/dataTables/datatables.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/sweetalert/sweetalert.css' %}" rel="stylesheet">
+
+{%include "favicon.html"%}
+{% endblock%}
+
+{%block list_inicio %}
+{%endblock %}
+
+{%block ventas%}
+{%endblock%}
+
+{%block here%}
+Pagos de {{cliente}}
+{%endblock%}
+
+{%block list_here%}
+<li>Lista de clientes</li>
+<li>{{cliente}}</li>
+<li>Lista de pagos</li>
+{%endblock%}
+
+{% block menu_inicio %}
+{% endblock %}
+
+{% block menu_ventas %}
+{% endblock %}
+                    
+{% block menu_productos %}
+{% endblock %}
+                    
+{% block menu_clientes %}
+{% endblock %}
+
+{% block menu_configuracion%}
+{% endblock %}
+
+{% block menu_sorteo%}
+{% endblock %}
+
+{% block pagina_principal%}
+{% endblock %}
+
+{% block viajes_transporte %}{% endblock %}
+{% block clientes_transporte %}active{% endblock %}
+
+{% block perfil %}
+{% endblock %}  
+
+{%block contenido%}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                    <div class="table-responsive" style="background-color: white; border-radius: 15px;">
+                       <table class="table table-stripped table-hover dataTables-example">
+                       <thead>
+                        <tr>
+                            <th>Cliente</th>
+                            <th>Fecha</th>
+                            <th>Total</th>
+                            <th>Viajes</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        {% for pago in pagos %}
+                        <tr>
+                            <td>{{pago.get_cliente}}</td>
+                            <td>{{pago.get_fecha_str}}</td>
+                            <td>${{pago.get_total}}</td>
+                            <td><a class="btn btn-success btn-rounded" href="{% url 'ver_viajes_de_pago' %}?id_pago={{pago.id}}">Ver Viajes</a></td>
+                            </th>
+                        </tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+    </div>
+    </div>
+</div>
+{%endblock%}
+
+{%block javascript_custom %}
+<script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
+<script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+
+<script>
+     $(document).ready(function(){
+
+        $('.dataTables-example').DataTable({
+                pageLength: 25,
+                responsive: false,
+                dom: '<"html5buttons"B>lTfgitp',
+                buttons: [
+                    {extend: 'csv'},
+                    {extend: 'excel', title: 'Excel'},
+                    {extend: 'pdf', title: 'PDF'},
+
+                    {extend: 'print',
+                     customize: function (win){
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .css('font-size', 'inherit');
+                    }
+                    }
+                ],
+                 language: {
+                    processing:     "Tratamiento en curso",
+                    search:         "Buscar&nbsp;:",
+                    lengthMenu:    "Mostrar _MENU_ filas",
+                    info:           "Viendo de _START_ a _END_ de _TOTAL_ resultados",
+                    infoEmpty:      "0 resultados",
+                    infoFiltered:   "(filtrado _MAX_ del total)",
+                    infoPostFix:    "",
+                    loadingRecords: "Cargando...",
+                    zeroRecords:    "No hay filas para mostrar",
+                    emptyTable:     "No hay datos disponibles en la tabla",
+                    paginate: {
+                        first:      "Primero",
+                        previous:   "Anterior",
+                        next:       "Siguente",
+                        last:       "Previo"
+                    },
+                    aria: {
+                        sortAscending:  ": Tocar la columna para ordenar ascendente",
+                        sortDescending: ": Tocar la columna para ordenar descendente"
+                    }
+                }
+
+            });
+
+        $(".btn-eliminar").click(function(){
+            let id = this.id.split("-")[1];
+            
+            swal({
+                title: "¿Esta seguro que desea eliminar el viaje?",
+                text: "No podra volver a visualizarlo.",
+                type: "warning",
+                showCancelButton: true,
+                confirmButtonColor: "#DD6B55",
+                confirmButtonText: "Si, eliminalo!",
+                cancelButtonText: "Cancelar!",
+                closeOnConfirm: false,
+                closeOnCancel: false,
+            }, function (isConfirm) {
+                if(isConfirm){
+                    eliminarViaje(id);
+                }else{
+                    swal("Cancelado", "El viaje no se ha borrado :)", "error");
+                }
+            });        
+        })
+
+        function eliminarViaje(id){
+            let request = $.ajax({
+                    type: "GET",
+                    url: "{%url 'eliminar_viaje' %}",
+                    data:{
+                        "id": id,
+                    }
+            });
+            request.done(function(response){
+                if(response.eliminado){
+                    $("#estado-"+id).removeClass("bg-warning");
+                    $("#estado-"+id).removeClass("bg-success");
+                    $("#estado-"+id).removeClass("bg-primary");
+                    $("#estado-"+id).addClass("bg-danger");
+                    $("#estado-"+id).html("Eliminado");
+                    swal("Exito", "Se ha eliminado el viaje", "success");
+                
+                }else{
+                    swal("Error", "El viaje no se pudo borrar", "error");
+
+                }
+            })
+        }
+
+
+    function getIds(){
+
+            var elementos = [];
+            $.each($("input[name='viaje']:checked"), function(){
+                elementos.push($(this).val());
+            });
+            let ids = elementos.join(",")
+            
+            window.location.href = "{% url 'pagar_viajes' %}?id_cliente="+"{{id_cliente}}"+"&viajes="+ids 
+        }
+    
+    $("#btn-pagar").click(function(){
+
+        let ids = getIds();
+    })
+
+     });
+</script>
+
+{%endblock%}
