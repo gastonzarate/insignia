@@ -56,6 +56,16 @@ class Viaje(models.Model):
     def __str__(self):
         return self.cliente.get_nombre()
 
+    def set_viaje(self,viaje):
+        self.cliente = viaje.cliente
+        self.chofer = viaje.chofer
+        self.fecha = viaje.fecha
+        self.precio = viaje.precio
+        self.precio_km = viaje.precio_km
+        self.kilometraje = viaje.kilometraje
+        self.user = viaje.user
+        self.destino = viaje.destino
+
     def eliminar(self):
         return self.get_estado().eliminar(self)
 
@@ -88,6 +98,9 @@ class Viaje(models.Model):
     
     def get_fecha(self):
         return self.fecha
+    
+    def get_fecha_str(self):
+        return "{}/{}/{}".format(self.fecha.day,self.fecha.month,self.fecha.year)
 
     def get_destino(self):
         return self.destino
@@ -100,6 +113,7 @@ class Viaje(models.Model):
     
     def get_estado(self):
         return EstadoViaje.objects.get_subclass(id=self.estado_viaje.id)
+
 
 class Pago(models.Model):
     fecha = models.DateField()
@@ -151,6 +165,9 @@ class Cliente(models.Model):
     
     def get_condicion_iva(self):
         return self.condicion_iva
+
+    def adeuda_viajes(self):
+        return Viaje.objects.filter(cliente=self,estado_viaje__in=[Pendiente.objects.all().first(), Realizado.objects.all().first()]).exists()
         
 class Configuracion(models.Model):
     precio_km = models.FloatField()
