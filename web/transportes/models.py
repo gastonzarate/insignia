@@ -52,6 +52,10 @@ class Viaje(models.Model):
     user = models.ForeignKey(MyUser,null=True,blank=True) 
     pago = models.ForeignKey('Pago',null=True,blank=True)
     destino = models.CharField(max_length=256,blank=True,null=True)
+    origen = models.CharField(max_length=256,blank=True,null=True)
+    peajes = models.FloatField(default=0)
+    arranque = models.FloatField(default=0)
+    cantidad_animales = models.IntegerField(default=0)
 
     def __str__(self):
         return self.cliente.get_nombre()
@@ -65,6 +69,22 @@ class Viaje(models.Model):
         self.kilometraje = viaje.kilometraje
         self.user = viaje.user
         self.destino = viaje.destino
+        self.origen = viaje.origen
+        self.peajes = viaje.peajes
+        self.arranque = viaje.arranque
+        self.cantidad_animales = viaje.cantidad_animales
+
+    def get_origen(self):
+        return self.origen
+
+    def get_peajes(self):
+        return self.peajes
+
+    def get_arranque(self):
+        return self.arranque
+
+    def get_cantidad_animales(self):
+        return self.cantidad_animales
 
     def eliminar(self):
         return self.get_estado().eliminar(self)
@@ -152,7 +172,6 @@ class Chofer(models.Model):
 class Cliente(models.Model):
     nombre = models.CharField(max_length=256)
     direccion = models.CharField(max_length=256)
-    telefono = models.CharField(max_length=256)
     dni = models.IntegerField()
     tipo_documento = models.ForeignKey("TipoDocumento")
     condicion_iva = models.ForeignKey("CondicionFrenteAlIva")
@@ -165,9 +184,6 @@ class Cliente(models.Model):
     
     def get_direccion(self):
         return self.direccion
-    
-    def get_telefono(self):
-        return self.telefono
     
     def get_dni(self):
         return self.dni

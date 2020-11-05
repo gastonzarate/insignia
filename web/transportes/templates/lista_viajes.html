@@ -116,10 +116,7 @@ active
                             <th>#</th>
                             <th>Cliente</th>
                             <th>Chofer</th>
-                            <th>Fecha</th>
-                            <th>Precio Km</th>
-                            <th>Distancia</th>
-                            <th>Destino</th>
+                            <th>Viaje</th>
                             <th>Precio</th>
                             <th>Estado</th>
                         </tr>
@@ -133,16 +130,31 @@ active
                             <td>
                                 <button id="btn-{{viaje.id}}"  class="btn btn-danger btn-eliminar btn-rounded"
                                 {% if viaje.get_estado.es_eliminado  or viaje.get_estado.es_pagado %}disabled{%endif%}><i class="fa fa-times"></i></button>
-                                <a {% if viaje.get_estado.es_eliminado  or viaje.get_estado.es_pagado %} disabled href="{% url 'nuevo_viaje' %}?id={{viaje.id}}" {%endif%} class="btn btn-info btn-rounded"><i class="fa fa-edit"></i></button>
+                                <a {% if viaje.get_estado.es_eliminado  or viaje.get_estado.es_pagado %} disabled {%else%} href="{% url 'nuevo_viaje' %}?id={{viaje.id}}" {%endif%} class="btn btn-info btn-rounded"><i class="fa fa-edit"></i></button>
                             </td>
                             {% endif %}
-                            <td>{{viaje.get_cliente}}</td>
+                            <td>
+                                <b>{{viaje.get_cliente.get_nombre}}</b><br>
+                                <small>{{viaje.get_cliente.get_tipo_documento}} {{viaje.get_cliente.get_dni}}</small><br>
+                                <small>{{viaje.get_cliente.get_direccion}}</small><br>
+                                <small>{{viaje.get_cliente.get_condicion_iva}}</small>
+                            </td>
                             <td>{{viaje.get_chofer}}</td>
-                            <td>{{viaje.get_fecha_str}}</td>
-                            <td>$ {{viaje.get_precio_km}}</td>
-                            <td>{{viaje.get_distancia}} Km</td>
-                            <td>{{viaje.get_destino}}</td>
-                            <td class="">$ {{viaje.get_precio}}</td>
+                            <td>
+                                {{viaje.get_fecha_str}}<br>
+                                <small><b>Origen</b> {{viaje.get_origen}}</small><br>
+                                <small><b>Destino</b> {{viaje.get_destino}}</small><br>
+                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un.</small>
+
+                            </td>
+                            <td>
+                                <small><b>Precio del Km</b> ${{viaje.get_precio_km}}</small><br>
+                                <small><b>Distanca</b> {{viaje.get_distancia}} Km </small><br>
+                                <small><b>Arranque</b> ${{viaje.get_arranque}} </small><br>
+                                <small><b>Peajes</b> ${{viaje.get_peajes}}</small><br>
+                                
+                                <b>TOTAL ${{viaje.get_precio}}</b>
+                            </td>
                             <td><small><span id="estado-{{viaje.id}}" class="b-r-xl p-xxs
                                 {% if viaje.get_estado.es_pendiente %} bg-warning
                                 {% elif viaje.get_estado.es_realizado  %} bg-success
@@ -172,19 +184,55 @@ active
                 responsive: false,
                 dom: '<"html5buttons"B>lTfgitp',
                 buttons: [
-                    {extend: 'csv'},
-                    {extend: 'excel', title: 'Excel'},
-                    {extend: 'pdf', title: 'PDF'},
+                    {
+                        extend: 'excel', 
+                        title: 'Excel',
+                        exportOptions : {
+                            modifier : {
+                                // DataTables core
+                                order : 'index', // 'current', 'applied',
+                                //'index', 'original'
+                                page : 'all', // 'all', 'current'
+                                search : 'applied' // 'none', 'applied', 'removed'
+                            },
+                            columns: [ 1, 2, 3, 4]
+                        }
+                    },
+                    {
+                        extend: 'pdf', 
+                        title: 'PDF',
+                        exportOptions : {
+                            modifier : {
+                                // DataTables core
+                                order : 'index', // 'current', 'applied',
+                                //'index', 'original'
+                                page : 'all', // 'all', 'current'
+                                search : 'applied' // 'none', 'applied', 'removed'
+                            },
+                            columns: [ 1, 2, 3, 4]
+                        }
+                    },
 
-                    {extend: 'print',
-                     customize: function (win){
+                    {
+                        extend: 'print',
+                        customize: function (win){
                             $(win.document.body).addClass('white-bg');
                             $(win.document.body).css('font-size', '10px');
 
                             $(win.document.body).find('table')
                                     .addClass('compact')
                                     .css('font-size', 'inherit');
-                    }
+                        },
+                        exportOptions : {
+                            modifier : {
+                                // DataTables core
+                                order : 'index', // 'current', 'applied',
+                                //'index', 'original'
+                                page : 'all', // 'all', 'current'
+                                search : 'applied' // 'none', 'applied', 'removed'
+                            },
+                            columns: [ 1, 2, 3, 4]
+                        }
                     }
                 ],
                  language: {

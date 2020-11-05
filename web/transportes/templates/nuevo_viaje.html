@@ -115,8 +115,6 @@ Editar Viaje de {{viaje.get_cliente}}
                                                             <input id="nombre-cliente" type="text" placeholder="Juan Perez" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Direccion</label> 
                                                             <input id="direccion-cliente" type="text" placeholder="Av. Siempre Viva 123" class="form-control b-r-xl"></div>
-                                                        <div class="form-group"><label>Telefono</label> 
-                                                            <input id="telefono-cliente" type="text" placeholder="3513000000" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Tipo de documento</label> 
                                                             <select id="tipodocumento-cliente" class="form-control b-r-xl">
                                                                 <option value="99">---</option>
@@ -168,7 +166,6 @@ Editar Viaje de {{viaje.get_cliente}}
                             <form class="form-horizontal" method="post">
                                 {% csrf_token %}
                                 {% include 'home_form_errors.html' %}   
-                               
                                 <div class="form-group"><label class="col-lg-2 control-label">Cliente</label>
                                     <div class="col-lg-9 col-xs-10">
                                         <select class="form-control col-lg-12 cliente b-r-xl" name="cliente" id="id_cliente">
@@ -199,10 +196,25 @@ Editar Viaje de {{viaje.get_cliente}}
                                         </div>
                                     </div>
                                 </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Origen </label>
+                                    <div class="col-lg-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen" id="id_origen"
+                                            value="{{form.origen.value|default:''}}">
+                                    </div>
+                                </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Destino</label>
                                     <div class="col-lg-10">
                                         <input type="text" class="form-control col-lg-12 b-r-xl" name="destino" id="id_destino"
                                             value="{{form.destino.value|default:''}}">
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales" id="id_cantidad_animales" placeholder="125"
+                                            value="{{form.cantidad_animales.value|default:''}}">
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio del kilometro</label>
@@ -220,6 +232,24 @@ Editar Viaje de {{viaje.get_cliente}}
                                             <input class="form-control col-lg-12 b-r-xl" type="number"  name="kilometraje" id="id_kilometraje" placeholder="550"
                                             value="{{form.kilometraje.value|default:''}}">
                                             <span class="input-group-addon b-r-xl"><b>Km</b></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Arranque</label>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
+                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="arranque" id="id_arranque" placeholder="68750"
+                                            value="{{form.arranque.value|default:''}}">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Peajes</label>
+                                    <div class="col-md-3 col-sm-12">
+                                        <div class="input-group">
+                                            <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
+                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="peajes" id="id_peajes" placeholder="68750"
+                                            value="{{form.peajes.value|default:''}}">
                                         </div>
                                     </div>
                                 </div>
@@ -273,6 +303,34 @@ Editar Viaje de {{viaje.get_cliente}}
 
         })
 
+        $("#id_peajes").keyup(function(){
+            sumarTotal()
+        })
+        
+
+        $("#id_arranque").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_kilometraje").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_precio_km").keyup(function(){
+
+            sumarTotal()
+        })
+        
+        function sumarTotal(){
+            let peajes = parseFloat($("#id_peajes").val()) ? parseFloat($("#id_peajes").val()) : 0
+            let arranque = parseFloat($("#id_arranque").val()) ? parseFloat($("#id_arranque").val()) : 0
+            let kilometraje = parseFloat($("#id_kilometraje").val()) ? parseFloat($("#id_kilometraje").val()) : 0
+            let precio_km = parseFloat($("#id_precio_km").val()) ? parseFloat($("#id_precio_km").val()) : 0
+
+
+            let total = peajes + arranque +  kilometraje * precio_km
+            $("#id_precio").val(total)
+        }
 
 
         $('#btn-nuevo-cliente').click(function(){
@@ -284,7 +342,6 @@ Editar Viaje de {{viaje.get_cliente}}
 
             let nombre = $('#nombre-cliente').val();
             let direccion = $('#direccion-cliente').val();
-            let telefono = $('#telefono-cliente').val();
             let tipodocumento = $('#tipodocumento-cliente').val();
             let dni = $('#dni-cliente').val();
             let condicioniva = $('#condicioniva-cliente').val();
@@ -296,7 +353,6 @@ Editar Viaje de {{viaje.get_cliente}}
                     data:{
                         "nombre" : nombre,
                         "direccion" : direccion,
-                        "telefono" : telefono,
                         "tipodocumento" : tipodocumento,
                         "dni" : dni,
                         "condicioniva" : condicioniva
