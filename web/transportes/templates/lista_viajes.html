@@ -144,10 +144,12 @@ active
                                 {{viaje.get_fecha_str}}<br>
                                 <small><b>Origen</b> {{viaje.get_origen}}</small><br>
                                 <small><b>Destino</b> {{viaje.get_destino}}</small><br>
-                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un.</small>
-
+                                <small><b>Chasis</b> {% if viaje.es_chasis%}Si{%else%}No{%endif%}</small><br>
+                                
                             </td>
                             <td>
+                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un.</small><br>
+                                <small><b>Precio animal</b> ${{viaje.get_precio_por_animal}}</small><br>
                                 <small><b>Precio del Km</b> ${{viaje.get_precio_km}}</small><br>
                                 <small><b>Distanca</b> {{viaje.get_distancia}} Km </small><br>
                                 <small><b>Arranque</b> ${{viaje.get_arranque}} </small><br>

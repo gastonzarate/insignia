@@ -56,6 +56,8 @@ class Viaje(models.Model):
     peajes = models.FloatField(default=0)
     arranque = models.FloatField(default=0)
     cantidad_animales = models.IntegerField(default=0)
+    precio_por_animal = models.FloatField(default=0)
+    chasis = models.BooleanField(default=False)
 
     def __str__(self):
         return self.cliente.get_nombre()
@@ -73,6 +75,14 @@ class Viaje(models.Model):
         self.peajes = viaje.peajes
         self.arranque = viaje.arranque
         self.cantidad_animales = viaje.cantidad_animales
+        self.precio_por_animal = viaje.precio_por_animal
+        self.chasis = viaje.chasis
+
+    def get_precio_por_animal(self):
+        return self.precio_por_animal
+
+    def es_chasis(self):
+        return self.chasis
 
     def get_origen(self):
         return self.origen
