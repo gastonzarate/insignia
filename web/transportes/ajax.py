@@ -6,7 +6,7 @@ def NuevoClienteAjax(request):
     nombre = request.GET.get("nombre")
     direccion = request.GET.get("direccion")
     tipodocumento = request.GET.get("tipodocumento")
-    dni = request.GET.get("dni")
+    dni = request.GET.get("dni") if request.GET.get("dni")!='' else 0  
     condicioniva = request.GET.get("condicioniva")
     cliente, creado = Cliente.objects.get_or_create(nombre=nombre,direccion=direccion,tipo_documento_id=tipodocumento,dni=dni,condicion_iva_id=condicioniva)
     return JsonResponse({"creado":creado,"id":cliente.id,"nombre":cliente.get_nombre()})

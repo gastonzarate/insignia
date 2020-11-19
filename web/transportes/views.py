@@ -66,7 +66,8 @@ def HistorialCliente(request):
     "ver_historial":True,
     "viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]),
     "company":"Transporte Gomez",
-    "cliente":Cliente.objects.get(id=id_cliente)})
+    "cliente":Cliente.objects.get(id=id_cliente),
+    "estoy_cliente":True})
 
 def PagarViajes(request):
     id_cliente = request.GET.get("id_cliente")

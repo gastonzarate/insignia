@@ -117,7 +117,6 @@ Editar Viaje de {{viaje.get_cliente}}
                                                             <input id="direccion-cliente" type="text" placeholder="Av. Siempre Viva 123" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Tipo de documento</label> 
                                                             <select id="tipodocumento-cliente" class="form-control b-r-xl">
-                                                                <option value="99">---</option>
                                                                 {% for tipo_documento in tipos_documento %}
                                                                     <option value="{{tipo_documento.id}}">{{tipo_documento.nombre}}</option>
                                                                 {% endfor %}
@@ -126,7 +125,6 @@ Editar Viaje de {{viaje.get_cliente}}
                                                         <div class="form-group"><label>Numero de documento</label> <input id="dni-cliente" type="number" placeholder="28000000" class="form-control b-r-xl"></div>
                                                         <div class="form-group"><label>Condicion IVA</label> 
                                                             <select id="condicioniva-cliente" class="form-control b-r-xl">
-                                                                <option value="99">---</option>
                                                                 {% for condicion_iva in condiciones_iva %}
                                                                     <option value="{{condicion_iva.id}}">{{condicion_iva.nombre}}</option>
                                                                 {% endfor %}
@@ -196,16 +194,142 @@ Editar Viaje de {{viaje.get_cliente}}
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Origen </label>
-                                    <div class="col-lg-10">
+                                <div class="form-group"><label class="col-lg-2 control-label">Origen</label>
+                                    <div class="col-lg-9 col-xs-10">
                                         <input type="text" class="form-control col-lg-12 b-r-xl" name="origen" id="id_origen"
                                             value="{{form.origen.value|default:''}}">
                                     </div>
+                                    <button  data-toggle="collapse" href="#origen-2"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-2"><label class="col-lg-2 control-label">Origen 2</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_1" id="id_origen_1"
+                                            value="{{form.origen_1.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-3"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-3"><label class="col-lg-2 control-label">Origen 3</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_2" id="id_origen_2"
+                                            value="{{form.origen_2.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-4"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-4"><label class="col-lg-2 control-label">Origen 4</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_3" id="id_origen_3"
+                                            value="{{form.origen_3.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-5"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-5"><label class="col-lg-2 control-label">Origen 5</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_4" id="id_origen_4"
+                                            value="{{form.origen_4.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-6"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-6"><label class="col-lg-2 control-label">Origen 6</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_5" id="id_origen_5"
+                                            value="{{form.origen_5.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-7"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-7"><label class="col-lg-2 control-label">Origen 7</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_6" id="id_origen_6"
+                                            value="{{form.origen_6.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-8"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-8"><label class="col-lg-2 control-label">Origen 8</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_7" id="id_origen_7"
+                                            value="{{form.origen_7.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-9"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-9"><label class="col-lg-2 control-label">Origen 9</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_8" id="id_origen_8"
+                                            value="{{form.origen_8.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#origen-10"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="origen-10"><label class="col-lg-2 control-label">Origen 10</label>
+                                    <div class="col-lg-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_9" id="id_origen_9"
+                                            value="{{form.origen_9.value|default:''}}">
+                                    </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Destino</label>
-                                    <div class="col-lg-10">
+                                    <div class="col-lg-9 col-xs-10">
                                         <input type="text" class="form-control col-lg-12 b-r-xl" name="destino" id="id_destino"
                                             value="{{form.destino.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-2"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-2"><label class="col-lg-2 control-label">Destino 2</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_1" id="id_destino_1"
+                                            value="{{form.destino_1.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-3"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-3"><label class="col-lg-2 control-label">Destino 3</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_2" id="id_destino_2"
+                                            value="{{form.destino_2.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-4"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-4"><label class="col-lg-2 control-label">Destino 4</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_3" id="id_destino_3"
+                                            value="{{form.destino_3.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-5"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-5"><label class="col-lg-2 control-label">Destino 5</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_4" id="id_destino_4"
+                                            value="{{form.destino_4.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-6"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-6"><label class="col-lg-2 control-label">Destino 6</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_5" id="id_destino_5"
+                                            value="{{form.destino_5.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-7"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-7"><label class="col-lg-2 control-label">Destino 7</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_6" id="id_destino_6"
+                                            value="{{form.destino_6.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-8"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse"  id="destino-8"><label class="col-lg-2 control-label">Destino 8</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_7" id="id_destino_7"
+                                            value="{{form.destino_7.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-9"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-9"><label class="col-lg-2 control-label">Destino 9</label>
+                                    <div class="col-lg-9 col-xs-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_8" id="id_destino_8"
+                                            value="{{form.destino_8.value|default:''}}">
+                                    </div>
+                                    <button  data-toggle="collapse" href="#destino-10"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group collapse" id="destino-10"><label class="col-lg-2 control-label">Destino 10</label>
+                                    <div class="col-lg-10">
+                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="destino_9" id="id_destino_9"
+                                            value="{{form.destino_9.value|default:''}}">
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">¿Es chasis?</label>
@@ -219,7 +343,7 @@ Editar Viaje de {{viaje.get_cliente}}
                                         <div class="input-group">
                                             <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
                                             <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales" id="id_cantidad_animales" placeholder="125"
-                                            value="{{form.cantidad_animales.value|default:''}}">
+                                            value="{{form.cantidad_animales.value|default:'0'}}">
                                         </div>
                                     </div>
                                 </div>
@@ -237,7 +361,7 @@ Editar Viaje de {{viaje.get_cliente}}
                                         <div class="input-group">
                                             <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
                                             <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_km" id="id_precio_km" placeholder="125"
-                                            value="{{form.precio_km.value|default:''}}">
+                                            value="{{form.precio_km.value|default:'0'}}">
                                         </div>
                                     </div>
                                 </div>
@@ -273,7 +397,7 @@ Editar Viaje de {{viaje.get_cliente}}
                                         <div class="input-group">
                                             <span class="input-group-addon b-r-xl"><i class="fa fa-dollar"></i></span>
                                             <input type="number" class="form-control col-lg-12 b-r-xl" name="precio" id="id_precio" placeholder="68750"
-                                            value="{{form.precio.value|default:''}}">
+                                            value="{{form.precio.value|default:'0'}}">
                                         </div>
                                     </div>
                                 </div>

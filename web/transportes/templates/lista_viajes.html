@@ -135,26 +135,47 @@ active
                             {% endif %}
                             <td>
                                 <b>{{viaje.get_cliente.get_nombre}}</b><br>
-                                <small>{{viaje.get_cliente.get_tipo_documento}} {{viaje.get_cliente.get_dni}}</small><br>
-                                <small>{{viaje.get_cliente.get_direccion}}</small><br>
+                                {%if viaje.get_cliente.get_dni%}<small>{{viaje.get_cliente.get_tipo_documento}} {{viaje.get_cliente.get_dni}}</small><br>{%endif%}
+                                {%if viaje.get_cliente.get_direccion%}<small>{{viaje.get_cliente.get_direccion}}</small><br>{%endif%}
                                 <small>{{viaje.get_cliente.get_condicion_iva}}</small>
                             </td>
                             <td>{{viaje.get_chofer}}</td>
                             <td>
                                 {{viaje.get_fecha_str}}<br>
                                 <small><b>Origen</b> {{viaje.get_origen}}</small><br>
+                                {%if viaje.get_origen_1 %}<small><b>Origen 2</b> {{viaje.get_origen_1}}</small><br>{%endif%}
+                                {%if viaje.get_origen_2 %}<small><b>Origen 3</b> {{viaje.get_origen_2}}</small><br>{%endif%}
+                                {%if viaje.get_origen_3 %}<small><b>Origen 4</b> {{viaje.get_origen_3}}</small><br>{%endif%}
+                                {%if viaje.get_origen_4 %}<small><b>Origen 5</b> {{viaje.get_origen_4}}</small><br>{%endif%}
+                                {%if viaje.get_origen_5 %}<small><b>Origen 6</b> {{viaje.get_origen_5}}</small><br>{%endif%}
+                                {%if viaje.get_origen_6 %}<small><b>Origen 7</b> {{viaje.get_origen_6}}</small><br>{%endif%}
+                                {%if viaje.get_origen_7 %}<small><b>Origen 8</b> {{viaje.get_origen_7}}</small><br>{%endif%}
+                                {%if viaje.get_origen_8 %}<small><b>Origen 9</b> {{viaje.get_origen_8}}</small><br>{%endif%}
+                                {%if viaje.get_origen_9 %}<small><b>Origen 10</b> {{viaje.get_origen_9}}</small><br>{%endif%}
+                                
                                 <small><b>Destino</b> {{viaje.get_destino}}</small><br>
+                                {%if viaje.get_destino_1 %}<small><b>Destino 2</b> {{viaje.get_destino_1}}</small><br>{%endif%}
+                                {%if viaje.get_destino_2 %}<small><b>Destino 3</b> {{viaje.get_destino_2}}</small><br>{%endif%}
+                                {%if viaje.get_destino_3 %}<small><b>Destino 4</b> {{viaje.get_destino_3}}</small><br>{%endif%}
+                                {%if viaje.get_destino_4 %}<small><b>Destino 5</b> {{viaje.get_destino_4}}</small><br>{%endif%}
+                                {%if viaje.get_destino_5 %}<small><b>Destino 6</b> {{viaje.get_destino_5}}</small><br>{%endif%}
+                                {%if viaje.get_destino_6 %}<small><b>Destino 7</b> {{viaje.get_destino_6}}</small><br>{%endif%}
+                                {%if viaje.get_destino_7 %}<small><b>Destino 8</b> {{viaje.get_destino_7}}</small><br>{%endif%}
+                                {%if viaje.get_destino_8 %}<small><b>Destino 9</b> {{viaje.get_destino_8}}</small><br>{%endif%}
+                                {%if viaje.get_destino_9 %}<small><b>Destino 10</b> {{viaje.get_destino_9}}</small><br>{%endif%}
+                                
                                 <small><b>Chasis</b> {% if viaje.es_chasis%}Si{%else%}No{%endif%}</small><br>
                                 
                             </td>
                             <td>
+                                {% if not estoy_cliente %}
                                 <small><b>Animales</b> {{viaje.get_cantidad_animales}} un.</small><br>
                                 <small><b>Precio animal</b> ${{viaje.get_precio_por_animal}}</small><br>
                                 <small><b>Precio del Km</b> ${{viaje.get_precio_km}}</small><br>
                                 <small><b>Distanca</b> {{viaje.get_distancia}} Km </small><br>
                                 <small><b>Arranque</b> ${{viaje.get_arranque}} </small><br>
                                 <small><b>Peajes</b> ${{viaje.get_peajes}}</small><br>
-                                
+                                {%endif%}
                                 <b>TOTAL ${{viaje.get_precio}}</b>
                             </td>
                             <td><small><span id="estado-{{viaje.id}}" class="b-r-xl p-xxs

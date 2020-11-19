@@ -45,14 +45,34 @@ class Viaje(models.Model):
     cliente = models.ForeignKey('Cliente')
     chofer = models.ForeignKey('Chofer')
     fecha = models.DateField()
-    precio = models.FloatField()
-    precio_km = models.FloatField()
-    kilometraje = models.IntegerField()
+    precio = models.FloatField(default=0)
+    precio_km = models.FloatField(default=0)
+    kilometraje = models.IntegerField(default=0)
     estado_viaje = models.ForeignKey('EstadoViaje',default=1)
     user = models.ForeignKey(MyUser,null=True,blank=True) 
     pago = models.ForeignKey('Pago',null=True,blank=True)
     destino = models.CharField(max_length=256,blank=True,null=True)
+    destino_1 = models.CharField(max_length=256,blank=True,null=True)
+    destino_2 = models.CharField(max_length=256,blank=True,null=True)
+    destino_3 = models.CharField(max_length=256,blank=True,null=True)
+    destino_4 = models.CharField(max_length=256,blank=True,null=True)
+    destino_5 = models.CharField(max_length=256,blank=True,null=True)
+    destino_6 = models.CharField(max_length=256,blank=True,null=True)
+    destino_7 = models.CharField(max_length=256,blank=True,null=True)
+    destino_8 = models.CharField(max_length=256,blank=True,null=True)
+    destino_9 = models.CharField(max_length=256,blank=True,null=True)
+    
     origen = models.CharField(max_length=256,blank=True,null=True)
+    origen_1 = models.CharField(max_length=256,blank=True,null=True)
+    origen_2 = models.CharField(max_length=256,blank=True,null=True)
+    origen_3 = models.CharField(max_length=256,blank=True,null=True)
+    origen_4 = models.CharField(max_length=256,blank=True,null=True)
+    origen_5= models.CharField(max_length=256,blank=True,null=True)
+    origen_6 = models.CharField(max_length=256,blank=True,null=True)
+    origen_7 = models.CharField(max_length=256,blank=True,null=True)
+    origen_8 = models.CharField(max_length=256,blank=True,null=True)
+    origen_9= models.CharField(max_length=256,blank=True,null=True)
+    
     peajes = models.FloatField(default=0)
     arranque = models.FloatField(default=0)
     cantidad_animales = models.IntegerField(default=0)
@@ -86,6 +106,34 @@ class Viaje(models.Model):
 
     def get_origen(self):
         return self.origen
+
+    def get_origen_1(self):
+        return self.origen_1
+
+    def get_origen_2(self):
+        return self.origen_2
+
+    def get_origen_3(self):
+        return self.origen_3
+
+    def get_origen_4(self):
+        return self.origen_4
+
+    def get_origen_5(self):
+        return self.origen_5
+
+    def get_origen_6(self):
+        return self.origen_6
+
+    def get_origen_7(self):
+        return self.origen_7
+
+    def get_origen_8(self):
+        return self.origen_8
+
+    def get_origen_9(self):
+        return self.origen_9
+
 
     def get_peajes(self):
         return self.peajes
@@ -135,6 +183,33 @@ class Viaje(models.Model):
     def get_destino(self):
         return self.destino
     
+    def get_destino_1(self):
+        return self.destino_1
+    
+    def get_destino_2(self):
+        return self.destino_2
+    
+    def get_destino_3(self):
+        return self.destino_3
+    
+    def get_destino_4(self):
+        return self.destino_4
+    
+    def get_destino_5(self):
+        return self.destino_5
+    
+    def get_destino_6(self):
+        return self.destino_6
+    
+    def get_destino_7(self):
+        return self.destino_7
+    
+    def get_destino_8(self):
+        return self.destino_8
+    
+    def get_destino_9(self):
+        return self.destino_9
+    
     def set_user(self,user):
         self.user = user
 
@@ -181,10 +256,10 @@ class Chofer(models.Model):
 
 class Cliente(models.Model):
     nombre = models.CharField(max_length=256)
-    direccion = models.CharField(max_length=256)
-    dni = models.IntegerField()
-    tipo_documento = models.ForeignKey("TipoDocumento")
-    condicion_iva = models.ForeignKey("CondicionFrenteAlIva")
+    direccion = models.CharField(max_length=256,null=True,blank=True)
+    dni = models.IntegerField(null=True,blank=True)
+    tipo_documento = models.ForeignKey("TipoDocumento",null=True,blank=True)
+    condicion_iva = models.ForeignKey("CondicionFrenteAlIva",null=True,blank=True)
 
     def __str__(self):
         return self.nombre
