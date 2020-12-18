@@ -73,10 +73,31 @@ class Viaje(models.Model):
     origen_8 = models.CharField(max_length=256,blank=True,null=True)
     origen_9= models.CharField(max_length=256,blank=True,null=True)
     
+    cantidad_animales = models.IntegerField(default=0)
+    cantidad_animales_1 = models.IntegerField(default=0)
+    cantidad_animales_2 = models.IntegerField(default=0)
+    cantidad_animales_3 = models.IntegerField(default=0)
+    cantidad_animales_4 = models.IntegerField(default=0)
+    cantidad_animales_5 = models.IntegerField(default=0)
+    cantidad_animales_6 = models.IntegerField(default=0)
+    cantidad_animales_7 = models.IntegerField(default=0)
+    cantidad_animales_8 = models.IntegerField(default=0)
+    cantidad_animales_9 = models.IntegerField(default=0)
+
+    precio_por_animal = models.FloatField(default=0)
+    precio_por_animal_1 = models.FloatField(default=0)
+    precio_por_animal_2 = models.FloatField(default=0)
+    precio_por_animal_3 = models.FloatField(default=0)
+    precio_por_animal_4 = models.FloatField(default=0)
+    precio_por_animal_5 = models.FloatField(default=0)
+    precio_por_animal_6 = models.FloatField(default=0)
+    precio_por_animal_7 = models.FloatField(default=0)
+    precio_por_animal_8 = models.FloatField(default=0)
+    precio_por_animal_9 = models.FloatField(default=0)
+    
+
     peajes = models.FloatField(default=0)
     arranque = models.FloatField(default=0)
-    cantidad_animales = models.IntegerField(default=0)
-    precio_por_animal = models.FloatField(default=0)
     chasis = models.BooleanField(default=False)
 
     def __str__(self):
@@ -91,15 +112,83 @@ class Viaje(models.Model):
         self.kilometraje = viaje.kilometraje
         self.user = viaje.user
         self.destino = viaje.destino
+        self.destino_1 = viaje.destino_1
+        self.destino_2 = viaje.destino_2
+        self.destino_3 = viaje.destino_3
+        self.destino_4 = viaje.destino_4
+        self.destino_5 = viaje.destino_5
+        self.destino_6 = viaje.destino_6
+        self.destino_7 = viaje.destino_7
+        self.destino_8 = viaje.destino_8
+        self.destino_9 = viaje.destino_9
+        
         self.origen = viaje.origen
+        self.origen_1 = viaje.origen
+        self.origen_2 = viaje.origen
+        self.origen_3 = viaje.origen
+        self.origen_4 = viaje.origen
+        self.origen_5 = viaje.origen
+        self.origen_6 = viaje.origen
+        self.origen_7 = viaje.origen
+        self.origen_8 = viaje.origen
+        self.origen_9 = viaje.origen
+        
         self.peajes = viaje.peajes
         self.arranque = viaje.arranque
         self.cantidad_animales = viaje.cantidad_animales
+        self.cantidad_animales_1 = viaje.cantidad_animales_1
+        self.cantidad_animales_2 = viaje.cantidad_animales_2
+        self.cantidad_animales_3 = viaje.cantidad_animales_3
+        self.cantidad_animales_4 = viaje.cantidad_animales_4
+        self.cantidad_animales_5 = viaje.cantidad_animales_5
+        self.cantidad_animales_6 = viaje.cantidad_animales_6
+        self.cantidad_animales_7 = viaje.cantidad_animales_7
+        self.cantidad_animales_8 = viaje.cantidad_animales_8
+        self.cantidad_animales_9 = viaje.cantidad_animales_9
+        
         self.precio_por_animal = viaje.precio_por_animal
+        self.precio_por_animal_1 = viaje.precio_por_animal_1
+        self.precio_por_animal_2 = viaje.precio_por_animal_2
+        self.precio_por_animal_3 = viaje.precio_por_animal_3
+        self.precio_por_animal_4 = viaje.precio_por_animal_4
+        self.precio_por_animal_5 = viaje.precio_por_animal_5
+        self.precio_por_animal_6 = viaje.precio_por_animal_6
+        self.precio_por_animal_7 = viaje.precio_por_animal_7
+        self.precio_por_animal_8 = viaje.precio_por_animal_8
+        self.precio_por_animal_9 = viaje.precio_por_animal_9
+        
+        
         self.chasis = viaje.chasis
 
     def get_precio_por_animal(self):
         return self.precio_por_animal
+
+    def get_precio_por_animal_1(self):
+        return self.precio_por_animal_1
+
+    def get_precio_por_animal_2(self):
+        return self.precio_por_animal_2
+
+    def get_precio_por_animal_3(self):
+        return self.precio_por_animal_3
+
+    def get_precio_por_animal_4(self):
+        return self.precio_por_animal_4
+
+    def get_precio_por_animal_5(self):
+        return self.precio_por_animal_5
+
+    def get_precio_por_animal_6(self):
+        return self.precio_por_animal_6
+
+    def get_precio_por_animal_7(self):
+        return self.precio_por_animal_7
+
+    def get_precio_por_animal_8(self):
+        return self.precio_por_animal_8
+
+    def get_precio_por_animal_9(self):
+        return self.precio_por_animal_9
 
     def es_chasis(self):
         return self.chasis
@@ -134,7 +223,6 @@ class Viaje(models.Model):
     def get_origen_9(self):
         return self.origen_9
 
-
     def get_peajes(self):
         return self.peajes
 
@@ -143,6 +231,33 @@ class Viaje(models.Model):
 
     def get_cantidad_animales(self):
         return self.cantidad_animales
+
+    def get_cantidad_animales_1(self):
+        return self.cantidad_animales_1
+
+    def get_cantidad_animales_2(self):
+        return self.cantidad_animales_2
+
+    def get_cantidad_animales_3(self):
+        return self.cantidad_animales_3
+
+    def get_cantidad_animales_4(self):
+        return self.cantidad_animales_4
+
+    def get_cantidad_animales_5(self):
+        return self.cantidad_animales_5
+
+    def get_cantidad_animales_6(self):
+        return self.cantidad_animales_6
+
+    def get_cantidad_animales_7(self):
+        return self.cantidad_animales_7
+
+    def get_cantidad_animales_8(self):
+        return self.cantidad_animales_8
+
+    def get_cantidad_animales_9(self):
+        return self.cantidad_animales_9
 
     def eliminar(self):
         return self.get_estado().eliminar(self)

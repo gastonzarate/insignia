@@ -169,8 +169,19 @@ active
                             </td>
                             <td>
                                 {% if not estoy_cliente %}
-                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un.</small><br>
-                                <small><b>Precio animal</b> ${{viaje.get_precio_por_animal}}</small><br>
+                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un. x ${{viaje.get_precio_por_animal}}</small><br>
+                                {%if viaje.get_origen_1 %}<small><b>Animales 2</b> {{viaje.get_cantidad_animales_1}} un. x ${{viaje.get_precio_por_animal_1}}</small><br>{%endif%}
+                                {%if viaje.get_origen_2 %}<small><b>Animales 3</b> {{viaje.get_cantidad_animales_2}} un. x ${{viaje.get_precio_por_animal_2}}</small><br>{%endif%}
+                                {%if viaje.get_origen_3 %}<small><b>Animales 4</b> {{viaje.get_cantidad_animales_3}} un. x ${{viaje.get_precio_por_animal_3}}</small><br>{%endif%}
+                                {%if viaje.get_origen_4 %}<small><b>Animales 5</b> {{viaje.get_cantidad_animales_4}} un. x ${{viaje.get_precio_por_animal_4}}</small><br>{%endif%}
+                                {%if viaje.get_origen_5 %}<small><b>Animales 6</b> {{viaje.get_cantidad_animales_5}} un. x ${{viaje.get_precio_por_animal_5}}</small><br>{%endif%}
+                                {%if viaje.get_origen_6 %}<small><b>Animales 7</b> {{viaje.get_cantidad_animales_6}} un. x ${{viaje.get_precio_por_animal_6}}</small><br>{%endif%}
+                                {%if viaje.get_origen_7 %}<small><b>Animales 8</b> {{viaje.get_cantidad_animales_7}} un. x ${{viaje.get_precio_por_animal_7}}</small><br>{%endif%}
+                                {%if viaje.get_origen_8 %}<small><b>Animales 9</b> {{viaje.get_cantidad_animales_8}} un. x ${{viaje.get_precio_por_animal_8}}</small><br>{%endif%}
+                                {%if viaje.get_origen_9 %}<small><b>Animales 10</b> {{viaje.get_cantidad_animales_9}} un. x ${{viaje.get_precio_por_animal_9}}</small><br>{%endif%}
+                                
+                                
+                                <small><b>Precio animal</b> </small><br>
                                 <small><b>Precio del Km</b> ${{viaje.get_precio_km}}</small><br>
                                 <small><b>Distanca</b> {{viaje.get_distancia}} Km </small><br>
                                 <small><b>Arranque</b> ${{viaje.get_arranque}} </small><br>

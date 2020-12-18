@@ -194,73 +194,325 @@ Editar Viaje de {{viaje.get_cliente}}
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Origen</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen" id="id_origen"
-                                            value="{{form.origen.value|default:''}}">
+                                <div class="panel panel-default">
+                                    <div class="panel-heading">
+                                        Datos del origen
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-2"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
-                                </div>
-                                <div class="form-group collapse" id="origen-2"><label class="col-lg-2 control-label">Origen 2</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_1" id="id_origen_1"
-                                            value="{{form.origen_1.value|default:''}}">
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen" id="id_origen"
+                                                    value="{{form.origen.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-2"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales" id="id_cantidad_animales" placeholder="125"
+                                                    value="{{form.cantidad_animales.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal" id="id_precio_por_animal" 
+                                                    value="{{form.precio_por_animal.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-3"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
                                 </div>
-                                <div class="form-group collapse" id="origen-3"><label class="col-lg-2 control-label">Origen 3</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_2" id="id_origen_2"
-                                            value="{{form.origen_2.value|default:''}}">
+                                <div class="collapse panel panel-default" id="origen-2">
+                                    <div class="panel-heading">
+                                        Datos del origen 2
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-4"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
-                                </div>
-                                <div class="form-group collapse" id="origen-4"><label class="col-lg-2 control-label">Origen 4</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_3" id="id_origen_3"
-                                            value="{{form.origen_3.value|default:''}}">
+                                    <div class="panel-body">
+                                        <div class="form-group" ><label class="col-lg-2 control-label">Origen</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_1" id="id_origen_1"
+                                                    value="{{form.origen_1.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-3"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_1" id="id_cantidad_animales_1" placeholder="125"
+                                                    value="{{form.cantidad_animales_1.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_1" id="id_precio_por_animal_1" 
+                                                    value="{{form.precio_por_animal_1.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-5"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
                                 </div>
-                                <div class="form-group collapse" id="origen-5"><label class="col-lg-2 control-label">Origen 5</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_4" id="id_origen_4"
-                                            value="{{form.origen_4.value|default:''}}">
+                                <div class="collapse panel panel-default" id="origen-3">
+                                    <div class="panel-heading">
+                                        Datos del origen 3
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-6"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
-                                </div>
-                                <div class="form-group collapse" id="origen-6"><label class="col-lg-2 control-label">Origen 6</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_5" id="id_origen_5"
-                                            value="{{form.origen_5.value|default:''}}">
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_2" id="id_origen_2"
+                                                    value="{{form.origen_2.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-4"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_2" id="id_cantidad_animales_2" placeholder="125"
+                                                    value="{{form.cantidad_animales_2.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_2" id="id_precio_por_animal_2" 
+                                                    value="{{form.precio_por_animal_2.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-7"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
                                 </div>
-                                <div class="form-group collapse" id="origen-7"><label class="col-lg-2 control-label">Origen 7</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_6" id="id_origen_6"
-                                            value="{{form.origen_6.value|default:''}}">
+                                <div class="collapse panel panel-default" id="origen-4">
+                                    <div class="panel-heading">
+                                        Datos del origen 4
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-8"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
-                                </div>
-                                <div class="form-group collapse" id="origen-8"><label class="col-lg-2 control-label">Origen 8</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_7" id="id_origen_7"
-                                            value="{{form.origen_7.value|default:''}}">
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_3" id="id_origen_3"
+                                                    value="{{form.origen_3.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-5"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_3" id="id_cantidad_animales_3" placeholder="125"
+                                                    value="{{form.cantidad_animales_3.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_3" id="id_precio_por_animal_3" 
+                                                    value="{{form.precio_por_animal_3.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-9"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
                                 </div>
-                                <div class="form-group collapse" id="origen-9"><label class="col-lg-2 control-label">Origen 9</label>
-                                    <div class="col-lg-9 col-xs-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_8" id="id_origen_8"
-                                            value="{{form.origen_8.value|default:''}}">
+                                <div class="collapse panel panel-default" id="origen-5">
+                                    <div class="panel-heading">
+                                        Datos del origen 5
                                     </div>
-                                    <button  data-toggle="collapse" href="#origen-10"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen 5</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_4" id="id_origen_4"
+                                                    value="{{form.origen_4.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-6"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_4" id="id_cantidad_animales_4" placeholder="125"
+                                                    value="{{form.cantidad_animales_4.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_4" id="id_precio_por_animal_4" 
+                                                    value="{{form.precio_por_animal_4.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <div class="form-group collapse" id="origen-10"><label class="col-lg-2 control-label">Origen 10</label>
-                                    <div class="col-lg-10">
-                                        <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_9" id="id_origen_9"
-                                            value="{{form.origen_9.value|default:''}}">
+
+                                <div class="collapse panel panel-default" id="origen-6">
+                                    <div class="panel-heading">
+                                        Datos del origen 6
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen 6</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_5" id="id_origen_5"
+                                                    value="{{form.origen_6.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-7"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_5" id="id_cantidad_animales_5" placeholder="125"
+                                                    value="{{form.cantidad_animales_5.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_5" id="id_precio_por_animal_5" 
+                                                    value="{{form.precio_por_animal_5.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="collapse panel panel-default" id="origen-7">
+                                    <div class="panel-heading">
+                                        Datos del origen 7
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen 7</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_6" id="id_origen_6"
+                                                    value="{{form.origen_6.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-8"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_6" id="id_cantidad_animales_6" placeholder="125"
+                                                    value="{{form.cantidad_animales_6.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_6" id="id_precio_por_animal_6" 
+                                                    value="{{form.precio_por_animal_6.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="collapse panel panel-default" id="origen-8">
+                                    <div class="panel-heading">
+                                        Datos del origen 8
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen 8</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_7" id="id_origen_7"
+                                                    value="{{form.origen_7.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-9"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_7" id="id_cantidad_animales_7" placeholder="125"
+                                                    value="{{form.cantidad_animales_7.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_7" id="id_precio_por_animal_7" 
+                                                    value="{{form.precio_por_animal_7.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="collapse panel panel-default" id="origen-9">
+                                    <div class="panel-heading">
+                                        Datos del origen 9
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="form-group" ><label class="col-lg-2 control-label">Origen 9</label>
+                                            <div class="col-lg-9 col-xs-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_8" id="id_origen_8"
+                                                    value="{{form.origen_8.value|default:''}}">
+                                            </div>
+                                            <button  data-toggle="collapse" href="#origen-10"  class="btn btn-success btn-circle col-xs-2" type="button"><i class="fa fa-plus"></i></button>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_8" id="id_cantidad_animales_8" placeholder="125"
+                                                    value="{{form.cantidad_animales_8.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_8" id="id_precio_por_animal_8" 
+                                                    value="{{form.precio_por_animal_8.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="collapse panel panel-default" id="origen-10">
+                                    <div class="panel-heading">
+                                        Datos del origen 10
+                                    </div>
+                                    <div class="panel-body">
+                                        <div class="form-group"><label class="col-lg-2 control-label">Origen 10</label>
+                                            <div class="col-lg-10">
+                                                <input type="text" class="form-control col-lg-12 b-r-xl" name="origen_9" id="id_origen_9"
+                                                    value="{{form.origen_9.value|default:''}}">
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales_9" id="id_cantidad_animales_9" placeholder="125"
+                                                    value="{{form.cantidad_animales_9.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
+                                            <div class="col-md-3 col-sm-12">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
+                                                    <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal_9" id="id_precio_por_animal_9" 
+                                                    value="{{form.precio_por_animal_9.value|default:'0'}}">
+                                                </div>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                                 <div class="form-group"><label class="col-lg-2 control-label">Destino</label>
@@ -338,24 +590,7 @@ Editar Viaje de {{viaje.get_cliente}}
                                             {% if form.chasis.value%} checked {%endif%}">
                                     </div>
                                 </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Cantidad de animales</label>
-                                    <div class="col-md-3 col-sm-12">
-                                        <div class="input-group">
-                                            <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
-                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="cantidad_animales" id="id_cantidad_animales" placeholder="125"
-                                            value="{{form.cantidad_animales.value|default:'0'}}">
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group"><label class="col-lg-2 control-label">Precio por animal</label>
-                                    <div class="col-md-3 col-sm-12">
-                                        <div class="input-group">
-                                            <span class="input-group-addon b-r-xl"><i class="fa fa-paw"></i></span>
-                                            <input type="number" class="form-control col-lg-12 b-r-xl" name="precio_por_animal" id="id_precio_por_animal" 
-                                            value="{{form.precio_por_animal.value|default:'0'}}">
-                                        </div>
-                                    </div>
-                                </div>
+                                
                                 <div class="form-group"><label class="col-lg-2 control-label">Precio del kilometro</label>
                                     <div class="col-md-3 col-sm-12">
                                         <div class="input-group">
@@ -450,6 +685,79 @@ Editar Viaje de {{viaje.get_cliente}}
             sumarTotal()
         })
         
+        $("#id_cantidad_animales_1").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_1").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_2").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_2").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_cantidad_animales_3").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_3").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_4").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_4").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_5").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_5").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_6").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_6").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_7").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_7").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_8").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_8").keyup(function(){
+            sumarTotal()
+        })
+
+        $("#id_cantidad_animales_9").keyup(function(){
+            sumarTotal()
+        })
+        
+        $("#id_precio_por_animal_9").keyup(function(){
+            sumarTotal()
+        })
+
+
         $("#id_peajes").keyup(function(){
             sumarTotal()
         })
@@ -472,13 +780,41 @@ Editar Viaje de {{viaje.get_cliente}}
             let cantidad_animales = parseFloat($("#id_cantidad_animales").val()) ? parseFloat($("#id_cantidad_animales").val()) : 0
             let precio_por_animal = parseFloat($("#id_precio_por_animal").val()) ? parseFloat($("#id_precio_por_animal").val()) : 0
             
+            let cantidad_animales_1 = parseFloat($("#id_cantidad_animales_1").val()) ? parseFloat($("#id_cantidad_animales_1").val()) : 0
+            let precio_por_animal_1 = parseFloat($("#id_precio_por_animal_1").val()) ? parseFloat($("#id_precio_por_animal_1").val()) : 0
+            
+            let cantidad_animales_2 = parseFloat($("#id_cantidad_animales_2").val()) ? parseFloat($("#id_cantidad_animales_2").val()) : 0
+            let precio_por_animal_2 = parseFloat($("#id_precio_por_animal_2").val()) ? parseFloat($("#id_precio_por_animal_2").val()) : 0
+            
+            let cantidad_animales_3 = parseFloat($("#id_cantidad_animales_3").val()) ? parseFloat($("#id_cantidad_animales_3").val()) : 0
+            let precio_por_animal_3 = parseFloat($("#id_precio_por_animal_3").val()) ? parseFloat($("#id_precio_por_animal_3").val()) : 0
+            
+            let cantidad_animales_4 = parseFloat($("#id_cantidad_animales_4").val()) ? parseFloat($("#id_cantidad_animales_4").val()) : 0
+            let precio_por_animal_4 = parseFloat($("#id_precio_por_animal_4").val()) ? parseFloat($("#id_precio_por_animal_4").val()) : 0
+            
+            let cantidad_animales_5 = parseFloat($("#id_cantidad_animales_5").val()) ? parseFloat($("#id_cantidad_animales_5").val()) : 0
+            let precio_por_animal_5 = parseFloat($("#id_precio_por_animal_5").val()) ? parseFloat($("#id_precio_por_animal_5").val()) : 0
+            
+            let cantidad_animales_6 = parseFloat($("#id_cantidad_animales_6").val()) ? parseFloat($("#id_cantidad_animales_6").val()) : 0
+            let precio_por_animal_6 = parseFloat($("#id_precio_por_animal_6").val()) ? parseFloat($("#id_precio_por_animal_6").val()) : 0
+            
+            let cantidad_animales_7 = parseFloat($("#id_cantidad_animales_7").val()) ? parseFloat($("#id_cantidad_animales_7").val()) : 0
+            let precio_por_animal_7 = parseFloat($("#id_precio_por_animal_7").val()) ? parseFloat($("#id_precio_por_animal_7").val()) : 0
+            
+            let cantidad_animales_8 = parseFloat($("#id_cantidad_animales_8").val()) ? parseFloat($("#id_cantidad_animales_8").val()) : 0
+            let precio_por_animal_8 = parseFloat($("#id_precio_por_animal_8").val()) ? parseFloat($("#id_precio_por_animal_8").val()) : 0
+            
+            let cantidad_animales_9 = parseFloat($("#id_cantidad_animales_9").val()) ? parseFloat($("#id_cantidad_animales_9").val()) : 0
+            let precio_por_animal_9 = parseFloat($("#id_precio_por_animal_9").val()) ? parseFloat($("#id_precio_por_animal_9").val()) : 0
+            
+
             let peajes = parseFloat($("#id_peajes").val()) ? parseFloat($("#id_peajes").val()) : 0
             let arranque = parseFloat($("#id_arranque").val()) ? parseFloat($("#id_arranque").val()) : 0
             let kilometraje = parseFloat($("#id_kilometraje").val()) ? parseFloat($("#id_kilometraje").val()) : 0
             let precio_km = parseFloat($("#id_precio_km").val()) ? parseFloat($("#id_precio_km").val()) : 0
 
 
-            let total = peajes + arranque +  kilometraje * precio_km + cantidad_animales * precio_por_animal
+            let total = peajes + arranque +  kilometraje * precio_km + cantidad_animales * precio_por_animal + cantidad_animales_1 * precio_por_animal_1 + cantidad_animales_2 * precio_por_animal_2 + cantidad_animales_3 * precio_por_animal_3 + cantidad_animales_4 * precio_por_animal_4 + cantidad_animales_5 * precio_por_animal_5 + cantidad_animales_6 * precio_por_animal_6 + cantidad_animales_7 * precio_por_animal_7 + cantidad_animales_8 * precio_por_animal_8  + cantidad_animales_9 * precio_por_animal_9
             $("#id_precio").val(total)
         }
 

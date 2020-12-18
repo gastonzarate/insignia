@@ -47,7 +47,7 @@ def ListaViajes(request):
     for viaje in Viaje.objects.filter(estado_viaje=Pendiente.objects.all().first()):
         viaje.esta_realizado()
 
-    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all(),"company":"Transporte Gomez"})
+    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all().order_by('-fecha'),"company":"Transporte Gomez"})
 
 
 def ListaClientes(request):
@@ -64,7 +64,7 @@ def HistorialCliente(request):
     return render(request,template_name=template_name,context={"ver_historial":True,
     "id_cliente":id_cliente,
     "ver_historial":True,
-    "viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]),
+    "viajes":Viaje.objects.filter(cliente_id=id_cliente, estado_viaje__in=[Pendiente.objects.all().first(),Realizado.objects.all().first()]).order_by('-fecha'),
     "company":"Transporte Gomez",
     "cliente":Cliente.objects.get(id=id_cliente),
     "estoy_cliente":True})
@@ -98,7 +98,7 @@ def VerViajesDePago(request):
     
     template_name = "lista_viajes.html"
 
-    viajes = Viaje.objects.filter(pago_id=id_pago)
+    viajes = Viaje.objects.filter(pago_id=id_pago).order_by('-fecha')
 
     return render(request,template_name=template_name,context={"viajes":viajes,"company":"Transporte Gomez"})
 
