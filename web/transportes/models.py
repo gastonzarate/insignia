@@ -123,15 +123,15 @@ class Viaje(models.Model):
         self.destino_9 = viaje.destino_9
         
         self.origen = viaje.origen
-        self.origen_1 = viaje.origen
-        self.origen_2 = viaje.origen
-        self.origen_3 = viaje.origen
-        self.origen_4 = viaje.origen
-        self.origen_5 = viaje.origen
-        self.origen_6 = viaje.origen
-        self.origen_7 = viaje.origen
-        self.origen_8 = viaje.origen
-        self.origen_9 = viaje.origen
+        self.origen_1 = viaje.origen_1
+        self.origen_2 = viaje.origen_2
+        self.origen_3 = viaje.origen_3
+        self.origen_4 = viaje.origen_4
+        self.origen_5 = viaje.origen_5
+        self.origen_6 = viaje.origen_6
+        self.origen_7 = viaje.origen_7
+        self.origen_8 = viaje.origen_8
+        self.origen_9 = viaje.origen_9
         
         self.peajes = viaje.peajes
         self.arranque = viaje.arranque
