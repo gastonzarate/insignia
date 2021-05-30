@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from transportes.templates import *
 from transportes.forms import *
-from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago, Realizado
+from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago, Realizado, Vehiculo
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from datetime import datetime
@@ -35,6 +35,7 @@ def NuevoViaje(request):
 
     return render(request,template_name=template_name,context={"form":form,"clientes":Cliente.objects.all(),
                     "choferes":Chofer.objects.all(),"tipos_documento":TipoDocumento.objects.all(),
+                    "vehiculos":Vehiculo.objects.all(),
                     "condiciones_iva":CondicionFrenteAlIva.objects.all(),
                     "company":"Transporte Gomez",
                     "viaje":viaje})

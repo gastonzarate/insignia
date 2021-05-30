@@ -13,7 +13,7 @@ class FormNuevoViaje(forms.ModelForm):
         'origen','origen_1','origen_2','origen_3','origen_4','origen_5','origen_6','origen_7','origen_8','origen_9',
         'cantidad_animales','cantidad_animales_1','cantidad_animales_2','cantidad_animales_3','cantidad_animales_4','cantidad_animales_5','cantidad_animales_6','cantidad_animales_7','cantidad_animales_8','cantidad_animales_9',
         'precio_por_animal','precio_por_animal_1','precio_por_animal_2','precio_por_animal_3','precio_por_animal_4','precio_por_animal_5','precio_por_animal_6','precio_por_animal_7','precio_por_animal_8','precio_por_animal_9',
-        'peajes','arranque','chasis']
+        'peajes','arranque','chasis', 'vehiculo']
        
 
 
