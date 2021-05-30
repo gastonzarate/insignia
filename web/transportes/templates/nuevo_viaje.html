@@ -140,7 +140,25 @@ Editar Viaje de {{viaje.get_cliente}}
                             </div>
                         </div>
                     </div>
-
+                    <div id="modal-form-nuevo-vehiculo" class="modal fade" aria-hidden="true">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <div class="modal-body">
+                                    <div class="row">
+                                        <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Vehiculo</h3>
+                                                <div class="form-group"><label>Modelo</label> 
+                                                    <input id="modelo-vehiculo" type="text" placeholder="Iveco Tector" class="form-control b-r-xl"></div>
+                                                <div class="form-group"><label>Patente</label> 
+                                                    <input id="patente-vehiculo" type="text" placeholder="OXU 011" class="form-control b-r-xl"></div>
+                                              </div>
+                                                <div>
+                                                    <button id="btn-nuevo-vehiculo" class="btn btn-sm btn-success pull-right m-t-n-xs btn-rounded" ><strong>Guardar</strong></button>
+                                                </div>
+                                        </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="">
                         <div id="modal-form-nuevo-chofer" class="modal fade" aria-hidden="true">
                            <div class="modal-dialog">
@@ -183,6 +201,16 @@ Editar Viaje de {{viaje.get_cliente}}
                                         </select>
                                     </div>
                                     <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-chofer"><i class="fa fa-plus"></i></button>
+                                </div>
+                                <div class="form-group"><label class="col-lg-2 control-label">Vehiculo</label>
+                                     <div class="col-lg-9 col-xs-10">
+                                         <select class="form-control col-lg-12 vehiculo b-r-xl" name="vehiculo" id="id_vehiculo">
+                                         {% for vehiculo in vehiculos %}
+                                         <option value="{{vehiculo.id}}" {% if vehiculo.id|slugify == form.vehiculo.value|slugify %}selected{%endif%}>{{vehiculo.modelo}} {{vehiculo.patente}}</option>
+                                          {% endfor %}
+                                          </select>
+                                     </div>
+                                    <button data-toggle="modal" class="btn btn-success btn-circle col-xs-2" type="button"  href="#modal-form-nuevo-vehiculo"><i class="fa fa-plus"></i></button>
                                 </div>
 
                                 <div class="form-group" id="data_1"><label class="col-lg-2 control-label">Fecha del viaje</label>
@@ -891,6 +919,68 @@ Editar Viaje de {{viaje.get_cliente}}
                         swal("Nuevo Chofer","El nuevo chofer ya fue creado y seleccionado.","success");
                     }else{
                         swal("El chofer ya existia","El chofer ya estaba creado.","success");
+                    }
+                });
+            }
+        }
+        function nuevoChofer(){
+
+            let nombre = $('#nombre-chofer').val();
+
+            if(nombre){
+                let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'transportes_nuevo_chofer' %}",
+                    data:{
+                        "nombre" : nombre,
+                    },
+                });
+                request.done(function(response){
+                    let creado = response.creado;
+                    $("#modal-form-nuevo-chofer").modal('hide');//ocultamos el modal
+                    $('#nombre-chofer').val(" ");
+
+                    if(creado){
+                        $('.chofer').append(new Option(response.nombre,response.id, true, true));
+                        swal("Nuevo Chofer","El nuevo chofer ya fue creado y seleccionado.","success");
+                    }else{
+                        swal("El chofer ya existia","El chofer ya estaba creado.","success");
+                    }
+                });
+            }
+        }      
+
+
+        $('#btn-nuevo-vehiculo').click(function(){
+            nuevoVehiculo();
+        });
+
+
+        function nuevoVehiculo(){
+
+            let modelo = $('#modelo-vehiculo').val();
+            let patente =$('#patente-vehiculo').val()
+
+            if(modelo && patente) {
+                let request = $.ajax({
+                    type: "GET",
+                    url: "{% url 'transportes_nuevo_vehiculo' %}",
+                    data:{
+                        "modelo" : modelo,
+                        "patente" : patente,
+                    },
+                });
+                request.done(function(response){
+                    let creado = response.creado;
+                    $("#modal-form-nuevo-vehiculo").modal('hide');//ocultamos el modal
+                    $('#modelo-vehiculo').val(" ");
+                    $('#patente-vehiculo').val(" ");
+
+                    if(creado){
+                        $('.vehiculo').append(new Option(response.modelo + " " + response.patente,response.id, true, true));
+                        swal("Nuevo Vehiculo","El nuevo vehiculo ya fue creado y seleccionado.","success");
+                    }else{
+                        swal("El vehiculo ya existia","El vehiculo ya estaba creado.","success");
                     }
                 });
             }

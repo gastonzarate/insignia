@@ -41,7 +41,13 @@ class TipoDocumento(models.Model):
     def get_name(self):
         return self.nombre
 
+class Vehiculo (models.Model):
+    modelo = models.CharField(max_length=256)
+    patente = models.CharField(max_length=256)
+
+
 class Viaje(models.Model):
+    vehiculo = models.ForeignKey('Vehiculo', null = True, blank = True)
     cliente = models.ForeignKey('Cliente')
     chofer = models.ForeignKey('Chofer')
     fecha = models.DateField()
@@ -106,6 +112,7 @@ class Viaje(models.Model):
     def set_viaje(self,viaje):
         self.cliente = viaje.cliente
         self.chofer = viaje.chofer
+        self.vehiculo = viaje.vehiculo
         self.fecha = viaje.fecha
         self.precio = viaje.precio
         self.precio_km = viaje.precio_km
