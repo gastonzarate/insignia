@@ -45,6 +45,11 @@ class Vehiculo (models.Model):
     modelo = models.CharField(max_length=256)
     patente = models.CharField(max_length=256)
 
+class Gastos (models.Model):
+    detalle = models.CharField(max_length=256)
+    monto = models.FloatField()
+    fecha = models.DateField(null = True)
+
 
 class Viaje(models.Model):
     vehiculo = models.ForeignKey('Vehiculo', null = True, blank = True)

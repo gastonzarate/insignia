@@ -63,6 +63,12 @@
                             <span class="nav-label">Clientes</span>
                         </a>
                     </li>
+                    <li class="{% block gastos_transporte %}sr-only{% endblock %}">
+                        <a  href="{% url 'transportes_lista_gastos' %}">
+                            <i class="fa fa-money"></i>
+                            <span class="nav-label">Gastos</span>
+                        </a>
+                    </li>
                     {% endblock %}
                     
                     {% block menu_inicio %}
