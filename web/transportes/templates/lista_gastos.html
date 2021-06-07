@@ -1,0 +1,218 @@
+{% extends 'admin_index.html' %}
+{% load staticfiles %}
+
+{% block head %}
+<meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Transporte Gomez | Dashboard</title>
+
+    <link href="{% static 'admin/css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/font-awesome/css/font-awesome.min.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/animate.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
+
+
+    <link rel="apple-touch-icon" sizes="57x57" href="{% static 'gomez/apple-icon-57x57.png' %}">
+    <link rel="apple-touch-icon" sizes="60x60" href="{% static 'gomez/apple-icon-60x60.png'%}">
+    <link rel="apple-touch-icon" sizes="72x72" href="{% static 'gomez/apple-icon-72x72.png'%}">
+    <link rel="apple-touch-icon" sizes="76x76" href="{% static 'gomez/apple-icon-76x76.png'%}">
+    <link rel="apple-touch-icon" sizes="114x114" href="{% static 'gomez/apple-icon-114x114.png'%}">
+    <link rel="apple-touch-icon" sizes="120x120" href="{% static 'gomez/apple-icon-120x120.png'%}">
+    <link rel="apple-touch-icon" sizes="144x144" href="{% static 'gomez/apple-icon-144x144.png'%}">
+    <link rel="apple-touch-icon" sizes="152x152" href="{% static 'gomez/apple-icon-152x152.png'%}">
+    <link rel="apple-touch-icon" sizes="180x180" href="{% static 'gomez/apple-icon-180x180.png'%}">
+    <link rel="icon" type="image/png" sizes="192x192"  href="{% static 'gomez/android-icon-192x192.png'%}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{% static 'gomez/favicon-32x32.png'%}">
+    <link rel="icon" type="image/png" sizes="96x96" href="{% static 'gomez/favicon-96x96.png'%}">
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'gomez/favicon-16x16.png'%}">
+    <link rel="manifest" href="{% static 'gomez/manifest.json'%}">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="{% static 'gomez/ms-icon-144x144.png'%}">
+    <meta name="theme-color" content="#ffffff">
+   <!-- Sweet Alert -->
+    <link href="{% static 'admin/css/plugins/dataTables/datatables.min.css' %}" rel="stylesheet">
+
+{% endblock%}
+
+{%block ventas%}
+{%endblock%}
+
+{%block here%}
+Gastos
+{%endblock%}
+
+{%block list_here%}
+<li>Lista de gastos</li>
+{%endblock%}
+
+{% block menu_inicio %}
+{% endblock %}
+
+
+{%block list_inicio %}
+{%endblock %}
+
+
+{% block menu_ventas %}
+{% endblock %}
+                    
+{% block menu_productos %}
+{% endblock %}
+                    
+{% block menu_clientes %}
+{% endblock %}
+
+{% block menu_configuracion%}
+{% endblock %}
+
+{% block menu_sorteo%}
+{% endblock %}
+
+{% block pagina_principal%}
+{% endblock %}
+
+{% block viajes_transporte %}{% endblock %}
+{% block clientes_transporte %}{% endblock %}
+{% block gastos_transporte %}active{% endblock %}
+
+{% block perfil %}
+{% endblock %}  
+
+
+{%block contenido%}
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-sm-12 "><h3 class="m-t-none m-b">Nuevo Gasto</h3>
+            <div class="form-group"><label>Detalle</label> 
+                <input id="detalle-gastos" type="text" placeholder="viaticos" class="form-control b-r-xl" value="">
+            </div>
+            <div class="form-group"><label>Monto</label> 
+                <input id="monto-gastos" type="text" placeholder="566" class="form-control b-r-xl" value="">
+            </div>
+            <div class="form-group"><label>Fecha del gasto</label>
+                <input type="text" name="fecha" id="fecha-monto" placeholder="10/10/2020" class="form-control b-r-xl" value="" data-date-format="dd/mm/yyyy"
+                    value="{{form.fecha.value|default:''}}">
+            </div>
+
+                <input id="seguir" type="hidden" name="seguir">
+            <div class="form-group">
+                <div class="col-lg-12 text-center">
+                    <button id="btn-nuevo-gasto" class="btn btn-md btn-success m-t-n-xs btn-rounded"><strong>Cargar otro gasto</strong></button>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                       
+                <div class="table-responsive" style="background-color: white; border-radius: 15px;">  
+                        <table class="table table-stripped table-hover dataTables-example">
+                        <thead>
+                        <tr>
+                            <th>Detalle</th>
+                            <th>Monto</th>
+                            <th>Fecha</th>
+                        </tr>
+                        </thead>
+                        <tbody id="tablagasto">
+                            {% for gasto in gastos %}
+                           <tr>
+                                <td>{{gasto.detalle}}</td>
+                                <td>{{gasto.monto}}</td>
+                                <td>{{gasto.fecha}}</td>
+                           </tr>
+                           {% endfor %}
+                        </tbody>
+                        </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}
+
+{%block javascript_custom %}
+<script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
+<script>
+$(document).ready(function(){
+
+
+    $("#btn-nuevo-gasto").click(function(){
+        
+        agregarGasto();
+    })
+
+    function agregarGasto(){
+
+        let detalle = $('#detalle-gastos').val();
+        let monto = $('#monto-gastos').val();
+        let fecha = $('#fecha-monto').val();
+        fecha_aux = fecha.split('/')
+        let fecha_enviar = fecha_aux[2]+'-'+fecha_aux[1]+'-'+fecha_aux[0]
+
+
+        if(detalle){
+            let request = $.ajax({
+                type: "GET",
+                url: "{% url 'transportes_lista_de_gastos' %}",
+                data:{
+                    "detalle" : detalle,
+                    "monto" : monto,
+                    "fecha" : fecha_enviar,
+                },
+            });
+            request.done(function(response){
+                let creado = response.creado;
+                console.log(response)
+                $('#tablagasto').append("<tr><td>"+detalle+"</td><td>"+monto+"</td><td>"+fecha+"</td></tr>")
+            });
+        };
+    }
+
+    $('.dataTables-example').DataTable({
+            pageLength: 25,
+            responsive: false,
+            dom: '<"html5buttons"B>lTfgitp',
+            buttons: [
+                {extend: 'csv'},
+                {extend: 'excel', title: 'Excel'},
+                {extend: 'pdf', title: 'PDF'},
+
+                {extend: 'print',
+                customize: function (win){
+                        $(win.document.body).addClass('white-bg');
+                        $(win.document.body).css('font-size', '10px');
+
+                        $(win.document.body).find('table')
+                                .addClass('compact')
+                                .css('font-size', 'inherit');
+                }
+                }
+            ],
+             language: {
+                processing:     "Tratamiento en curso",
+                search:         "Buscar&nbsp;:",
+                lengthMenu:    "Mostrar _MENU_ filas",
+                info:           "Viendo de _START_ a _END_ de _TOTAL_ resultados",
+                infoEmpty:      "0 resultados",
+                infoFiltered:   "(filtrado _MAX_ del total)",
+                infoPostFix:    "",
+                loadingRecords: "Cargando...",
+                zeroRecords:    "No hay filas para mostrar",
+                emptyTable:     "No hay datos disponibles en la tabla",
+                paginate: {
+                    first:      "Primero",
+                    previous:   "Anterior",
+                    next:       "Siguente",
+                    last:       "Previo"
+                },
+                aria: {
+                    sortAscending:  ": Tocar la columna para ordenar ascendente",
+                    sortDescending: ": Tocar la columna para ordenar descendente"
+                }
+            }
+    })
+})
+</script>
+{%endblock%}

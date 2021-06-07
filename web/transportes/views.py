@@ -1,7 +1,7 @@
 from django.shortcuts import render
 from transportes.templates import *
 from transportes.forms import *
-from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago, Realizado, Vehiculo
+from transportes.models import Cliente, Chofer, TipoDocumento, CondicionFrenteAlIva, Pendiente, Pago, Realizado, Vehiculo, Gastos
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from datetime import datetime
@@ -103,3 +103,8 @@ def VerViajesDePago(request):
 
     return render(request,template_name=template_name,context={"viajes":viajes,"company":"Transporte Gomez"})
 
+def ListaGastos(request):
+
+    template_name = "lista_gastos.html"
+
+    return render(request,template_name=template_name,context={"gastos":Gastos.objects.all(),"company":"Transporte Gomez"})
