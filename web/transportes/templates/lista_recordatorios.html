@@ -88,6 +88,10 @@ Recordatorios
             <div class="form-group"><label>Detalle</label> 
                 <input id="detalle-recordatorios" type="text" placeholder="Ingrese su recordatorio" class="form-control b-r-xl" value="">
             </div>
+            <div class="form-group"><label>Fecha</label> 
+                <input type="text" name="fecha" id="fecha-recordatorio" placeholder="10/10/2020" class="form-control b-r-xl" value="" data-date-format="dd/mm/yyyy"
+                    value="{{form.fecha.value|default:''}}">
+            </div>
                 <input id="seguir" type="hidden" name="seguir">
             <div class="form-group">
         <div class="col-lg-12 text-center">
@@ -107,9 +111,9 @@ Recordatorios
                         </tr>
                         </thead>
                         <tbody id="tablarecordatorio">
-                            {% for recordatorio in recordatorio %}
+                            {% for recordatorio in recordatorios %}
                            <tr>
-                                <td>{{recordatorio.detalle}}</td>
+                                <td>{{recordatorio.recordatorio}}</td>
                                 <td>{{recordatorio.fecha}}</td>
                            </tr>
                            {% endfor %}
@@ -145,13 +149,14 @@ $(document).ready(function(){
         if(detalle){
             let request = $.ajax({
                 type: "GET",
-                url: "{% url 'transportes_lista_recordatorios' %}",
+                url: "{% url 'transportes_nuevo_recordatorios' %}",
                 data:{
                     "detalle" : detalle,
                     "fecha" : fecha_enviar,
                 },
             });
             request.done(function(response){
+
                 let creado = response.creado;
                 
                 $('#tablarecordatorio').append("<tr><td>"+detalle+"</td><td>"+fecha+"</td></tr>")

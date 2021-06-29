@@ -41,5 +41,5 @@ def agregarRecordatorio(request):
     detalle = request.GET.get("detalle")
     fecha = request.GET.get("fecha") if request.GET.get("fecha") else None
     
-    recordatorios, creado = Gastos.objects.get_or_create(detalle=detalle, fecha=fecha,)
+    recordatorios, creado = Recordatorios.objects.get_or_create(recordatorio=detalle, fecha=fecha,)
     return JsonResponse({"detalle":detalle, "fecha":fecha})

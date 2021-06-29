@@ -19,6 +19,7 @@ urlpatterns = [
     url(r'^viajes/nuevo/vehiculo/$', NuevoVehiculoAjax , name = 'transportes_nuevo_vehiculo'),
     url(r'^gastos/nuevos/$', agregarGastoAjax, name = 'transportes_lista_de_gastos'),
     url(r'^gastos/nuevo/$', ListaGastos, name = 'transportes_lista_gastos'),
-    url(r'^recordatorio/nuevo/$', ListaRecordatorios, name = 'transportes_lista_recordatorios'),
+    url(r'^recordatorio/lista/$', ListaRecordatorios, name = 'transportes_lista_recordatorios'),
+    url(r'^recordatorio/nuevo/$', agregarRecordatorio, name = 'transportes_nuevo_recordatorios'),
 
 ]
