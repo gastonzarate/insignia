@@ -50,6 +50,10 @@ class Gastos (models.Model):
     monto = models.FloatField()
     fecha = models.DateField(null = True)
 
+class Recordatorios (models.Model):
+    recordatorio = models.CharField(max_length=256)
+    fecha = models.DateField(null = True)
+
 
 class Viaje(models.Model):
     vehiculo = models.ForeignKey('Vehiculo', null = True, blank = True)

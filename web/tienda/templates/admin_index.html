@@ -69,6 +69,12 @@
                             <span class="nav-label">Gastos</span>
                         </a>
                     </li>
+                    <li class="{% block recordatorios_transporte %}sr-only{% endblock %}">
+                        <a  href="{% url 'transportes_lista_recordatorios' %}">
+                            <i class="fa fa-calendar"></i>
+                            <span class="nav-label">Recordatorios</span>
+                        </a>
+                    </li>
                     {% endblock %}
                     
                     {% block menu_inicio %}
