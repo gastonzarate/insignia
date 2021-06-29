@@ -1,6 +1,6 @@
 from django.http import JsonResponse
 from tienda.models import CategoriaRopa
-from transportes.models import Cliente, Chofer, Viaje, Vehiculo, Gastos
+from transportes.models import Cliente, Chofer, Viaje, Vehiculo, Gastos, Recordatorios
 
 def NuevoClienteAjax(request):
     nombre = request.GET.get("nombre")
@@ -36,3 +36,10 @@ def agregarGastoAjax(request):
 
     gastos, creado = Gastos.objects.get_or_create(detalle=detalle, monto=monto, fecha=fecha,)
     return JsonResponse({"detalle":detalle, "monto":monto, "fecha":fecha})
+
+def agregarRecordatorio(request):
+    detalle = request.GET.get("detalle")
+    fecha = request.GET.get("fecha") if request.GET.get("fecha") else None
+    
+    recordatorios, creado = Recordatorios.objects.get_or_create(recordatorio=detalle, fecha=fecha,)
+    return JsonResponse({"detalle":detalle, "fecha":fecha})
