@@ -44,11 +44,31 @@ def NuevoViaje(request):
 def ListaViajes(request):
     
     template_name = "lista_viajes.html"
+    month = request.GET.get('month')
+    year = request.GET.get('year')
+    
+    if not month and not year:
+        fecha = datetime.now()
+        month = fecha.month
+        year = fecha.year
+
+    next_year = int(year)+1 if int(month)+1>12 else year 
+    next_month = 1 if int(month)+1>12 else int(month)+1
+    last_year =  int(year)-1 if int(month)-1<1 else year
+    last_month = 12 if int(month)-1<1 else int(month)-1
+        
+    viajes = Viaje.objects.filter(fecha__month=month, fecha__year=year)
 
     for viaje in Viaje.objects.filter(estado_viaje=Pendiente.objects.all().first()):
         viaje.esta_realizado()
 
-    return render(request,template_name=template_name,context={"viajes":Viaje.objects.all().order_by('-fecha'),"company":"Transporte Gomez"})
+    return render(request,template_name=template_name,context={"viajes":viajes,"company":"Transporte Gomez", 
+                                            "next_month":next_month,
+                                            "next_year":next_year,
+                                            "last_month":last_month,
+                                            "year": year,
+                                            "month": month,
+                                            "last_year":last_year})
 
 
 def ListaClientes(request):
@@ -60,7 +80,7 @@ def ListaClientes(request):
 def HistorialCliente(request):
 
     id_cliente = request.GET.get("id_cliente")
-    template_name = "lista_viajes.html"
+    template_name = "lista_viajes_lista.html"
 
     return render(request,template_name=template_name,context={"ver_historial":True,
     "id_cliente":id_cliente,
@@ -112,6 +132,27 @@ def ListaGastos(request):
 def ListaRecordatorios(request):
 
     template_name = "lista_recordatorios.html"
+    month = request.GET.get('month')
+    year = request.GET.get('year')
+    
+    if not month and not year:
+        fecha = datetime.now()
+        month = fecha.month
+        year = fecha.year
 
-    return render(request,template_name=template_name,context={"recordatorios":Recordatorios.objects.all(),"company":"Transporte Gomez"})
+    next_year = int(year)+1 if int(month)+1>12 else year 
+    next_month = 1 if int(month)+1>12 else int(month)+1
+    last_year =  int(year)-1 if int(month)-1<1 else year
+    last_month = 12 if int(month)-1<1 else int(month)-1
+    
+    recordatorios = Recordatorios.objects.filter(fecha__month=month, fecha__year=year)
+
+    return render(request,template_name=template_name,context={"recordatorios":recordatorios,
+                                             "next_month":next_month,
+                                            "next_year":next_year,
+                                            "last_month":last_month,
+                                            "year": year,
+                                            "month": month,
+                                            "last_year":last_year,
+                                            "company":"Transporte Gomez"})
 

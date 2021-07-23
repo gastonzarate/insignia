@@ -16,6 +16,8 @@
     <link href="{% static 'admin/css/animate.css' %}" rel="stylesheet">
     <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
 
+    <link href="{% static 'admin/css/plugins/fullcalendar/fullcalendar.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/fullcalendar/fullcalendar.print.css' %}" rel='stylesheet' media='print'>
 
     <link rel="apple-touch-icon" sizes="57x57" href="{% static 'gomez/apple-icon-57x57.png' %}">
     <link rel="apple-touch-icon" sizes="60x60" href="{% static 'gomez/apple-icon-60x60.png'%}">
@@ -114,98 +116,12 @@ active
                     <a href="{% url 'nuevo_viaje' %}" class="btn btn-success text-right btn-rounded">Nuevo Viaje</a>
                     {% endif %}
                 </div>
-
-                    <div class="table-responsive" style="background-color: white; border-radius: 15px;">
-                       <table class="table table-stripped table-hover dataTables-example">
-                       <thead>
-                        <tr>
-                            <th>#</th>
-                            <th>Cliente</th>
-                            <th>Chofer</th>
-                            <th>Viaje</th>
-                            <th>Precio</th>
-                            <th>Estado</th>
-                        </tr>
-                        </thead>
-                        <tbody>
-                        {%for viaje in viajes%}
-                        <tr>
-                            {% if ver_historial %}
-                            <td><input type="checkbox" class="viajes" name="viaje" id="{{viaje.id}}" value="{{viaje.id}}"></td>
-                            {%else%}
-                            <td>
-                                <button id="btn-{{viaje.id}}"  class="btn btn-danger btn-eliminar btn-rounded"
-                                {% if viaje.get_estado.es_eliminado  or viaje.get_estado.es_pagado %}disabled{%endif%}><i class="fa fa-times"></i></button>
-                                <a {% if viaje.get_estado.es_eliminado  or viaje.get_estado.es_pagado %} disabled {%else%} href="{% url 'nuevo_viaje' %}?id={{viaje.id}}" {%endif%} class="btn btn-info btn-rounded"><i class="fa fa-edit"></i></button>
-                            </td>
-                            {% endif %}
-                            <td>
-                                <b>{{viaje.get_cliente.get_nombre}}</b><br>
-                                {%if viaje.get_cliente.get_dni%}<small>{{viaje.get_cliente.get_tipo_documento}} {{viaje.get_cliente.get_dni}}</small><br>{%endif%}
-                                {%if viaje.get_cliente.get_direccion%}<small>{{viaje.get_cliente.get_direccion}}</small><br>{%endif%}
-                                <small>{{viaje.get_cliente.get_condicion_iva}}</small>
-                            </td>
-                            <td>{{viaje.get_chofer}}</td>
-                            <td>
-                                {{viaje.get_fecha_str}}<br>
-                                <small><b>Origen</b> {{viaje.get_origen}}</small><br>
-                                {%if viaje.get_origen_1 %}<small><b>Origen 2</b> {{viaje.get_origen_1}}</small><br>{%endif%}
-                                {%if viaje.get_origen_2 %}<small><b>Origen 3</b> {{viaje.get_origen_2}}</small><br>{%endif%}
-                                {%if viaje.get_origen_3 %}<small><b>Origen 4</b> {{viaje.get_origen_3}}</small><br>{%endif%}
-                                {%if viaje.get_origen_4 %}<small><b>Origen 5</b> {{viaje.get_origen_4}}</small><br>{%endif%}
-                                {%if viaje.get_origen_5 %}<small><b>Origen 6</b> {{viaje.get_origen_5}}</small><br>{%endif%}
-                                {%if viaje.get_origen_6 %}<small><b>Origen 7</b> {{viaje.get_origen_6}}</small><br>{%endif%}
-                                {%if viaje.get_origen_7 %}<small><b>Origen 8</b> {{viaje.get_origen_7}}</small><br>{%endif%}
-                                {%if viaje.get_origen_8 %}<small><b>Origen 9</b> {{viaje.get_origen_8}}</small><br>{%endif%}
-                                {%if viaje.get_origen_9 %}<small><b>Origen 10</b> {{viaje.get_origen_9}}</small><br>{%endif%}
-                                
-                                <small><b>Destino</b> {{viaje.get_destino}}</small><br>
-                                {%if viaje.get_destino_1 %}<small><b>Destino 2</b> {{viaje.get_destino_1}}</small><br>{%endif%}
-                                {%if viaje.get_destino_2 %}<small><b>Destino 3</b> {{viaje.get_destino_2}}</small><br>{%endif%}
-                                {%if viaje.get_destino_3 %}<small><b>Destino 4</b> {{viaje.get_destino_3}}</small><br>{%endif%}
-                                {%if viaje.get_destino_4 %}<small><b>Destino 5</b> {{viaje.get_destino_4}}</small><br>{%endif%}
-                                {%if viaje.get_destino_5 %}<small><b>Destino 6</b> {{viaje.get_destino_5}}</small><br>{%endif%}
-                                {%if viaje.get_destino_6 %}<small><b>Destino 7</b> {{viaje.get_destino_6}}</small><br>{%endif%}
-                                {%if viaje.get_destino_7 %}<small><b>Destino 8</b> {{viaje.get_destino_7}}</small><br>{%endif%}
-                                {%if viaje.get_destino_8 %}<small><b>Destino 9</b> {{viaje.get_destino_8}}</small><br>{%endif%}
-                                {%if viaje.get_destino_9 %}<small><b>Destino 10</b> {{viaje.get_destino_9}}</small><br>{%endif%}
-                                
-                                <small><b>Chasis</b> {% if viaje.es_chasis%}Si{%else%}No{%endif%}</small><br>
-                                
-                            </td>
-                            <td>
-                                {% if not estoy_cliente %}
-                                <small><b>Animales</b> {{viaje.get_cantidad_animales}} un. x ${{viaje.get_precio_por_animal}}</small><br>
-                                {%if viaje.get_origen_1 %}<small><b>Animales 2</b> {{viaje.get_cantidad_animales_1}} un. x ${{viaje.get_precio_por_animal_1}}</small><br>{%endif%}
-                                {%if viaje.get_origen_2 %}<small><b>Animales 3</b> {{viaje.get_cantidad_animales_2}} un. x ${{viaje.get_precio_por_animal_2}}</small><br>{%endif%}
-                                {%if viaje.get_origen_3 %}<small><b>Animales 4</b> {{viaje.get_cantidad_animales_3}} un. x ${{viaje.get_precio_por_animal_3}}</small><br>{%endif%}
-                                {%if viaje.get_origen_4 %}<small><b>Animales 5</b> {{viaje.get_cantidad_animales_4}} un. x ${{viaje.get_precio_por_animal_4}}</small><br>{%endif%}
-                                {%if viaje.get_origen_5 %}<small><b>Animales 6</b> {{viaje.get_cantidad_animales_5}} un. x ${{viaje.get_precio_por_animal_5}}</small><br>{%endif%}
-                                {%if viaje.get_origen_6 %}<small><b>Animales 7</b> {{viaje.get_cantidad_animales_6}} un. x ${{viaje.get_precio_por_animal_6}}</small><br>{%endif%}
-                                {%if viaje.get_origen_7 %}<small><b>Animales 8</b> {{viaje.get_cantidad_animales_7}} un. x ${{viaje.get_precio_por_animal_7}}</small><br>{%endif%}
-                                {%if viaje.get_origen_8 %}<small><b>Animales 9</b> {{viaje.get_cantidad_animales_8}} un. x ${{viaje.get_precio_por_animal_8}}</small><br>{%endif%}
-                                {%if viaje.get_origen_9 %}<small><b>Animales 10</b> {{viaje.get_cantidad_animales_9}} un. x ${{viaje.get_precio_por_animal_9}}</small><br>{%endif%}
-                                
-                                
-                                <small><b>Precio animal</b> </small><br>
-                                <small><b>Precio del Km</b> ${{viaje.get_precio_km}}</small><br>
-                                <small><b>Distanca</b> {{viaje.get_distancia}} Km </small><br>
-                                <small><b>Arranque</b> ${{viaje.get_arranque}} </small><br>
-                                <small><b>Peajes</b> ${{viaje.get_peajes}}</small><br>
-                                {%endif%}
-                                <b>TOTAL ${{viaje.get_precio}}</b>
-                            </td>
-                            <td><small><span id="estado-{{viaje.id}}" class="b-r-xl p-xxs
-                                {% if viaje.get_estado.es_pendiente %} bg-warning
-                                {% elif viaje.get_estado.es_realizado  %} bg-success
-                                {% elif viaje.get_estado.es_pagado %} bg-primary
-                                {%else%} bg-danger {% endif %} ">{{viaje.get_estado}}</span> </small></td>
-                            </th>
-                        </tr>
-                        {%endfor%}
-                        </tbody>
-                    </table>
+                <div class='col-lg-12 text-center'>
+                    <a href='{% url 'transportes_lista_viajes' %}?month={{last_month}}&year={{last_year}}' class='btn btn-default btn-rounded'>Anterior</a>
+                    <a href='{% url 'transportes_lista_viajes' %}?month={{next_month}}&year={{next_year}}' class='btn btn-default btn-rounded'>Siguiente</a>
                 </div>
+                <div id="calendar"></div>
+                  
         </div>
     </div>
     </div>
@@ -213,92 +129,39 @@ active
 {%endblock%}
 
 {%block javascript_custom %}
-<script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
 <script src="{% static 'admin/js/plugins/sweetalert/sweetalert.min.js' %}"></script>
+<!-- Full Calendar -->
+<script src="{% static 'admin/js/plugins/fullcalendar/moment.min.js' %}"></script>
+
+<script src="{% static 'admin/js/plugins/fullcalendar/fullcalendar.min.js' %}"></script>
 
 <script>
      $(document).ready(function(){
-
-        $('.dataTables-example').DataTable({
-                pageLength: 25,
-                responsive: false,
-                dom: '<"html5buttons"B>lTfgitp',
-                buttons: [
-                    {
-                        extend: 'excel', 
-                        title: 'Excel',
-                        exportOptions : {
-                            modifier : {
-                                // DataTables core
-                                order : 'index', // 'current', 'applied',
-                                //'index', 'original'
-                                page : 'all', // 'all', 'current'
-                                search : 'applied' // 'none', 'applied', 'removed'
-                            },
-                            columns: [ 1, 2, 3, 4]
-                        }
-                    },
-                    {
-                        extend: 'pdf', 
-                        title: 'PDF',
-                        exportOptions : {
-                            modifier : {
-                                // DataTables core
-                                order : 'index', // 'current', 'applied',
-                                //'index', 'original'
-                                page : 'all', // 'all', 'current'
-                                search : 'applied' // 'none', 'applied', 'removed'
-                            },
-                            columns: [ 1, 2, 3, 4]
-                        }
-                    },
-
-                    {
-                        extend: 'print',
-                        customize: function (win){
-                            $(win.document.body).addClass('white-bg');
-                            $(win.document.body).css('font-size', '10px');
-
-                            $(win.document.body).find('table')
-                                    .addClass('compact')
-                                    .css('font-size', 'inherit');
-                        },
-                        exportOptions : {
-                            modifier : {
-                                // DataTables core
-                                order : 'index', // 'current', 'applied',
-                                //'index', 'original'
-                                page : 'all', // 'all', 'current'
-                                search : 'applied' // 'none', 'applied', 'removed'
-                            },
-                            columns: [ 1, 2, 3, 4]
-                        }
-                    }
-                ],
-                 language: {
-                    processing:     "Tratamiento en curso",
-                    search:         "Buscar&nbsp;:",
-                    lengthMenu:    "Mostrar _MENU_ filas",
-                    info:           "Viendo de _START_ a _END_ de _TOTAL_ resultados",
-                    infoEmpty:      "0 resultados",
-                    infoFiltered:   "(filtrado _MAX_ del total)",
-                    infoPostFix:    "",
-                    loadingRecords: "Cargando...",
-                    zeroRecords:    "No hay filas para mostrar",
-                    emptyTable:     "No hay datos disponibles en la tabla",
-                    paginate: {
-                        first:      "Primero",
-                        previous:   "Anterior",
-                        next:       "Siguente",
-                        last:       "Previo"
-                    },
-                    aria: {
-                        sortAscending:  ": Tocar la columna para ordenar ascendente",
-                        sortDescending: ": Tocar la columna para ordenar descendente"
-                    }
-                }
-
-            });
+/* initialize the calendar
+         -----------------------------------------------------------------*/
+        $('#calendar').fullCalendar({
+            header: {
+                left: '',
+                center: 'title',
+                right: ''
+            },
+            defaultView: 'month',
+            defaultDate: '{{year}}-{{month}}-01',
+            editable: false,
+            droppable: false, // this allows things to be dropped onto the calendar
+            events: [
+                
+                {%for viaje in viajes%}
+                {
+                    id: '{{viaje.id}}',
+                    title: 'Viaje {{viaje.get_estado}} a {{viaje.get_cliente.get_nombre}}',
+                    start: new Date({{viaje.fecha.year}}, {{viaje.fecha.month}}-1, {{viaje.fecha.day}}),
+                    allDay: true, 
+                    url: '{% url 'nuevo_viaje' %}?id={{viaje.id}}'
+                },
+                {%endfor%}
+            ]
+        });
 
         $(".btn-eliminar").click(function(){
             let id = this.id.split("-")[1];

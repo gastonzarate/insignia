@@ -11,6 +11,7 @@ django-celery
 django-analytical
 django-s3direct<1.0
 mercadopago
+PyJWT==2.0.0a1
 social-auth-app-django==1.2.0
 
 

@@ -12,6 +12,9 @@
     <link href="{% static 'admin/css/animate.css' %}" rel="stylesheet">
     <link href="{% static 'admin/css/style.css' %}" rel="stylesheet">
 
+    <link href="{% static 'admin/css/plugins/fullcalendar/fullcalendar.css' %}" rel="stylesheet">
+    <link href="{% static 'admin/css/plugins/fullcalendar/fullcalendar.print.css' %}" rel='stylesheet' media='print'>
+
 
     <link rel="apple-touch-icon" sizes="57x57" href="{% static 'gomez/apple-icon-57x57.png' %}">
     <link rel="apple-touch-icon" sizes="60x60" href="{% static 'gomez/apple-icon-60x60.png'%}">
@@ -84,7 +87,8 @@ Recordatorios
 {%block contenido%}
 <div class="wrapper wrapper-content animated fadeInRight">
     <div class="row">
-        <div class="col-sm-12 "><h3 class="m-t-none m-b">Recordatorios</h3>
+        <div class="col-sm-12 col-md-6 col-md-offset-3 m-b-md">
+            <h3 class="m-t-none m-b">Agregar recordatorio</h3>
             <div class="form-group"><label>Detalle</label> 
                 <input id="detalle-recordatorios" type="text" placeholder="Ingrese su recordatorio" class="form-control b-r-xl" value="">
             </div>
@@ -98,30 +102,14 @@ Recordatorios
             <button id="btn-nuevo-recordatorio" class="btn btn-md btn-success m-t-n-xs btn-rounded"><strong>Nuevo recordatorio</strong></button>
             </div>
         </div>
-        </div>
-        <div class="col-lg-12">
-            <div class="ibox float-e-margins">
-                       
-                <div class="table-responsive" style="background-color: white; border-radius: 15px;">  
-                        <table class="table table-stripped table-hover dataTables-example">
-                        <thead>
-                        <tr>
-                            <th>Recordatorio</th>
-                            <th>Fecha</th>
-                        </tr>
-                        </thead>
-                        <tbody id="tablarecordatorio">
-                            {% for recordatorio in recordatorios %}
-                           <tr>
-                                <td>{{recordatorio.recordatorio}}</td>
-                                <td>{{recordatorio.fecha}}</td>
-                           </tr>
-                           {% endfor %}
-                        </tbody>
-                        </table>
-                </div>
-            </div>
-        </div>
+    </div>
+    <div class='col-lg-12 text-center m-b-md'>
+        <a href='{% url 'transportes_lista_recordatorios' %}?month={{last_month}}&year={{last_year}}' class='btn btn-default btn-rounded'>Anterior</a>
+        <a href='{% url 'transportes_lista_recordatorios' %}?month={{next_month}}&year={{next_year}}' class='btn btn-default btn-rounded'>Siguiente</a>
+    </div>
+    <div class='col-lg-12'>
+        <div id="calendar"></div>
+    </div>
     </div>
 </div>
 
@@ -129,9 +117,40 @@ Recordatorios
 
 {%block javascript_custom %}
 <script src="{% static 'admin/js/plugins/dataTables/datatables.min.js' %}"></script>
+<!-- Full Calendar -->
+<script src="{% static 'admin/js/plugins/fullcalendar/moment.min.js' %}"></script>
+
+<script src="{% static 'admin/js/plugins/fullcalendar/fullcalendar.min.js' %}"></script>
+
 <script>
 $(document).ready(function(){
+    /* initialize the calendar
+         -----------------------------------------------------------------*/
+         $('#calendar').fullCalendar({
+            header: {
+                left: '',
+                center: 'title',
+                right: ''
+            },
+            defaultView: 'month',
+            defaultDate: '{{year}}-{{month}}-01',
+            editable: false,
+            droppable: false, // this allows things to be dropped onto the calendar
+            events: [
+                
+                {%for recordatorio in recordatorios%}
+                {
+                    id: '{{recordatorio.id}}',
+                    title: '{{recordatorio.recordatorio}}',
+                    start: new Date({{recordatorio.fecha.year}}, {{recordatorio.fecha.month}}-1, {{recordatorio.fecha.day}}),
+                    allDay: true, 
+                },
+                {%endfor%}
+            ]
+        });
 
+        var fecha = new Date();
+        $('#fecha-recordatorio').val(fecha.getDate()+'/'+(fecha.getMonth()+1)+'/'+fecha.getFullYear())
 
     $("#btn-nuevo-recordatorio").click(function(){
         
@@ -158,55 +177,16 @@ $(document).ready(function(){
             request.done(function(response){
 
                 let creado = response.creado;
-                
-                $('#tablarecordatorio').append("<tr><td>"+detalle+"</td><td>"+fecha+"</td></tr>")
+                if(parseInt({{month}})===parseInt(fecha_aux[1])){
+                    var event={id:1 , title: detalle, start:  new Date(parseInt(fecha_aux[2]),parseInt(fecha_aux[1])-1,parseInt(fecha_aux[0])), allDay: true};
+                    $('#calendar').fullCalendar( 'renderEvent', event, true);
+                    console.log('entre')
+                }
             });
         };
     }
 
-    $('.dataTables-example').DataTable({
-            pageLength: 25,
-            responsive: false,
-            dom: '<"html5buttons"B>lTfgitp',
-            buttons: [
-                {extend: 'csv'},
-                {extend: 'excel', title: 'Excel'},
-                {extend: 'pdf', title: 'PDF'},
-
-                {extend: 'print',
-                customize: function (win){
-                        $(win.document.body).addClass('white-bg');
-                        $(win.document.body).css('font-size', '10px');
-
-                        $(win.document.body).find('table')
-                                .addClass('compact')
-                                .css('font-size', 'inherit');
-                }
-                }
-            ],
-             language: {
-                processing:     "Tratamiento en curso",
-                search:         "Buscar&nbsp;:",
-                lengthMenu:    "Mostrar _MENU_ filas",
-                info:           "Viendo de _START_ a _END_ de _TOTAL_ resultados",
-                infoEmpty:      "0 resultados",
-                infoFiltered:   "(filtrado _MAX_ del total)",
-                infoPostFix:    "",
-                loadingRecords: "Cargando...",
-                zeroRecords:    "No hay filas para mostrar",
-                emptyTable:     "No hay datos disponibles en la tabla",
-                paginate: {
-                    first:      "Primero",
-                    previous:   "Anterior",
-                    next:       "Siguente",
-                    last:       "Previo"
-                },
-                aria: {
-                    sortAscending:  ": Tocar la columna para ordenar ascendente",
-                    sortDescending: ": Tocar la columna para ordenar descendente"
-                }
-            }
-    })
+    
 })
 </script>
 {%endblock%}
